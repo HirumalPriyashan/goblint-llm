@@ -1,0 +1,6 @@
+Goblint version: tags/v2.9.0-0-g74014a5
+Cil version:     2.2.1
+Dune profile:    dev
+OCaml version:   4.14.2
+OCaml flambda:   true
+Build time:      2026-11-20T07:42:11

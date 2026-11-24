@@ -1,0 +1,6 @@
+yml	input	expected	arch	loc	subdir
+goblint-regression/00-sanity_09-include.yml	goblint-regression/00-sanity_09-include.c	false	32bit	22	goblint-regression
+goblint-regression/03-practical_08-nonterm1.yml	goblint-regression/03-practical_08-nonterm1.c	false	32bit	37	goblint-regression
+goblint-regression/03-practical_15-exit_problems.yml	goblint-regression/03-practical_15-exit_problems.c	false	32bit	33	goblint-regression
+goblint-regression/04-mutex_03-munge_rc.yml	goblint-regression/04-mutex_03-munge_rc.c	false	32bit	27	goblint-regression
+goblint-regression/04-mutex_09-ptrmunge_rc.yml	goblint-regression/04-mutex_09-ptrmunge_rc.c	false	32bit	28	goblint-regression
