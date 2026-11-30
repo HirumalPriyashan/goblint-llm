@@ -1,0 +1,119 @@
+docker run --rm --platform linux/amd64 --name gb_90b403e618 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-deagle/airline-20.i
+
+[0;34m[Info] unrolling loop at pthread-deagle/airline-20.i:746:3-748:3 with factor 20[0;0;00m
+[0;34m[Info] unrolling loop at pthread-deagle/airline-20.i:749:3-751:3 with factor 20[0;0;00m
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] numberOfSeatsSold, stopSales, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, i___0, _numberOfSeatsSold, tmp, _numberOfSeatsSold, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 30
+  dead: 0
+  total lines: 30
+[Warning][Race] Memory location numberOfSeatsSold (race with conf. 110): (pthread-deagle/airline-20.i:717:5-717:22)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:729:7-729:49)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:722:9-722:47)
+  read with thread:[main], mhp:{created={[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], [main, salethread@pthread-deagle/airline-20.i:747:5-747:64], [main, salethread@pthread-deagle/airline-20.i:747:5-747:64], [main, salethread@pthread-deagle/airline-20.i:747:5-747:64], [main, salethread@pthread-deagle/airline-20.i:747:5-747:64], [main, salethread@pthread-deagle/airline-20.i:747:5-747:64], [main, salethread@pthread-deagle/airline-20.i:747:5-747:64], [main, salethread@pthread-deagle/airline-20.i:747:5-747:64], [main, salethread@pthread-deagle/airline-20.i:747:5-747:64], [main, salethread@pthread-deagle/airline-20.i:747:5-747:64], [main, salethread@pthread-deagle/airline-20.i:747:5-747:64], [main, salethread@pthread-deagle/airline-20.i:747:5-747:64], [main, salethread@pthread-deagle/airline-20.i:747:5-747:64], [main, salethread@pthread-deagle/airline-20.i:747:5-747:64], [main, salethread@pthread-deagle/airline-20.i:747:5-747:64], [main, salethread@pthread-deagle/airline-20.i:747:5-747:64], [main, salethread@pthread-deagle/airline-20.i:747:5-747:64], [main, salethread@pthread-deagle/airline-20.i:747:5-747:64], [main, salethread@pthread-deagle/airline-20.i:747:5-747:64], [main, salethread@pthread-deagle/airline-20.i:747:5-747:64]}}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-20.i:752:7-752:45)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-deagle/airline-20.i:23:73-23:74)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-deagle/airline-20.i:723:9-723:72)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-deagle/airline-20.i:754:6-754:69)
+[Warning][Race] Memory location stopSales (race with conf. 110): (pthread-deagle/airline-20.i:718:5-718:14)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:725:7-725:20)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-20.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-20.i:721:7-721:17)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.876
+[Info] vars: 539, evals: 1431
+
+[Info] |called|=0
+
+Memory statistics: total=1165.20MB, max=15.81MB, minor=1163.07MB, major=16.83MB, promoted=14.70MB
+    minor collections=557  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

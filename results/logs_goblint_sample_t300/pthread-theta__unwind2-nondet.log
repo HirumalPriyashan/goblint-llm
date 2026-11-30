@@ -1,0 +1,32 @@
+docker run --rm --platform linux/amd64 --name gb_1d7453c786 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-theta/unwind2-nondet.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] _N, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, tmp, i, bound, lim, i, bound, lim, expression, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 28
+  dead: 0
+  total lines: 28
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-theta/unwind2-nondet.i:752:73-752:74)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 33
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.337
+[Info] vars: 98, evals: 162
+
+[Info] |called|=0
+
+Memory statistics: total=131.27MB, max=7.85MB, minor=129.19MB, major=8.92MB, promoted=6.83MB
+    minor collections=63  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

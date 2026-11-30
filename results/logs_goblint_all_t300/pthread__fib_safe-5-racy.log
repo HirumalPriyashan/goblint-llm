@@ -1,0 +1,44 @@
+docker run --rm --platform linux/amd64 --name gb_897bbd2be5 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread/fib_safe-5-racy.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, j, i___0, count, tmp, count, i___0, j___0, i___1, j___1, k, size, r, expression, correct, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread/fib_safe-5-racy.i:690:5-690:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread/fib_safe-5-racy.i:688:20-688:25)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread/fib_safe-5-racy.i:698:5-698:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread/fib_safe-5-racy.i:696:20-696:25)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread/fib_safe-5-racy.i:707:5-707:22)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread/fib_safe-5-racy.i:706:21-706:26)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 32
+  dead: 0
+  total lines: 32
+[Warning][Race] Memory location i (race with conf. 110): (pthread/fib_safe-5-racy.i:683:5-683:6)
+  write with thread:[main, t1@pthread/fib_safe-5-racy.i:721:3-721:53], lock:{[__VERIFIER_atomic]}, region:{i} (conf. 110)  (exp: & i) (pthread/fib_safe-5-racy.i:690:5-690:14)
+  read with thread:[main], mhp:{created={[main, t1@pthread/fib_safe-5-racy.i:721:3-721:53], [main, t2@pthread/fib_safe-5-racy.i:722:3-722:53]}}, region:{i} (conf. 110)  (exp: & i) (pthread/fib_safe-5-racy.i:725:6-725:34)
+[Warning][Race] Memory location j (race with conf. 110): (pthread/fib_safe-5-racy.i:683:8-683:9)
+  write with thread:[main, t2@pthread/fib_safe-5-racy.i:722:3-722:53], lock:{[__VERIFIER_atomic]}, region:{j} (conf. 110)  (exp: & j) (pthread/fib_safe-5-racy.i:698:5-698:14)
+  read with thread:[main], mhp:{created={[main, t1@pthread/fib_safe-5-racy.i:721:3-721:53], [main, t2@pthread/fib_safe-5-racy.i:722:3-722:53]}}, region:{j} (conf. 110)  (exp: & j) (pthread/fib_safe-5-racy.i:725:6-725:34)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread/fib_safe-5-racy.i:19:73-19:74)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 2
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.380
+[Info] vars: 99, evals: 400
+
+[Info] |called|=0
+
+Memory statistics: total=300.89MB, max=9.03MB, minor=298.82MB, major=10.03MB, promoted=7.95MB
+    minor collections=144  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

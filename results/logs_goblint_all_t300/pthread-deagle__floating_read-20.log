@@ -1,0 +1,39 @@
+docker run --rm --platform linux/amd64 --name gb_3d33c86d8e --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-deagle/floating_read-20.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] x, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, i___0, thread___0[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Deadcode] Function 'reach_error' is uncalled: 1 LLoC (pthread-deagle/floating_read-20.i:16:1-16:151)
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 727 (pthread-deagle/floating_read-20.i:727-727)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 16
+  dead: 2 (1 in uncalled functions)
+  total lines: 18
+[Warning][Race] Memory location x (race with conf. 110): (pthread-deagle/floating_read-20.i:710:10-710:11)
+  write with lock:{[__VERIFIER_atomic]}, region:{x} (conf. 110)  (exp: & x) (pthread-deagle/floating_read-20.i:714:3-714:13)
+  write with thread:[main, thread@pthread-deagle/floating_read-20.i:724:5-724:48], lock:{[__VERIFIER_atomic]}, region:{x} (conf. 110)  (exp: & x) (pthread-deagle/floating_read-20.i:714:3-714:13)
+  read with thread:[main], mhp:{created={[main, {thread@pthread-deagle/floating_read-20.i:724:5-724:48}], [main, thread@pthread-deagle/floating_read-20.i:724:5-724:48]}}, region:{x} (conf. 110)  (exp: & x) (pthread-deagle/floating_read-20.i:726:6-726:16)
+[Warning][Deadcode][CWE-571] condition 'x < 21L' is always true (pthread-deagle/floating_read-20.i:726:6-726:16)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.366
+[Info] vars: 115, evals: 201
+
+[Info] |called|=0
+
+Memory statistics: total=191.85MB, max=7.85MB, minor=189.78MB, major=9.10MB, promoted=7.03MB
+    minor collections=92  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

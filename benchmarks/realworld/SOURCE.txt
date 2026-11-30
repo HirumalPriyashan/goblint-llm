@@ -1,0 +1,15 @@
+Programs from https://github.com/goblint/bench.git at commit 10961f6d7aa69ea5acb00b05ef721efb5c25d23f, directory race-synthetic/.
+racy.c = <p>_comb.c with #line directives blanked; fixed.c = racy.c with <p>_comb.patch applied.
+Prepared by scripts/realworld_setup.py.
+
+sha256:
+dc7a97083aac958e11c443c46ff9559ca777e82b040ef5bf9f563d9eb0e0c7a6  c/pfscan/racy.c
+b9cdd3fd4da214506118ebe7d1b10c0c44ace6970bb7e49741612a87b4a9c442  c/pfscan/fixed.c
+24c7f3a1f961cd8fda2b61d357d6f6c1c9bdfd96279b951206101c734936f6ac  c/ctrace/racy.c
+8286f88b59628d8b6d907707fae2a99e55c0d27b6edf55966eaafaefc219c6ea  c/ctrace/fixed.c
+bbbaaeb6c6acb00654ea4f158fb6b5ddc5d6c2f07986d0f18b5c4a82ce706290  c/aget/racy.c
+5e6ccff67d95ab8422076ab0bdcc7dae69a76eb59eef40744f62b162785da42b  c/aget/fixed.c
+4cd0b85663c5fe3daa5aa8b5f1b826d63b8b77d782076171c39ed3ea6c3ac169  c/knot/racy.c
+a77b198031d68f8e9b43e2dd5b24c3204abed5ab5581df4d31f1254387b249b7  c/knot/fixed.c
+5d2ca9be56a92e061f37068101e6de7ac7d7a5ff261367ae81e8b6bf2f814bc4  c/smtprc/racy.c
+4b9c6738179e12b2626544ea110c86e1a6fb8e4dfc88d786a9d2467d13c5f4c4  c/smtprc/fixed.c

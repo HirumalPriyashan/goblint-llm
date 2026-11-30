@@ -1,0 +1,59 @@
+docker run --rm --platform linux/amd64 --name gb_05c0db5c73 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-divine/ring_1w1r-2.i
+
+[0;34m[Info] unrolling loop at pthread-divine/ring_1w1r-2.i:828:5-835:5 with factor 8[0;0;00m
+[0;34m[Info] unrolling loop at pthread-divine/ring_1w1r-2.i:843:5-847:5 with factor 8[0;0;00m
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] function ring_enqueue uses mod, enable congruence domain recursively for:[0;0;00m
+[0;34m[Info]   "down":[0;0;00m
+[0;34m[Info]   "up":[0;0;00m
+[0;34m[Info]     writer_fn[0;0;00m
+[0;34m[Info]     main[0;0;00m
+[0;34m[Info] function ring_dequeue uses mod, enable congruence domain recursively for:[0;0;00m
+[0;34m[Info]   "down":[0;0;00m
+[0;34m[Info]   "up":[0;0;00m
+[0;34m[Info]     reader_fn[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, val, i, last, tmp, tmp___0, tmp, x, x, __x, __x, __x, __bsx, tmp, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Deadcode] Function '__bswap_16' is uncalled: 1 LLoC (pthread-divine/ring_1w1r-2.i:63:1-67:1)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-divine/ring_1w1r-2.i:68:1-72:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-divine/ring_1w1r-2.i:73:15-77:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-divine/ring_1w1r-2.i:78:1-82:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-divine/ring_1w1r-2.i:83:1-87:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-divine/ring_1w1r-2.i:88:1-92:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 38
+  dead: 6 (6 in uncalled functions)
+  total lines: 44
+[Warning][Race] Memory location r.q[?] (race with conf. 110): (pthread-divine/ring_1w1r-2.i:852:10-852:11)
+  write with thread:[main], mhp:{created={[main, reader_fn@pthread-divine/ring_1w1r-2.i:854:5-854:59]}} (conf. 110)  (exp: & r->q[r->writer]) (pthread-divine/ring_1w1r-2.i:811:5-811:26)
+  read with thread:[main, reader_fn@pthread-divine/ring_1w1r-2.i:854:5-854:59] (conf. 110)  (exp: & r->q[r->reader]) (pthread-divine/ring_1w1r-2.i:815:10-815:31)
+[Warning][Race] Memory location r.reader (race with conf. 110): (pthread-divine/ring_1w1r-2.i:852:10-852:11)
+  write with thread:[main, reader_fn@pthread-divine/ring_1w1r-2.i:854:5-854:59] (conf. 110)  (exp: & r->reader) (pthread-divine/ring_1w1r-2.i:816:5-816:36)
+  read with thread:[main], mhp:{created={[main, reader_fn@pthread-divine/ring_1w1r-2.i:854:5-854:59]}} (conf. 110)  (exp: & r->reader) (pthread-divine/ring_1w1r-2.i:810:14-810:46)
+[Warning][Race] Memory location r.writer (race with conf. 110): (pthread-divine/ring_1w1r-2.i:852:10-852:11)
+  write with thread:[main], mhp:{created={[main, reader_fn@pthread-divine/ring_1w1r-2.i:854:5-854:59]}} (conf. 110)  (exp: & r->writer) (pthread-divine/ring_1w1r-2.i:812:5-812:36)
+  read with thread:[main, reader_fn@pthread-divine/ring_1w1r-2.i:854:5-854:59] (conf. 110)  (exp: & r->writer) (pthread-divine/ring_1w1r-2.i:820:12-820:34)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-divine/ring_1w1r-2.i:803:73-803:74)
+[Warning][Deadcode][CWE-570] condition '! (last == 8L)' is always false (pthread-divine/ring_1w1r-2.i:836:6-836:45)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 28
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.660
+[Info] vars: 346, evals: 651
+
+[Info] |called|=0
+
+Memory statistics: total=674.57MB, max=11.95MB, minor=672.39MB, major=13.68MB, promoted=11.50MB
+    minor collections=323  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

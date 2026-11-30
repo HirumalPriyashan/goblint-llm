@@ -1,0 +1,32 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Static race detection.}
+Lockset-based detectors such as RacerX~\cite{engler2003racerx}, RELAY~\cite{voung2007relay} and
+Locksmith~\cite{pratikakis2006locksmith} check that each shared location is consistently guarded;
+Chord~\cite{naik2006chord} and RacerD~\cite{blackshear2018racerd} prune candidate access pairs in
+stages and favour confident reports over proofs. Goblint~\cite{vojdani2016goblint,schwarz2021tmai,
+saan2023goblint,schwarz2026digest} instead proves race freedom by thread-modular abstract
+interpretation~\cite{mine2011}; RacerF~\cite{dacik2025racerf} combines an under-approximation that
+reports races with an over-approximation that proves their absence. Dynamic detectors (Eraser's
+locksets~\cite{savage1997eraser}, FastTrack's happens-before~\cite{flanagan2009fasttrack},
+ThreadSanitizer~\cite{serebryany2009tsan}) define the two kinds of ordering reasoning our prompt asks
+for, but need executions.
+
+\paragraph{LLMs for races.}
+Chen et~al.~\cite{chen2023drbml} found that GPT-4 detects OpenMP races in DataRaceBench about as well as
+a dynamic tool but identifies the racing pair poorly. Jain and Purandare~\cite{jain2025concurrent} and
+DRPBench~\cite{guo2026drpbench} evaluate LLMs on SV-COMP concurrency programs and report models that
+answer ``race'' almost everywhere, distraction by unrelated accesses and missed synchronisation; both
+compare LLMs only with each other. ConSynergy~\cite{feng2025consynergy} combines slicing, LLM reasoning and
+an SMT check for concurrency bugs on OpenMP and Juliet programs.
+
+\paragraph{Neuro-symbolic static analysis.}
+LLift~\cite{li2024llift} lets an LLM decide warnings a bug finder leaves undecided;
+LLMDFA~\cite{wang2024llmdfa} splits data-flow analysis into small LLM tasks and hands path feasibility to
+synthesised scripts and a solver; LLMSAN~\cite{wang2024llmsan} validates LLM-proposed data-flow paths
+property by property; IRIS~\cite{li2025iris} infers taint specifications for CodeQL; and
+BugLens~\cite{li2025buglens} refines analyser warnings with structured LLM reasoning. Lemur~\cite{wu2024lemur}
+keeps verification sound by having a verifier check LLM-proposed invariants; our checks test evidence,
+not soundness. None of these targets data races in C or compares with a sound race verifier under SV-COMP
+scoring, which is the setting of this study.

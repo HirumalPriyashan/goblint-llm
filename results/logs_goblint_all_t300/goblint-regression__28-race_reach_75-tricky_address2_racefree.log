@@ -1,0 +1,54 @@
+docker run --rm --platform linux/amd64 --name gb_0b41b9e408 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint goblint-regression/28-race_reach_75-tricky_address2_racefree.i
+
+[0;34m[Info] unrolling loop at goblint-regression/28-race_reach_75-tricky_address2_racefree.i:949:3-950:49 with factor 10[0;0;00m
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, i___0, i___1, i___2, tmp, tmp___0, tmp___1, i, tmp, tmp___0, tmp___1, cond, cond, __x, __x, __x, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:944:84-944:97)
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:944:192-944:205)
+[Warning][Unknown] unlocking mutex (a[def_exc:Unknown int([-31,31]); intervals:[-2147483647,2147483646]; enums:not {} ([-31,31]); congruences:ℤ].mutex) which may not be held (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:945:3-945:34)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:955:84-955:97)
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:955:192-955:205)
+[Warning][Unknown] unlocking mutex (a[def_exc:Unknown int([-31,31]); intervals:[-2147483647,2147483646]; enums:not {} ([-31,31]); congruences:ℤ].mutex) which may not be held (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:956:3-956:36)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:62:1-66:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:67:1-71:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:72:1-76:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:77:1-81:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:82:1-86:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 25
+  dead: 5 (5 in uncalled functions)
+  total lines: 30
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:944:402-944:404)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:944:415-944:417)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:955:254-955:256)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:955:267-955:269)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:955:402-955:404)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:955:415-955:417)
+[Warning][Deadcode][CWE-570] condition '0' is always false (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:928:73-928:74)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:944:146-944:148)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:944:254-944:256)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:944:267-944:269)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_75-tricky_address2_racefree.i:955:146-955:148)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 10
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.837
+[Info] vars: 270, evals: 836
+
+[Info] |called|=0
+
+Memory statistics: total=1213.50MB, max=13.74MB, minor=1211.27MB, major=15.90MB, promoted=13.67MB
+    minor collections=580  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

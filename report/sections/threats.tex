@@ -1,0 +1,27 @@
+\section{Threats to Validity}
+\label{sec:threats}
+
+\paragraph{Construct.}
+SV-COMP labels are the ground truth; a wrong label would penalise a correct tool. Goblint's \cmd{true} is
+scored against these labels, never used as ground truth itself, since sound tools are not always sound in
+practice~\cite{holter2025racelost}. A task-level ``race'' verdict counts as a TP even if the cited pair is
+wrong; we check the cited variable against Goblint's warnings automatically, not by hand, and the failure
+labels of Table~\ref{tab:failures} come from rules, not from reading each task. The bug-finder view is our
+reading of Goblint's warnings, not how Goblint competes. Goblint runs one configuration, not the sequence of
+its SV-COMP~2026 entry, whose more precise steps could prove some of the 80 race-free tasks it leaves
+undecided; that would only favour Goblint.
+
+\paragraph{External.}
+The subjects come from one benchmark family and are mostly synthetic; after preparation the median
+program has 80 lines (72 non-blank). Two almost entirely race-free directories, \cmd{pthread-wmm} and \cmd{weaver}
+(one racy task among 458), make up 44\% of the tasks, so totals depend heavily on them, which is why we also report per
+directory. The five real programs of Section~\ref{sec:realworld} are a start, not a sample: each has
+one known race, three injected, and other reports are unlabelled, so they measure recall of that race,
+not precision.
+We evaluate one model; results may not carry over to other models.
+
+\paragraph{Contamination and fairness.}
+SV-COMP and the real programs have been public for years, so the model may have seen them~\cite{cheng2025contamination}.
+Removing comments and file names removes label hints, not memory, and the remaining \cmd{\_\_VERIFIER\_*}
+calls reveal where a program comes from. The two tools use different resources (CPU under emulation vs a
+remote GPU service), so we report their costs side by side rather than as a ratio.

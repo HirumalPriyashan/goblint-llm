@@ -1,0 +1,57 @@
+docker run --rm --platform linux/amd64 --name gb_fcc1c8b0df --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-ext/25_stack_longest-2.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] state, top, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, r, arg, tmp, r, tmp, newTop, d, oldTop, curr_alloc_idx[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Deadcode] Function 'init' is uncalled: 2 LLoC (pthread-ext/25_stack_longest-2.i:731:1-733:1)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 767 (pthread-ext/25_stack_longest-2.i:767-767)
+[Warning][Deadcode] Function 'push_loop' has dead code:
+  on line 745 (pthread-ext/25_stack_longest-2.i:745-745)
+[Warning][Deadcode] Function 'thr1' has dead code:
+  on line 761 (pthread-ext/25_stack_longest-2.i:761-761)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 52
+  dead: 5 (2 in uncalled functions)
+  total lines: 57
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/25_stack_longest-2.i:766:8-766:9)
+[Warning][Race] Memory location top (race with conf. 110): (pthread-ext/25_stack_longest-2.i:691:5-691:8)
+  write with lock:{m2}, region:{top} (conf. 110)  (exp: & top) (pthread-ext/25_stack_longest-2.i:706:2-706:9)
+  write with thread:[main, thr1@pthread-ext/25_stack_longest-2.i:766:13-766:43], lock:{m2}, region:{top} (conf. 110)  (exp: & top) (pthread-ext/25_stack_longest-2.i:706:2-706:9)
+  write with lock:{[__VERIFIER_atomic], m}, region:{top} (conf. 110)  (exp: & top) (pthread-ext/25_stack_longest-2.i:725:3-725:15)
+  write with thread:[main, thr1@pthread-ext/25_stack_longest-2.i:766:13-766:43], lock:{[__VERIFIER_atomic], m}, region:{top} (conf. 110)  (exp: & top) (pthread-ext/25_stack_longest-2.i:725:3-725:15)
+  read with lock:{[__VERIFIER_atomic]}, region:{top} (conf. 110)  (exp: & top) (pthread-ext/25_stack_longest-2.i:709:5-709:13)
+  read with thread:[main, thr1@pthread-ext/25_stack_longest-2.i:766:13-766:43], lock:{[__VERIFIER_atomic]}, region:{top} (conf. 110)  (exp: & top) (pthread-ext/25_stack_longest-2.i:709:5-709:13)
+  read with lock:{m}, region:{top} (conf. 110)  (exp: & top) (pthread-ext/25_stack_longest-2.i:722:3-722:15)
+  read with thread:[main, thr1@pthread-ext/25_stack_longest-2.i:766:13-766:43], lock:{m}, region:{top} (conf. 110)  (exp: & top) (pthread-ext/25_stack_longest-2.i:722:3-722:15)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-ext/25_stack_longest-2.i:13:73-13:74)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/25_stack_longest-2.i:741:8-741:9)
+[Warning][Deadcode][CWE-571] condition 'state == 1' (possibly inserted by CIL) is always true (pthread-ext/25_stack_longest-2.i:756:2-756:8)
+[Warning][Race] Memory location memory[?] (race with conf. 110): (pthread-ext/25_stack_longest-2.i:688:5-688:22)
+  write with region:{memory[?]} (conf. 110)  (exp: & memory[newTop]) (pthread-ext/25_stack_longest-2.i:720:3-720:23)
+  write with thread:[main, thr1@pthread-ext/25_stack_longest-2.i:766:13-766:43], region:{memory[?]} (conf. 110)  (exp: & memory[newTop]) (pthread-ext/25_stack_longest-2.i:720:3-720:23)
+  write with lock:{m}, region:{memory[?]} (conf. 110)  (exp: & memory[newTop + 1]) (pthread-ext/25_stack_longest-2.i:723:3-723:28)
+  write with thread:[main, thr1@pthread-ext/25_stack_longest-2.i:766:13-766:43], lock:{m}, region:{memory[?]} (conf. 110)  (exp: & memory[newTop + 1]) (pthread-ext/25_stack_longest-2.i:723:3-723:28)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 5
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.412
+[Info] vars: 276, evals: 480
+
+[Info] |called|=0
+
+Memory statistics: total=315.01MB, max=10.39MB, minor=312.92MB, major=10.75MB, promoted=8.66MB
+    minor collections=151  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

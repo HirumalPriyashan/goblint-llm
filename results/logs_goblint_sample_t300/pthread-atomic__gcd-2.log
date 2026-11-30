@@ -1,0 +1,53 @@
+docker run --rm --platform linux/amd64 --name gb_0a03c8fe80 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-atomic/gcd-2.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] function check_gcd uses mod, enable congruence domain recursively for:[0;0;00m
+[0;34m[Info]   "down":[0;0;00m
+[0;34m[Info]     assume_abort_if_not[0;0;00m
+[0;34m[Info]     __VERIFIER_nondet_uint[0;0;00m
+[0;34m[Info]     __VERIFIER_assert[0;0;00m
+[0;34m[Info]     reach_error[0;0;00m
+[0;34m[Info]   "up":[0;0;00m
+[0;34m[Info]     main[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] a, b, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, a_in, b_in, tmp, tmp___0, tmp___1, guessed_gcd, gcd, tmp, a_in, b_in, __x, __x, __x, __bsx, tmp, __bsx, tmp, cond, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-191] Unsigned integer underflow in binary - (pthread-atomic/gcd-2.i:699:5-699:10)
+[Warning][Integer > Overflow][CWE-191] Unsigned integer underflow in binary - (pthread-atomic/gcd-2.i:704:5-704:10)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-atomic/gcd-2.i:78:1-82:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-atomic/gcd-2.i:83:1-87:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-atomic/gcd-2.i:88:1-92:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-atomic/gcd-2.i:93:1-97:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-atomic/gcd-2.i:98:1-102:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 49
+  dead: 5 (5 in uncalled functions)
+  total lines: 54
+[Warning][Race] Memory location a (race with conf. 110): (pthread-atomic/gcd-2.i:695:10-695:11)
+  write with thread:[main, dec_a@pthread-atomic/gcd-2.i:729:3-729:35], lock:{[__VERIFIER_atomic]}, region:{a} (conf. 110)  (exp: & a) (pthread-atomic/gcd-2.i:699:5-699:10)
+  read with thread:[main, dec_b@pthread-atomic/gcd-2.i:730:3-730:35], region:{a} (conf. 110)  (exp: & a) (pthread-atomic/gcd-2.i:718:9-718:13)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-atomic/gcd-2.i:12:73-12:74)
+[Warning][Race] Memory location b (race with conf. 110): (pthread-atomic/gcd-2.i:695:13-695:14)
+  write with thread:[main, dec_b@pthread-atomic/gcd-2.i:730:3-730:35], lock:{[__VERIFIER_atomic]}, region:{b} (conf. 110)  (exp: & b) (pthread-atomic/gcd-2.i:704:5-704:10)
+  read with thread:[main, dec_a@pthread-atomic/gcd-2.i:729:3-729:35], region:{b} (conf. 110)  (exp: & b) (pthread-atomic/gcd-2.i:709:9-709:13)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 2
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.344
+[Info] vars: 128, evals: 151
+
+[Info] |called|=0
+
+Memory statistics: total=169.06MB, max=7.85MB, minor=166.99MB, major=9.17MB, promoted=7.09MB
+    minor collections=81  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

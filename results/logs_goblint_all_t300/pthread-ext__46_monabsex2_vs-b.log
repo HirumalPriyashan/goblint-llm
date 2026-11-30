@@ -1,0 +1,54 @@
+docker run --rm --platform linux/amd64 --name gb_05efe7f721 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-ext/46_monabsex2_vs-b.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] s, l, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, __x, __x, __x, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-ext/46_monabsex2_vs-b.i:67:1-71:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-ext/46_monabsex2_vs-b.i:72:1-76:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-ext/46_monabsex2_vs-b.i:77:1-81:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-ext/46_monabsex2_vs-b.i:82:1-86:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-ext/46_monabsex2_vs-b.i:87:1-91:1)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 697 (pthread-ext/46_monabsex2_vs-b.i:697-697)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 8
+  dead: 6 (5 in uncalled functions)
+  total lines: 14
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-ext/46_monabsex2_vs-b.i:12:73-12:74)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/46_monabsex2_vs-b.i:689:3-689:13)
+[Warning][Race] Memory location s (race with conf. 110): (pthread-ext/46_monabsex2_vs-b.i:684:7-684:12)
+  write with region:{s} (conf. 110)  (exp: & s) (pthread-ext/46_monabsex2_vs-b.i:689:3-689:13)
+  write with thread:[main, thr1@pthread-ext/46_monabsex2_vs-b.i:696:12-696:42], region:{s} (conf. 110)  (exp: & s) (pthread-ext/46_monabsex2_vs-b.i:689:3-689:13)
+  read with region:{s} (conf. 110)  (exp: & s) (pthread-ext/46_monabsex2_vs-b.i:688:7-688:17)
+  read with thread:[main, thr1@pthread-ext/46_monabsex2_vs-b.i:696:12-696:42], region:{s} (conf. 110)  (exp: & s) (pthread-ext/46_monabsex2_vs-b.i:688:7-688:17)
+  read with region:{s} (conf. 110)  (exp: & s) (pthread-ext/46_monabsex2_vs-b.i:689:3-689:13)
+  read with thread:[main, thr1@pthread-ext/46_monabsex2_vs-b.i:696:12-696:42], region:{s} (conf. 110)  (exp: & s) (pthread-ext/46_monabsex2_vs-b.i:689:3-689:13)
+[Warning][Race] Memory location l (race with conf. 110): (pthread-ext/46_monabsex2_vs-b.i:685:7-685:12)
+  write with region:{l} (conf. 110)  (exp: & l) (pthread-ext/46_monabsex2_vs-b.i:690:2-690:7)
+  write with thread:[main, thr1@pthread-ext/46_monabsex2_vs-b.i:696:12-696:42], region:{l} (conf. 110)  (exp: & l) (pthread-ext/46_monabsex2_vs-b.i:690:2-690:7)
+  read with region:{l} (conf. 110)  (exp: & l) (pthread-ext/46_monabsex2_vs-b.i:688:7-688:17)
+  read with thread:[main, thr1@pthread-ext/46_monabsex2_vs-b.i:696:12-696:42], region:{l} (conf. 110)  (exp: & l) (pthread-ext/46_monabsex2_vs-b.i:688:7-688:17)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/46_monabsex2_vs-b.i:696:9-696:10)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.387
+[Info] vars: 69, evals: 126
+
+[Info] |called|=0
+
+Memory statistics: total=106.50MB, max=7.85MB, minor=104.43MB, major=8.39MB, promoted=6.32MB
+    minor collections=51  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

@@ -1,0 +1,28 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We compared Goblint, a sound abstract interpreter, with \sys{}, a neuro-symbolic race detector we designed
+around one division of labour: tools state what the syntax shows and check what the LLM claims, and the
+LLM decides whether accesses are ordered. On all 1030 SV-COMP no-data-race tasks, Goblint is never
+wrong as a verifier, fast, and silent on every racy task; as a bug finder it misses nothing but raises 77
+false alarms on idioms whose ordering does not come from locks or joins, such as atomic-flag mutual
+exclusion and join counters. \sys{} answers 42--44 of those 77 correctly, but overall it scores $-5940$,
+below both Goblint views and below a one-call prompt without facts, at about 16\,s and two LLM calls per
+task. Its 380 false alarms come almost all from programs that use SV-COMP's atomic sections, where the
+facts report no synchronisation; with the facts withheld from both LLM calls the score rises to $-491$,
+still below both Goblint views. Missed races (22--23 in either configuration) decide that even the
+Goblint-first hybrid scores below Goblint alone, at best 733. The review adds 857 to 1227 points to \sys{}'s runs and 2167
+without facts for the LLM, mostly through abstention. On five real programs Goblint's warnings cover four of the five known races, among
+hundreds of others; the LLM configurations report at most two.
+
+Three lessons stand out. A tool that feeds an LLM must not phrase an incomplete search as a negative
+fact: ``none found'' was read as ``none exist''. A reviewer that is the same model with the same inputs
+catches fabricated evidence but not a shared misconception, so independence of evidence matters more than
+a second opinion: on the same first answers, withholding the facts from the judge raised the share of
+false alarms the review withdrew from 28\% to 69\%. And under asymmetric scoring abstention is the LLM's most useful move, but missed races,
+not false alarms, decide whether an LLM can add to a sound verifier. Keeping the test set out of an
+agent-assisted design loop also needed an explicit rule.
+
+\paragraph{Artifact.}
+Code, prompts, task lists, Goblint and LLM results, analysis scripts and this report's source:
+\url{https://github.com/HirumalPriyashan/goblint-llm.git}. The README gives the commands to reproduce every table.

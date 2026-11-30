@@ -1,0 +1,82 @@
+docker run --rm --platform linux/amd64 --name gb_4248ba31b7 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-wmm/mix043.opt.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] z$w_buff0_used, z$r_buff0_thd0, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, tmp, tmp___0, tmp___1, tmp___2, tmp___3, tmp___4, tmp___5, tmp___7, tmp, tmp___0, tmp, __x, __x, __x, __bsx, tmp, __bsx, tmp, expression, cond[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-wmm/mix043.opt.i:762:3-762:42)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-wmm/mix043.opt.i:777:3-777:42)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-wmm/mix043.opt.i:797:3-797:42)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-wmm/mix043.opt.i:833:3-833:42)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-wmm/mix043.opt.i:85:1-89:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-wmm/mix043.opt.i:90:1-94:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-wmm/mix043.opt.i:95:1-99:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-wmm/mix043.opt.i:100:1-104:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-wmm/mix043.opt.i:105:1-109:1)
+[Warning][Deadcode] Function 'fence' is uncalled: 1 LLoC (pthread-wmm/mix043.opt.i:837:1-839:1)
+[Warning][Deadcode] Function 'isync' is uncalled: 1 LLoC (pthread-wmm/mix043.opt.i:840:1-842:1)
+[Warning][Deadcode] Function 'lwfence' is uncalled: 1 LLoC (pthread-wmm/mix043.opt.i:843:1-845:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 118
+  dead: 8 (8 in uncalled functions)
+  total lines: 126
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix043.opt.i:861:3-861:104)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff1_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix043.opt.i:861:3-861:104)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix043.opt.i:862:3-862:80)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix043.opt.i:863:3-863:116)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff1_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix043.opt.i:863:3-863:116)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix043.opt.i:864:3-864:80)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix043.opt.i:865:3-865:116)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff1_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix043.opt.i:865:3-865:116)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-wmm/mix043.opt.i:17:73-17:74)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd0' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:872:3-872:163)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd0' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:872:3-872:163)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff1_thd0' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:872:3-872:163)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd0' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:873:3-873:209)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd0' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:873:3-873:209)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff1_thd0' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:873:3-873:209)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd3' (possibly inserted by CIL) is always false (pthread-wmm/mix043.opt.i:790:3-790:104)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff1_thd3' (possibly inserted by CIL) is always false (pthread-wmm/mix043.opt.i:790:3-790:104)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd0' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:874:3-874:209)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd0' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:874:3-874:209)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff1_thd0' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:874:3-874:209)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd3' (possibly inserted by CIL) is always false (pthread-wmm/mix043.opt.i:791:3-791:80)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd3' (possibly inserted by CIL) is always false (pthread-wmm/mix043.opt.i:792:3-792:116)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff1_thd3' (possibly inserted by CIL) is always false (pthread-wmm/mix043.opt.i:792:3-792:116)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd0' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:875:3-875:228)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd3' (possibly inserted by CIL) is always false (pthread-wmm/mix043.opt.i:793:3-793:80)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd0' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:875:3-875:228)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff1_thd0' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:875:3-875:228)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd3' (possibly inserted by CIL) is always false (pthread-wmm/mix043.opt.i:794:3-794:116)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff1_thd3' (possibly inserted by CIL) is always false (pthread-wmm/mix043.opt.i:794:3-794:116)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd0' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:876:3-876:222)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd0' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:876:3-876:222)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff1_thd0' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:876:3-876:222)
+[Warning][Deadcode][CWE-571] condition 'z$w_buff0_used' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:808:3-808:57)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd0' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:877:3-877:228)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd0' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:877:3-877:228)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff1_thd0' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:877:3-877:228)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd0' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:878:3-878:222)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd0' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:878:3-878:222)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff1_thd0' (possibly inserted by CIL) is always true (pthread-wmm/mix043.opt.i:878:3-878:222)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.769
+[Info] vars: 558, evals: 1680
+
+[Info] |called|=0
+
+Memory statistics: total=1114.21MB, max=15.81MB, minor=1112.07MB, major=19.48MB, promoted=17.33MB
+    minor collections=533  major collections=7 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

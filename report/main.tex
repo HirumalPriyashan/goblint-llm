@@ -1,0 +1,106 @@
+\documentclass[sigconf]{acmart}
+
+% ---- course report: no ACM rights block, reference format or conference footer
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference[CS6215 Project]{CS6215 Advanced Topics in Program Analysis}{Fall 2026}{National
+  University of Singapore}
+\acmBooktitle{}
+\acmDOI{}
+\acmISBN{}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+
+% ---- draft markers: every \todo / \tbd must be gone before submission
+% (build.sh final defines \finalbuild, which hides them)
+\newif\ifdraft
+\ifdefined\finalbuild \draftfalse \else \drafttrue \fi
+\ifdraft
+  \newcommand{\todo}[1]{{\color{red}\textbf{[TODO:} #1\textbf{]}}}
+  \newcommand{\tbd}{{\color{red}\textbf{??}}}
+\else
+  \newcommand{\todo}[1]{}
+  \newcommand{\tbd}{}
+\fi
+
+\newcommand{\sys}{\textsc{RaceLLM}}
+% code names; long identifiers may break after an underscore
+\newcommand{\cmd}[1]{{\ttfamily\let\_\brkunderscore#1}}
+\newcommand{\brkunderscore}{\textunderscore\allowbreak}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\RQ}[1]{\textbf{RQ#1}}
+
+\lstdefinestyle{c}{language=C, basicstyle=\ttfamily\scriptsize, numbers=left, numberstyle=\tiny,
+  numbersep=4pt, xleftmargin=10pt, columns=fullflexible, keepspaces=true, showstringspaces=false,
+  keywordstyle=\bfseries}
+\lstdefinestyle{plain}{basicstyle=\ttfamily\scriptsize, columns=fullflexible, keepspaces=true,
+  breaklines=true, breakindent=10pt}
+
+\begin{document}
+
+\title{A Neuro-symbolic Data-Race Detector for C Compared with Goblint}
+
+\author{Hirumal Perera}
+\authornote{NUS student ID: A0358067U}
+\affiliation{%
+  \department{School of Computing}
+  \institution{National University of Singapore}
+  \country{Singapore}}
+\email{hirumal@u.nus.edu}
+
+\begin{abstract}
+A data race in a multithreaded C program is undefined behaviour, and finding one by testing depends on
+hitting the right interleaving. Sound static analysers such as Goblint can prove race freedom, but they
+answer ``unknown'' whenever their abstraction cannot exclude a race. We ask whether a large language model
+(LLM), guided and checked by lightweight symbolic components, can answer the same question on the same
+programs. We present \sys{}, a neuro-symbolic race detector we designed for this study. It strips label
+leaks from the program, uses Clang to extract syntactic facts (threads, joins, shared variables with the
+lines that access them, synchronisation calls) that deliberately make no claim about ordering, asks the
+LLM for an answer backed by line-level evidence, and reviews that answer before accepting it: code checks
+refute claims the program text contradicts, and a second, adversarial LLM call looks for a missed race or
+for what orders a claimed one. We compare \sys{} with Goblint~2.9.0 on all 1030 SV-COMP~2026
+no-data-race tasks under SV-COMP scoring. Goblint never gives a wrong verdict, but proves only 714 of 794
+race-free tasks race-free and never answers ``racy''; read as a bug finder, it flags 232 of 236 racy
+tasks at the cost of 77 false alarms. \sys{}, with Qwen~3.6 35B, flags 188 of the 236 racy tasks and
+misses 23, but raises 380 false alarms and answers only 341 of the 794 race-free tasks correctly (means of
+three runs). It scores far below both views ($-5940$ against 1428 and 428), and below a single prompt
+without facts, which flags 185 racy tasks, misses 51 and raises 73 false alarms ($-1173$). Most of the gap has one cause
+we did not foresee: the facts report no synchronisation in programs that use SV-COMP's atomic sections,
+and the model takes that as evidence of a race; 97\% of its false alarms are in such programs. With the facts withheld from both
+LLM calls, the same review withdraws 69\% of the false alarms instead of 12\%, leaving 54 (with 165 racy
+tasks flagged and 22 missed), and the score rises to $-491$, above every one-call prompt but still below
+both Goblint views. The review adds up to 2167 points, mostly by abstaining, and every hybrid that gives
+the LLM only Goblint's undecided tasks still scores below Goblint alone (at best 733, with 16 false alarms
+and 22 missed races). On five real programs of 1.3k--5.7k lines with one known race
+each, Goblint's warnings cover four (it times out on the fifth) among 3 to 207 per program, while no LLM
+configuration reports more than two.
+\end{abstract}
+
+\keywords{data race detection, static analysis, abstract interpretation, large language models,
+neuro-symbolic program analysis}
+
+\maketitle
+
+\input{sections/intro}
+\input{sections/prelim}
+\input{sections/approach}
+\input{sections/setup}
+\input{sections/results}
+\input{sections/extension}
+\input{sections/realworld}
+\input{sections/threats}
+\input{sections/related}
+\input{sections/conclusion}
+\input{sections/ai-usage}
+
+\bibliographystyle{ACM-Reference-Format-citeorder} % references in order of first citation
+\bibliography{refs}
+
+\end{document}

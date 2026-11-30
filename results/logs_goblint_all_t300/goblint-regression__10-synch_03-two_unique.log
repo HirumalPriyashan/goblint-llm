@@ -1,0 +1,31 @@
+docker run --rm --platform linux/amd64 --name gb_afedd4702d --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint goblint-regression/10-synch_03-two_unique.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 10
+  dead: 0
+  total lines: 10
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.260
+[Info] vars: 33, evals: 29
+
+[Info] |called|=0
+
+Memory statistics: total=50.65MB, max=7.85MB, minor=48.51MB, major=8.47MB, promoted=6.33MB
+    minor collections=25  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

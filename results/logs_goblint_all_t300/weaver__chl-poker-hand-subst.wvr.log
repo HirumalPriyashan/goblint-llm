@@ -1,0 +1,35 @@
+docker run --rm --platform linux/amd64 --name gb_dab0d41af7 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint weaver/chl-poker-hand-subst.wvr.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] malloc wrapper: create_fresh_int_array[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/chl-poker-hand-subst.wvr.c:62:7-62:28)
+[Warning][Integer > Overflow][CWE-190][CWE-191] Signed integer overflow and underflow in binary - (weaver/chl-poker-hand-subst.wvr.c:363:10-363:15)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/chl-poker-hand-subst.wvr.c:147:9-147:30)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/chl-poker-hand-subst.wvr.c:231:9-231:30)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 346 (weaver/chl-poker-hand-subst.wvr.c:346-346)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 266
+  dead: 1
+  total lines: 267
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 24
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:02.118
+[Info] vars: 2336, evals: 7006
+
+[Info] |called|=0
+
+Memory statistics: total=6484.44MB, max=24.04MB, minor=6481.92MB, major=56.36MB, promoted=53.83MB
+    minor collections=3097  major collections=13 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

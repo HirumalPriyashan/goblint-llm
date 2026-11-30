@@ -1,0 +1,67 @@
+docker run --rm --platform linux/amd64 --name gb_6fcb07617b --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-ext/47_ticket_lock_hc_backoff_vs.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] s, t, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, tmp, l, __x, __x, __x, __bsx, tmp, __bsx, tmp, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-191] Unsigned integer underflow in arithmethic conversion (pthread-ext/47_ticket_lock_hc_backoff_vs.i:693:3-693:31)
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in + (pthread-ext/47_ticket_lock_hc_backoff_vs.i:704:5-704:8)
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in + (pthread-ext/47_ticket_lock_hc_backoff_vs.i:695:3-695:12)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-ext/47_ticket_lock_hc_backoff_vs.i:72:1-76:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-ext/47_ticket_lock_hc_backoff_vs.i:77:1-81:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-ext/47_ticket_lock_hc_backoff_vs.i:82:1-86:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-ext/47_ticket_lock_hc_backoff_vs.i:87:1-91:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-ext/47_ticket_lock_hc_backoff_vs.i:92:1-96:1)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 713 (pthread-ext/47_ticket_lock_hc_backoff_vs.i:713-713)
+[Warning][Deadcode] Function 'thr1' has dead code:
+  on line 706 (pthread-ext/47_ticket_lock_hc_backoff_vs.i:706-706)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 18
+  dead: 7 (5 in uncalled functions)
+  total lines: 25
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-ext/47_ticket_lock_hc_backoff_vs.i:17:73-17:74)
+[Warning][Race] Memory location s (race with conf. 110): (pthread-ext/47_ticket_lock_hc_backoff_vs.i:689:19-689:24)
+  write with region:{s} (conf. 110)  (exp: & s) (pthread-ext/47_ticket_lock_hc_backoff_vs.i:704:5-704:8)
+  write with thread:[main, thr1@pthread-ext/47_ticket_lock_hc_backoff_vs.i:711:34-711:64], region:{s} (conf. 110)  (exp: & s) (pthread-ext/47_ticket_lock_hc_backoff_vs.i:704:5-704:8)
+  write with thread:[main], mhp:{created={[main, thr1@pthread-ext/47_ticket_lock_hc_backoff_vs.i:711:34-711:64], [main, {thr1@pthread-ext/47_ticket_lock_hc_backoff_vs.i:711:34-711:64}]}}, region:{s} (conf. 110)  (exp: & s) (pthread-ext/47_ticket_lock_hc_backoff_vs.i:704:5-704:8)
+  read with region:{s} (conf. 110)  (exp: & s) (pthread-ext/47_ticket_lock_hc_backoff_vs.i:702:58-702:64)
+  read with thread:[main, thr1@pthread-ext/47_ticket_lock_hc_backoff_vs.i:711:34-711:64], region:{s} (conf. 110)  (exp: & s) (pthread-ext/47_ticket_lock_hc_backoff_vs.i:702:58-702:64)
+  read with thread:[main], mhp:{created={[main, thr1@pthread-ext/47_ticket_lock_hc_backoff_vs.i:711:34-711:64], [main, {thr1@pthread-ext/47_ticket_lock_hc_backoff_vs.i:711:34-711:64}]}}, region:{s} (conf. 110)  (exp: & s) (pthread-ext/47_ticket_lock_hc_backoff_vs.i:702:58-702:64)
+  read with region:{s} (conf. 110)  (exp: & s) (pthread-ext/47_ticket_lock_hc_backoff_vs.i:704:5-704:8)
+  read with thread:[main, thr1@pthread-ext/47_ticket_lock_hc_backoff_vs.i:711:34-711:64], region:{s} (conf. 110)  (exp: & s) (pthread-ext/47_ticket_lock_hc_backoff_vs.i:704:5-704:8)
+  read with thread:[main], mhp:{created={[main, thr1@pthread-ext/47_ticket_lock_hc_backoff_vs.i:711:34-711:64], [main, {thr1@pthread-ext/47_ticket_lock_hc_backoff_vs.i:711:34-711:64}]}}, region:{s} (conf. 110)  (exp: & s) (pthread-ext/47_ticket_lock_hc_backoff_vs.i:704:5-704:8)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/47_ticket_lock_hc_backoff_vs.i:700:7-700:8)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/47_ticket_lock_hc_backoff_vs.i:702:48-702:49)
+[Warning][Race] Memory location c (race with conf. 110): (pthread-ext/47_ticket_lock_hc_backoff_vs.i:697:10-697:15)
+  write with region:{c} (conf. 110)  (exp: & c) (pthread-ext/47_ticket_lock_hc_backoff_vs.i:703:3-703:8)
+  write with thread:[main, thr1@pthread-ext/47_ticket_lock_hc_backoff_vs.i:711:34-711:64], region:{c} (conf. 110)  (exp: & c) (pthread-ext/47_ticket_lock_hc_backoff_vs.i:703:3-703:8)
+  write with thread:[main], mhp:{created={[main, thr1@pthread-ext/47_ticket_lock_hc_backoff_vs.i:711:34-711:64], [main, {thr1@pthread-ext/47_ticket_lock_hc_backoff_vs.i:711:34-711:64}]}}, region:{c} (conf. 110)  (exp: & c) (pthread-ext/47_ticket_lock_hc_backoff_vs.i:703:3-703:8)
+  write with region:{c} (conf. 110)  (exp: & c) (pthread-ext/47_ticket_lock_hc_backoff_vs.i:703:73-703:78)
+  write with thread:[main, thr1@pthread-ext/47_ticket_lock_hc_backoff_vs.i:711:34-711:64], region:{c} (conf. 110)  (exp: & c) (pthread-ext/47_ticket_lock_hc_backoff_vs.i:703:73-703:78)
+  write with thread:[main], mhp:{created={[main, thr1@pthread-ext/47_ticket_lock_hc_backoff_vs.i:711:34-711:64], [main, {thr1@pthread-ext/47_ticket_lock_hc_backoff_vs.i:711:34-711:64}]}}, region:{c} (conf. 110)  (exp: & c) (pthread-ext/47_ticket_lock_hc_backoff_vs.i:703:73-703:78)
+  read with region:{c} (conf. 110)  (exp: & c) (pthread-ext/47_ticket_lock_hc_backoff_vs.i:703:15-703:24)
+  read with thread:[main, thr1@pthread-ext/47_ticket_lock_hc_backoff_vs.i:711:34-711:64], region:{c} (conf. 110)  (exp: & c) (pthread-ext/47_ticket_lock_hc_backoff_vs.i:703:15-703:24)
+  read with thread:[main], mhp:{created={[main, thr1@pthread-ext/47_ticket_lock_hc_backoff_vs.i:711:34-711:64], [main, {thr1@pthread-ext/47_ticket_lock_hc_backoff_vs.i:711:34-711:64}]}}, region:{c} (conf. 110)  (exp: & c) (pthread-ext/47_ticket_lock_hc_backoff_vs.i:703:15-703:24)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 3
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.489
+[Info] vars: 356, evals: 638
+
+[Info] |called|=0
+
+Memory statistics: total=404.13MB, max=10.39MB, minor=402.04MB, major=11.41MB, promoted=9.32MB
+    minor collections=194  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

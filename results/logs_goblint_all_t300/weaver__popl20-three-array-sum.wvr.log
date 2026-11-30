@@ -1,0 +1,39 @@
+docker run --rm --platform linux/amd64 --name gb_3feef9fc96 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint weaver/popl20-three-array-sum.wvr.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] N, asum, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, size, i, i, cond, i, i, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in + (weaver/popl20-three-array-sum.wvr.c:50:5-50:23)
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in + (weaver/popl20-three-array-sum.wvr.c:51:5-51:23)
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in + (weaver/popl20-three-array-sum.wvr.c:60:5-60:23)
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in + (weaver/popl20-three-array-sum.wvr.c:76:7-76:25)
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in + (weaver/popl20-three-array-sum.wvr.c:101:3-101:43)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 104 (weaver/popl20-three-array-sum.wvr.c:104-104)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 50
+  dead: 1
+  total lines: 51
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 42
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.585
+[Info] vars: 194, evals: 652
+
+[Info] |called|=0
+
+Memory statistics: total=414.43MB, max=9.34MB, minor=412.40MB, major=10.82MB, promoted=8.79MB
+    minor collections=199  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

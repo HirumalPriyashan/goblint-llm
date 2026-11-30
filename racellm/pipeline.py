@@ -5,7 +5,7 @@ from __future__ import annotations
 import time
 from pathlib import Path
 
-from racellm import record, source
+from racellm import facts, methods, record, source
 from racellm.answer import AnswerParseError
 from racellm.experiment import RunConfig
 from racellm.llm.client import ChatClient
@@ -14,12 +14,21 @@ from racellm.llm.models import ModelInfo
 from racellm.methods.base import Method
 from racellm.methods.context import Context
 from racellm.prompts import Prompt
-from racellm.tasks import Task, read_source
+from racellm.tasks import Task, read_source, source_file
 
 
 def build_context(task: Task, cfg: RunConfig, prompt: Prompt, client: ChatClient) -> Context:
-    program = source.prepare(read_source(task, cfg.bench), cfg.cleaners, numbered=cfg.numbered)
-    return Context(task=task, program=program, prompt=prompt, client=client, sampling=cfg.sampling())
+    original = read_source(task, cfg.bench)
+    shown = source.apply(original, cfg.cleaners)
+    program = source.number_lines(shown) if cfg.numbered else shown
+    ctx = Context(task=task, program=program, prompt=prompt, client=client, sampling=cfg.sampling(), shown=shown)
+    if prompt.uses("facts") or methods.get(cfg.method).needs_facts:
+        try:
+            ctx.view = facts.analyse(source_file(task, cfg.bench), original, shown, task.arch)
+            ctx.variables["facts"] = facts.render(ctx.view)
+        except facts.FactsError as exc:       # the model still gets the program; the record says why
+            ctx.variables["facts"], ctx.facts_error = facts.UNAVAILABLE, str(exc)
+    return ctx
 
 
 def analyze(task: Task, cfg: RunConfig, method: Method, prompt: Prompt, client: ChatClient,
@@ -35,8 +44,8 @@ def analyze(task: Task, cfg: RunConfig, method: Method, prompt: Prompt, client: 
         if status == "done":
             result = method.analyze(ctx)
             answer, notes = result.answer, result.notes
-    except AnswerParseError as exc:
-        status, error = "parse_error", str(exc)
+    except AnswerParseError as exc:     # no reply in the requested format: the reason is the error
+        status, error, notes = "parse_error", exc.reason, exc.notes
     except LLMError as exc:
         status, error = "api_error", str(exc)
     wall = round(time.time() - t0, 2)

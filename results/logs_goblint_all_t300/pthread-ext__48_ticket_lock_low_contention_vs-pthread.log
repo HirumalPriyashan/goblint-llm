@@ -1,0 +1,33 @@
+docker run --rm --platform linux/amd64 --name gb_7fec5cdec2 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-ext/48_ticket_lock_low_contention_vs-pthread.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] c, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Deadcode] Function 'reach_error' is uncalled: 1 LLoC (pthread-ext/48_ticket_lock_low_contention_vs-pthread.i:15:1-15:193)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 10
+  dead: 1 (1 in uncalled functions)
+  total lines: 11
+[Warning][Deadcode][CWE-570] condition '! (c == 1U)' is always false (pthread-ext/48_ticket_lock_low_contention_vs-pthread.i:693:15-693:24)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.324
+[Info] vars: 84, evals: 143
+
+[Info] |called|=0
+
+Memory statistics: total=127.33MB, max=7.85MB, minor=125.26MB, major=8.54MB, promoted=6.47MB
+    minor collections=61  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

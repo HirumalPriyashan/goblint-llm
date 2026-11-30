@@ -1,0 +1,47 @@
+docker run --rm --platform linux/amd64 --name gb_b371f6024d --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint weaver/popl20-bad-ring-nondet.wvr.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] q1_back, q1_front, i, count, tmp, count, i, j, i___0, j___0, k, size, r___0, expression, size, i, k, t, tmp, tmp___0, j, s, tmp, tmp___0, i, l, tmp, cond, tmp___0, tmp___1, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-bad-ring-nondet.wvr.c:66:7-66:17)
+[Warning][Integer > Overflow][CWE-190][CWE-191] Signed integer overflow and underflow in + (weaver/popl20-bad-ring-nondet.wvr.c:67:7-67:16)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-bad-ring-nondet.wvr.c:59:7-59:16)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-bad-ring-nondet.wvr.c:73:3-73:12)
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (weaver/popl20-bad-ring-nondet.wvr.c:89:5-89:76)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-bad-ring-nondet.wvr.c:90:5-90:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-bad-ring-nondet.wvr.c:92:5-92:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-bad-ring-nondet.wvr.c:108:5-108:15)
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (weaver/popl20-bad-ring-nondet.wvr.c:111:5-111:76)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-bad-ring-nondet.wvr.c:112:5-112:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-bad-ring-nondet.wvr.c:114:5-114:14)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 158 (weaver/popl20-bad-ring-nondet.wvr.c:158-158)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 90
+  dead: 1
+  total lines: 91
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (weaver/popl20-bad-ring-nondet.wvr.c:104:10-104:11)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (weaver/popl20-bad-ring-nondet.wvr.c:82:10-82:11)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 44
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.799
+[Info] vars: 472, evals: 1504
+
+[Info] |called|=0
+
+Memory statistics: total=1091.80MB, max=12.35MB, minor=1089.75MB, major=16.85MB, promoted=14.80MB
+    minor collections=523  major collections=7 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

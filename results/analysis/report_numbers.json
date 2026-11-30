@@ -1,0 +1,1696 @@
+{
+ "tasks": 1030,
+ "racy": 236,
+ "race_free": 794,
+ "directories": 18,
+ "loc_median": 767.0,
+ "loc_p90": 1099,
+ "loc_max": 12776,
+ "prepared_median": 71.5,
+ "table_main": [
+  [
+   "Goblint, verifier view",
+   0,
+   0,
+   0,
+   714,
+   316,
+   "--",
+   "0.00",
+   1428,
+   "--",
+   "0.97"
+  ],
+  [
+   "Goblint, bug-finder view",
+   232,
+   0,
+   77,
+   714,
+   7,
+   "0.75",
+   "0.98",
+   428,
+   "--",
+   "0.97"
+  ],
+  [
+   "One call, zero_shot",
+   170,
+   66,
+   74,
+   720,
+   0,
+   "0.70",
+   "0.72",
+   -1686,
+   1.0,
+   "3.0"
+  ],
+  [
+   "One call, step_by_step",
+   185,
+   51,
+   73,
+   721,
+   0,
+   "0.72",
+   "0.78",
+   -1173,
+   1.0,
+   "8.2"
+  ],
+  [
+   "One call, grounded_facts (first answer of r1)",
+   201,
+   35,
+   435,
+   358,
+   1,
+   "0.32",
+   "0.85",
+   -7163,
+   1.0,
+   "4.7"
+  ],
+  [
+   "RaceLLM (unknown policy), mean of 3",
+   187.7,
+   22.7,
+   380.3,
+   341.3,
+   98.0,
+   "0.33",
+   "0.80",
+   -5940,
+   2.0,
+   "16.1"
+  ],
+  [
+   "RaceLLM, refine policy",
+   197,
+   26,
+   397,
+   367,
+   43,
+   "0.33",
+   "0.83",
+   -6253,
+   2.0,
+   "17.3"
+  ],
+  [
+   "RaceLLM without facts for the LLM",
+   165,
+   22,
+   54,
+   456,
+   333,
+   "0.75",
+   "0.70",
+   -491,
+   2.0,
+   "21.2"
+  ],
+  [
+   "Hybrid (Goblint, then RaceLLM on its unknowns), mean of 3",
+   187.7,
+   22.7,
+   21.0,
+   "714+43.7",
+   41.0,
+   "0.90",
+   "0.80",
+   642,
+   2.0,
+   "15.2"
+  ],
+  [
+   "Hybrid with RaceLLM without facts for the LLM",
+   165,
+   22,
+   16,
+   "714+50",
+   63,
+   "0.91",
+   "0.70",
+   733,
+   2.0,
+   "20.0"
+  ]
+ ],
+ "goblint_status": {
+  "done": 1027,
+  "timeout": 3
+ },
+ "goblint_bug_NA_breakdown": {
+  "timeout": 3,
+  "done": 4
+ },
+ "racellm_score_per_run": {
+  "r1": -5990,
+  "r2": -5932,
+  "r3": -5899
+ },
+ "table_bydir": [
+  [
+   "goblint-regression",
+   205,
+   56,
+   149,
+   145,
+   60,
+   3,
+   177,
+   197
+  ],
+  [
+   "ldv-linux-3.14-races",
+   6,
+   0,
+   6,
+   1,
+   5,
+   5,
+   1,
+   4
+  ],
+  [
+   "ldv-races",
+   19,
+   8,
+   11,
+   10,
+   9,
+   1,
+   11,
+   11
+  ],
+  [
+   "libvsync",
+   17,
+   5,
+   12,
+   0,
+   17,
+   12,
+   8,
+   12
+  ],
+  [
+   "pthread",
+   62,
+   20,
+   42,
+   41,
+   21,
+   1,
+   37,
+   52
+  ],
+  [
+   "pthread-C-DAC",
+   5,
+   1,
+   4,
+   2,
+   3,
+   2,
+   4,
+   5
+  ],
+  [
+   "pthread-atomic",
+   19,
+   11,
+   8,
+   2,
+   17,
+   6,
+   11,
+   15
+  ],
+  [
+   "pthread-complex",
+   7,
+   3,
+   4,
+   1,
+   6,
+   2,
+   3,
+   5
+  ],
+  [
+   "pthread-deagle",
+   24,
+   20,
+   4,
+   4,
+   20,
+   0,
+   24,
+   24
+  ],
+  [
+   "pthread-divine",
+   16,
+   14,
+   2,
+   0,
+   16,
+   2,
+   10,
+   10
+  ],
+  [
+   "pthread-driver-races",
+   22,
+   4,
+   18,
+   18,
+   4,
+   0,
+   15,
+   18
+  ],
+  [
+   "pthread-ext",
+   76,
+   41,
+   35,
+   18,
+   58,
+   17,
+   50,
+   44
+  ],
+  [
+   "pthread-lit",
+   12,
+   9,
+   3,
+   1,
+   11,
+   2,
+   11,
+   12
+  ],
+  [
+   "pthread-nondet",
+   6,
+   6,
+   0,
+   0,
+   6,
+   0,
+   6,
+   6
+  ],
+  [
+   "pthread-race-challenges",
+   63,
+   37,
+   26,
+   2,
+   61,
+   23,
+   46,
+   46
+  ],
+  [
+   "pthread-theta",
+   13,
+   0,
+   13,
+   13,
+   0,
+   0,
+   10,
+   10
+  ],
+  [
+   "pthread-wmm",
+   283,
+   0,
+   283,
+   283,
+   0,
+   0,
+   0,
+   269
+  ],
+  [
+   "weaver",
+   175,
+   1,
+   174,
+   173,
+   2,
+   1,
+   98,
+   166
+  ],
+  [
+   "Total",
+   1030,
+   236,
+   794,
+   714,
+   316,
+   77,
+   522,
+   906
+  ]
+ ],
+ "rq1_r1": {
+  "racy_TP": 186,
+  "racy_FN": 23,
+  "racy_NA": 27,
+  "proved_TN": 291,
+  "proved_FP": 362,
+  "undec_free_TN": 45,
+  "undec_free_FP": 20,
+  "FP": 382,
+  "prec": 0.327,
+  "rec": 0.788,
+  "first_FP": 435,
+  "first_rec": 0.852,
+  "review_FP_removed": 53,
+  "review_FN_removed": 12,
+  "review_TP_lost": 15,
+  "NA": 103
+ },
+ "rq1_r2": {
+  "racy_TP": 190,
+  "racy_FN": 23,
+  "racy_NA": 23,
+  "proved_TN": 296,
+  "proved_FP": 358,
+  "undec_free_TN": 43,
+  "undec_free_FP": 21,
+  "FP": 379,
+  "prec": 0.334,
+  "rec": 0.805,
+  "first_FP": 431,
+  "first_rec": 0.843,
+  "review_FP_removed": 52,
+  "review_FN_removed": 14,
+  "review_TP_lost": 9,
+  "NA": 99
+ },
+ "rq1_r3": {
+  "racy_TP": 187,
+  "racy_FN": 22,
+  "racy_NA": 27,
+  "proved_TN": 306,
+  "proved_FP": 358,
+  "undec_free_TN": 43,
+  "undec_free_FP": 22,
+  "FP": 380,
+  "prec": 0.33,
+  "rec": 0.792,
+  "first_FP": 418,
+  "first_rec": 0.864,
+  "review_FP_removed": 38,
+  "review_FN_removed": 10,
+  "review_TP_lost": 17,
+  "NA": 92
+ },
+ "rq1_range_racy_TP": "186\u2013190",
+ "rq1_range_racy_FN": "22\u201323",
+ "rq1_range_racy_NA": "23\u201327",
+ "rq1_range_proved_TN": "291\u2013306",
+ "rq1_range_proved_FP": "358\u2013362",
+ "rq1_range_undec_free_TN": "43\u201345",
+ "rq1_range_undec_free_FP": "20\u201322",
+ "rq1_range_FP": "379\u2013382",
+ "rq1_range_prec": "0.327\u20130.334",
+ "rq1_range_rec": "0.788\u20130.805",
+ "rq1_range_first_FP": "418\u2013435",
+ "rq1_range_first_rec": "0.843\u20130.864",
+ "rq1_range_review_FP_removed": "38\u201353",
+ "rq1_range_review_FN_removed": "10\u201314",
+ "rq1_range_review_TP_lost": "9\u201317",
+ "rq1_range_NA": "92\u2013103",
+ "n_goblint_proved": 714,
+ "n_goblint_undecided_free": 80,
+ "race_on_free_zero_shot": "74 (9%)",
+ "race_on_free_step_by_step": "73 (9%)",
+ "race_on_free_grounded": "173 (22%)",
+ "race_on_free_first_r1": "435 (55%)",
+ "race_on_free_first_r2": "431 (54%)",
+ "race_on_free_first_r3": "418 (53%)",
+ "nojf_FP_on_proved": 38,
+ "nojf_summary": {
+  "TP": 165,
+  "FN": 22,
+  "FP": 54,
+  "NA": 333,
+  "score": -491
+ },
+ "overlap_r1_vs_goblint_bug": {
+  "both": 474,
+  "only Goblint": 472,
+  "only RaceLLM": 48,
+  "neither": 36
+ },
+ "only_goblint_wmm": 283,
+ "only_goblint_free_FP": 362,
+ "goblint_FP": 77,
+ "goblint_FP_racellm_TN": "42\u201344",
+ "goblint_FP_racellm_FP": "20\u201321",
+ "goblint_FP_step_by_step_TN": 62,
+ "goblint_FP_zero_shot_TN": 59,
+ "goblint_FP_nojf_TN": 49,
+ "goblint_FP_nojf_FP": 15,
+ "variable_agreement_r1_TP": {
+  "agree": 161,
+  "differ": 22,
+  "Goblint names no variable": 3
+ },
+ "table_ablation": [
+  [
+   "zero_shot",
+   170,
+   66,
+   74,
+   720,
+   0,
+   -1686,
+   "<1e-6",
+   "417/49, raw p=8e-74"
+  ],
+  [
+   "step_by_step",
+   185,
+   51,
+   73,
+   721,
+   0,
+   -1173,
+   "<1e-6",
+   "418/34, raw p=3.3e-85"
+  ],
+  [
+   "grounded",
+   192,
+   44,
+   173,
+   620,
+   1,
+   -2744,
+   "<1e-6",
+   "330/40, raw p=7e-58"
+  ],
+  [
+   "grounded_facts",
+   201,
+   35,
+   435,
+   358,
+   1,
+   -7163,
+   "<1e-6",
+   "37/0, raw p=1.5e-11"
+  ],
+  [
+   "code checks only",
+   197,
+   35,
+   423,
+   358,
+   17,
+   -6975,
+   "<1e-6",
+   "33/0, raw p=2.3e-10"
+  ],
+  [
+   "checks + judge (RaceLLM)",
+   186,
+   23,
+   382,
+   336,
+   103,
+   -5990,
+   "--",
+   ""
+  ],
+  [
+   "judge, no counterexample check",
+   186,
+   22,
+   382,
+   333,
+   107,
+   -5964,
+   "0.75",
+   "0/3, raw p=0.25"
+  ],
+  [
+   "review race answers only",
+   186,
+   35,
+   382,
+   358,
+   69,
+   -6330,
+   "<1e-5",
+   "22/0, raw p=4.8e-07"
+  ],
+  [
+   "review no_race only",
+   201,
+   23,
+   435,
+   336,
+   35,
+   -6823,
+   "<1e-3",
+   "15/0, raw p=6.1e-05"
+  ],
+  [
+   "no repair turn",
+   184,
+   22,
+   378,
+   330,
+   116,
+   -5908,
+   "0.03",
+   "0/8, raw p=0.0078"
+  ],
+  [
+   "judge sees explanation (run)",
+   190,
+   19,
+   391,
+   337,
+   93,
+   -6000,
+   "1.00",
+   "41/36, raw p=0.65"
+  ],
+  [
+   "refine policy (run)",
+   197,
+   26,
+   397,
+   367,
+   43,
+   -6253,
+   "<1e-5",
+   "58/16, raw p=9.7e-07"
+  ],
+  [
+   "no facts in prompt (run)",
+   171,
+   24,
+   124,
+   345,
+   366,
+   -1891,
+   "1.00",
+   "55/61, raw p=0.64"
+  ],
+  [
+   "no facts for LLM (run)",
+   165,
+   22,
+   54,
+   456,
+   333,
+   -491,
+   "<1e-6",
+   "165/66, raw p=5.8e-11"
+  ]
+ ],
+ "facts_first_TP": "199\u2013204",
+ "facts_first_FP": "418\u2013435",
+ "facts_first_FN": "32\u201337",
+ "facts_first_TN": "358\u2013376",
+ "facts_add_TP": "7\u201312",
+ "facts_add_FP": "245\u2013262",
+ "first_answer_grounded": {
+  "TP": 192,
+  "FP": 173,
+  "FN": 44,
+  "TN": 620
+ },
+ "first_answer_gr_rev": {
+  "TP": 193,
+  "FP": 172,
+  "FN": 43,
+  "TN": 622
+ },
+ "first_answer_nojf": {
+  "TP": 194,
+  "FP": 172,
+  "FN": 42,
+  "TN": 622
+ },
+ "review_FP_r1": "53 of 435 (12%) withdrawn; 382 remain",
+ "review_gain_r1": 1173,
+ "review_FP_gr_rev": "48 of 172 (28%) withdrawn; 124 remain",
+ "review_gain_gr_rev": 800,
+ "review_FP_nojf": "118 of 172 (69%) withdrawn; 54 remain",
+ "review_gain_nojf": 2167,
+ "review_gain_r2": 1227,
+ "review_gain_r3": 857,
+ "review_gain_expl": 1070,
+ "norace_refuted_gr_rev": {
+  "n": 296,
+  "correct": 277,
+  "wmm": 208
+ },
+ "abstain_gr_rev": "366 (35.5%)",
+ "norace_refuted_nojf": {
+  "n": 186,
+  "correct": 166,
+  "wmm": 126
+ },
+ "abstain_nojf": "333 (32.3%)",
+ "nojf_FN_removed": "20 of 42",
+ "nojf_vs_sbs": {
+  "fewer_FN": 29,
+  "fewer_FP": 19,
+  "fewer_TP": 20,
+  "fewer_TN": 265,
+  "correct": 621,
+  "sbs_correct": 906
+ },
+ "va_programs": 511,
+ "nva_programs": 519,
+ "va_split_with __VERIFIER_atomic_r1": {
+  "FP_after": 372,
+  "FN_after": 1,
+  "FP_before": 393,
+  "FP_removed": 21
+ },
+ "va_split_with __VERIFIER_atomic_gr_rev": {
+  "FP_after": 117,
+  "FN_after": 1,
+  "FP_before": 134,
+  "FP_removed": 17
+ },
+ "va_split_with __VERIFIER_atomic_nojf": {
+  "FP_after": 47,
+  "FN_after": 0,
+  "FP_before": 139,
+  "FP_removed": 92
+ },
+ "va_split_with __VERIFIER_atomic_zero_shot_FP": 43,
+ "va_split_with __VERIFIER_atomic_step_by_step_FP": 57,
+ "va_split_with __VERIFIER_atomic_grounded_FP": 132,
+ "va_split_without_r1": {
+  "FP_after": 10,
+  "FN_after": 22,
+  "FP_before": 42,
+  "FP_removed": 32
+ },
+ "va_split_without_gr_rev": {
+  "FP_after": 7,
+  "FN_after": 23,
+  "FP_before": 38,
+  "FP_removed": 31
+ },
+ "va_split_without_nojf": {
+  "FP_after": 7,
+  "FN_after": 22,
+  "FP_before": 33,
+  "FP_removed": 26
+ },
+ "va_split_without_zero_shot_FP": 31,
+ "va_split_without_step_by_step_FP": 16,
+ "va_split_without_grounded_FP": 41,
+ "va_with_r1": [
+  21,
+  393
+ ],
+ "va_without_r1": [
+  32,
+  42
+ ],
+ "va_with_r2": [
+  22,
+  390
+ ],
+ "va_without_r2": [
+  30,
+  41
+ ],
+ "va_with_r3": [
+  15,
+  386
+ ],
+ "va_without_r3": [
+  23,
+  32
+ ],
+ "review_FP_removed_va_with": "15\u201322 of 386\u2013393 (4\u20136%)",
+ "review_FP_removed_va_without": "23\u201332 of 32\u201342 (72\u201376%)",
+ "review_counts": {
+  "r1": {
+   "race_n": 636,
+   "race_wrong": 435,
+   "race_upheld": 567,
+   "no_race_n": 393,
+   "no_race_wrong": 35,
+   "no_race_refuted": 34,
+   "no_race_ref": 34,
+   "no_race_ref_wrong": 12,
+   "no_race_ref_judge": 34,
+   "no_race_ref_judge_wrong": 12,
+   "no_race_upheld": 353,
+   "race_refuted": 68,
+   "race_ref": 68,
+   "race_ref_wrong": 53,
+   "race_ref_checks": 16,
+   "race_ref_checks_wrong": 12,
+   "race_ref_judge": 52,
+   "race_ref_judge_wrong": 41,
+   "no_race_unsure": 6,
+   "race_unsure": 1,
+   "cex_blocked": 4,
+   "cex_blocked_claim_right": 3
+  },
+  "r2": {
+   "race_n": 630,
+   "race_wrong": 431,
+   "race_upheld": 569,
+   "race_refuted": 61,
+   "race_ref": 61,
+   "race_ref_wrong": 52,
+   "race_ref_judge": 51,
+   "race_ref_judge_wrong": 42,
+   "no_race_n": 398,
+   "no_race_wrong": 37,
+   "no_race_refuted": 36,
+   "no_race_ref": 36,
+   "no_race_ref_wrong": 14,
+   "no_race_ref_judge": 36,
+   "no_race_ref_judge_wrong": 14,
+   "no_race_upheld": 354,
+   "race_ref_checks": 10,
+   "race_ref_checks_wrong": 10,
+   "no_race_unsure": 8,
+   "cex_blocked": 6,
+   "cex_blocked_claim_right": 5
+  },
+  "r3": {
+   "race_n": 622,
+   "race_wrong": 418,
+   "race_upheld": 567,
+   "no_race_n": 408,
+   "no_race_wrong": 32,
+   "no_race_refuted": 37,
+   "no_race_ref": 37,
+   "no_race_ref_wrong": 10,
+   "no_race_ref_judge": 37,
+   "no_race_ref_judge_wrong": 10,
+   "no_race_upheld": 363,
+   "race_refuted": 55,
+   "race_ref": 55,
+   "race_ref_wrong": 38,
+   "race_ref_judge": 49,
+   "race_ref_judge_wrong": 32,
+   "no_race_unsure": 8,
+   "race_ref_checks": 6,
+   "race_ref_checks_wrong": 6,
+   "cex_blocked": 6,
+   "cex_blocked_claim_right": 5
+  },
+  "expl": {
+   "race_n": 628,
+   "race_wrong": 428,
+   "race_upheld": 581,
+   "no_race_n": 401,
+   "no_race_wrong": 36,
+   "no_race_refuted": 45,
+   "no_race_ref": 45,
+   "no_race_ref_wrong": 17,
+   "no_race_ref_judge": 45,
+   "no_race_ref_judge_wrong": 17,
+   "no_race_upheld": 338,
+   "race_refuted": 47,
+   "race_ref": 47,
+   "race_ref_wrong": 37,
+   "race_ref_checks": 8,
+   "race_ref_checks_wrong": 5,
+   "no_race_unsure": 18,
+   "race_ref_judge": 39,
+   "race_ref_judge_wrong": 32,
+   "cex_blocked": 6,
+   "cex_blocked_claim_right": 5
+  },
+  "gr_rev": {
+   "race_n": 365,
+   "race_wrong": 172,
+   "race_upheld": 295,
+   "no_race_n": 665,
+   "no_race_wrong": 43,
+   "no_race_upheld": 355,
+   "no_race_refuted": 296,
+   "no_race_ref": 296,
+   "no_race_ref_wrong": 19,
+   "no_race_ref_judge": 296,
+   "no_race_ref_judge_wrong": 19,
+   "race_refuted": 70,
+   "race_ref": 70,
+   "race_ref_wrong": 48,
+   "race_ref_judge": 51,
+   "race_ref_judge_wrong": 36,
+   "race_ref_checks": 19,
+   "race_ref_checks_wrong": 12,
+   "no_race_unsure": 14,
+   "cex_blocked": 8,
+   "cex_blocked_claim_right": 6
+  },
+  "nojf": {
+   "race_n": 366,
+   "race_wrong": 172,
+   "race_upheld": 219,
+   "no_race_n": 664,
+   "no_race_wrong": 42,
+   "no_race_upheld": 463,
+   "race_refuted": 147,
+   "race_ref": 147,
+   "race_ref_wrong": 118,
+   "race_ref_judge": 127,
+   "race_ref_judge_wrong": 104,
+   "no_race_refuted": 186,
+   "no_race_ref": 186,
+   "no_race_ref_wrong": 20,
+   "no_race_ref_judge": 186,
+   "no_race_ref_judge_wrong": 20,
+   "race_ref_checks": 20,
+   "race_ref_checks_wrong": 14,
+   "no_race_unsure": 15,
+   "cex_blocked": 4,
+   "cex_blocked_claim_right": 3
+  }
+ },
+ "checks_withdraw_FP_total": 28,
+ "checks_withdraw_TP_total": 4,
+ "checks_refute_all_pairs": "6\u201316",
+ "race_answers_per_run": "622\u2013636",
+ "judge_withdraw_FP": "32\u201342",
+ "judge_withdraw_TP": "9\u201317",
+ "judge_withdraw_FN": "10\u201314",
+ "judge_withdraw_TN": "22\u201327",
+ "refutation_precision_race": "69\u201385%",
+ "refutation_recall_race": "9\u201312%",
+ "refutation_precision_norace": "27\u201339%",
+ "refutation_recall_norace": "31\u201338%",
+ "cex_blocked_total": 16,
+ "cex_blocked_keep_proof": 13,
+ "cex_blocked_per_run": [
+  1,
+  1,
+  1
+ ],
+ "check_misfires": [
+  "r1 goblint-regression/04-mutex_09-ptrmunge_rc.yml: line N is not in munge (lines N-N); it is in main; line N is not in munge (lines N-N); it is in t_fun",
+  "r1 goblint-regression/09-regions_10-arraylist_rc.yml: line N is not in t_fun (lines N-N); it is in list_add",
+  "r1 pthread-ext/10_fmaxsym_cas.yml: line N is not in __VERIFIER_atomic_CAS (lines N-N); it is in findMax",
+  "r1 pthread/singleton-b.yml: both accesses only read v"
+ ],
+ "repair": {
+  "r1": {
+   "repaired": 18,
+   "FN": 1,
+   "TN": 6,
+   "NA": 5,
+   "TP": 2,
+   "FP": 4
+  },
+  "r2": {
+   "repaired": 16,
+   "TP": 3,
+   "TN": 5,
+   "FP": 6,
+   "NA": 2
+  },
+  "r3": {
+   "repaired": 12,
+   "TN": 5,
+   "NA": 5,
+   "TP": 1,
+   "FP": 1
+  }
+ },
+ "repair_range": {
+  "repaired": "12\u201318",
+  "FP": "1\u20136",
+  "FN": "0\u20131",
+  "TN": "5\u20136",
+  "TP": "1\u20133"
+ },
+ "upheld_r1": [
+  89.2,
+  89.8
+ ],
+ "upheld_r2": [
+  90.3,
+  88.9
+ ],
+ "upheld_r3": [
+  91.2,
+  89.0
+ ],
+ "upheld_expl": [
+  92.5,
+  84.3
+ ],
+ "upheld_race_pct": {
+  "expl": 92.5,
+  "r123": [
+   89.2,
+   90.3,
+   91.2
+  ]
+ },
+ "upheld_norace_pct": {
+  "expl": 84.3,
+  "r123": [
+   89.8,
+   88.9,
+   89.0
+  ]
+ },
+ "expl_final": {
+  "FP": 391,
+  "FN": 19
+ },
+ "refine_refuted_first": 117,
+ "refine_outcomes": {
+  "TP": 15,
+  "FP": 25,
+  "NA": 43,
+  "FN": 4,
+  "TN": 30
+ },
+ "refine_changes": {
+  "no_race->race right": 15,
+  "no_race->race wrong": 33,
+  "race->no_race wrong": 6,
+  "race->no_race right": 39
+ },
+ "refine_final": {
+  "TP": 197,
+  "FN": 26,
+  "FP": 397
+ },
+ "cost": {
+  "zero_shot": {
+   "calls": [
+    1.0,
+    1
+   ],
+   "tok_in": [
+    1341.0,
+    5504
+   ],
+   "tok_out": [
+    370.0,
+    1231
+   ],
+   "seconds": [
+    2.99,
+    10.21
+   ]
+  },
+  "step_by_step": {
+   "calls": [
+    1.0,
+    1
+   ],
+   "tok_in": [
+    1471.0,
+    5494
+   ],
+   "tok_out": [
+    1158.0,
+    2092
+   ],
+   "seconds": [
+    8.165,
+    16.54
+   ]
+  },
+  "grounded": {
+   "calls": [
+    1.0,
+    1
+   ],
+   "tok_in": [
+    1978.0,
+    6299
+   ],
+   "tok_out": [
+    491.5,
+    1722
+   ],
+   "seconds": [
+    3.92,
+    13.77
+   ]
+  },
+  "r1": {
+   "calls": [
+    2.0,
+    2
+   ],
+   "tok_in": [
+    4925.0,
+    15946
+   ],
+   "tok_out": [
+    2174.5,
+    4002
+   ],
+   "seconds": [
+    16.020000000000003,
+    32.12
+   ]
+  },
+  "r2": {
+   "calls": [
+    2.0,
+    2
+   ],
+   "tok_in": [
+    4918.0,
+    15941
+   ],
+   "tok_out": [
+    2196.0,
+    4098
+   ],
+   "seconds": [
+    16.055,
+    34.62
+   ]
+  },
+  "r3": {
+   "calls": [
+    2.0,
+    2
+   ],
+   "tok_in": [
+    4926.0,
+    15828
+   ],
+   "tok_out": [
+    2229.5,
+    4069
+   ],
+   "seconds": [
+    16.085,
+    35.16
+   ]
+  },
+  "expl": {
+   "calls": [
+    2.0,
+    2
+   ],
+   "tok_in": [
+    5531.5,
+    16146
+   ],
+   "tok_out": [
+    2172.5,
+    4380
+   ],
+   "seconds": [
+    16.67,
+    36.11
+   ]
+  },
+  "refine": {
+   "calls": [
+    2.0,
+    3
+   ],
+   "tok_in": [
+    5498.0,
+    17518
+   ],
+   "tok_out": [
+    2328.0,
+    4922
+   ],
+   "seconds": [
+    17.314999999999998,
+    41.44
+   ]
+  },
+  "gr_rev": {
+   "calls": [
+    2.0,
+    2
+   ],
+   "tok_in": [
+    4291.0,
+    13540
+   ],
+   "tok_out": [
+    2171.0,
+    4319
+   ],
+   "seconds": [
+    16.215,
+    34.67
+   ]
+  },
+  "nojf": {
+   "calls": [
+    2.0,
+    2
+   ],
+   "tok_in": [
+    3714.5,
+    12165
+   ],
+   "tok_out": [
+    2576.0,
+    5628
+   ],
+   "seconds": [
+    21.17,
+    52.34
+   ]
+  },
+  "grounded_facts one call": {
+   "calls": [
+    1.0,
+    1
+   ],
+   "tok_in": [
+    2610.5,
+    8013
+   ],
+   "tok_out": [
+    620.0,
+    1318
+   ],
+   "seconds": [
+    4.73,
+    11.32
+   ]
+  }
+ },
+ "racellm_cost_pooled": {
+  "tok_in": 4924.0,
+  "tok_out": 2196.0,
+  "seconds": 16.06,
+  "seconds_p90": 33.88
+ },
+ "goblint_seconds": [
+  0.97,
+  1.49
+ ],
+ "totals_10_runs": {
+  "runs": 10,
+  "calls": 17809,
+  "prompt_tokens": 137217166,
+  "completion_tokens": 21799318,
+  "task_hours": 57.3
+ },
+ "health": {
+  "zero_shot": {
+   "truncated": 0,
+   "errors": 0,
+   "facts_error": 0
+  },
+  "step_by_step": {
+   "truncated": 2,
+   "errors": 0,
+   "facts_error": 0
+  },
+  "grounded": {
+   "truncated": 0,
+   "errors": 1,
+   "facts_error": 0
+  },
+  "r1": {
+   "truncated": 3,
+   "errors": 1,
+   "facts_error": 0
+  },
+  "r2": {
+   "truncated": 5,
+   "errors": 2,
+   "facts_error": 0
+  },
+  "r3": {
+   "truncated": 2,
+   "errors": 0,
+   "facts_error": 0
+  },
+  "expl": {
+   "truncated": 13,
+   "errors": 1,
+   "facts_error": 0
+  },
+  "refine": {
+   "truncated": 8,
+   "errors": 0,
+   "facts_error": 0
+  },
+  "gr_rev": {
+   "truncated": 6,
+   "errors": 0,
+   "facts_error": 0
+  },
+  "nojf": {
+   "truncated": 12,
+   "errors": 0,
+   "facts_error": 0
+  }
+ },
+ "stable_first": "908 (88%)",
+ "flips_first": "77\u201384",
+ "stable_final": "829 (80%)",
+ "flips_final": "132\u2013142",
+ "first_scores": {
+  "r1": -7163,
+  "r2": -7159,
+  "r3": -6756
+ },
+ "final_TN": "336\u2013349",
+ "identical_first_requests": 1030,
+ "identical_request_flips": "144\u2013161",
+ "identical_request_same_all3": "800 (78%)",
+ "nojf_judge_prompts": {
+  "judge calls": 1010,
+  "with facts": 0
+ },
+ "failure_labels": {
+  "FN atomic, other": 7,
+  "FN in a program with __VERIFIER_atomic": 1,
+  "FN lock": 15,
+  "FN order": 1,
+  "FP atomic section": 372,
+  "FP atomic section, facts 'none found'": 357,
+  "FP atomic, other": 6,
+  "FP lock": 4
+ },
+ "fn_dirs": [
+  [
+   "pthread-race-challenges",
+   10
+  ],
+  [
+   "libvsync",
+   5
+  ],
+  [
+   "goblint-regression",
+   2
+  ],
+  [
+   "pthread-divine",
+   2
+  ],
+  [
+   "pthread",
+   2
+  ],
+  [
+   "pthread-complex",
+   1
+  ],
+  [
+   "pthread-driver-races",
+   1
+  ]
+ ],
+ "review_discarded": {
+  "wrong proof": 12,
+  "correct race": 15,
+  "correct proof": 22,
+  "wrong race": 53
+ },
+ "va_none_found": "461 of 511",
+ "va_fp_cite_tool": "257 of 393",
+ "r1_fp_not_refuted": "382 of 435",
+ "r1_fp_upheld": 382,
+ "case_a mix055.opt": {
+  "expected": "true",
+  "goblint": "true",
+  "goblint_bug": "true",
+  "r1": {
+   "first": "false",
+   "final": "false",
+   "review": "upheld",
+   "checks": "grounded",
+   "judge": "holds"
+  },
+  "r2": {
+   "first": "false",
+   "final": "false",
+   "review": "upheld",
+   "checks": "grounded",
+   "judge": "holds"
+  },
+  "r3": {
+   "first": "false",
+   "final": "false",
+   "review": "upheld",
+   "checks": "grounded",
+   "judge": "holds"
+  },
+  "grounded": {
+   "first": "true",
+   "final": "true",
+   "review": null,
+   "checks": null,
+   "judge": null
+  },
+  "nojf": {
+   "first": "true",
+   "final": "unknown",
+   "review": "refuted",
+   "checks": "not_checked",
+   "judge": "refuted"
+  }
+ },
+ "case_a_none_found": true,
+ "case_b outer": {
+  "expected": "true",
+  "goblint": "unknown",
+  "goblint_bug": "false",
+  "r1": {
+   "first": "true",
+   "final": "true",
+   "review": "upheld",
+   "checks": "not_checked",
+   "judge": "holds"
+  },
+  "r2": {
+   "first": "true",
+   "final": "true",
+   "review": "upheld",
+   "checks": "not_checked",
+   "judge": "holds"
+  },
+  "r3": {
+   "first": "true",
+   "final": "true",
+   "review": "upheld",
+   "checks": "not_checked",
+   "judge": "holds"
+  },
+  "grounded": {
+   "first": "true",
+   "final": "true",
+   "review": null,
+   "checks": null,
+   "judge": null
+  },
+  "nojf": {
+   "first": "true",
+   "final": "true",
+   "review": "upheld",
+   "checks": "not_checked",
+   "judge": "holds"
+  }
+ },
+ "case_b inner-race-4": {
+  "expected": "false",
+  "goblint": "unknown",
+  "goblint_bug": "false",
+  "r1": {
+   "first": "true",
+   "final": "true",
+   "review": "upheld",
+   "checks": "not_checked",
+   "judge": "holds"
+  },
+  "r2": {
+   "first": "true",
+   "final": "true",
+   "review": "upheld",
+   "checks": "not_checked",
+   "judge": "holds"
+  },
+  "r3": {
+   "first": "true",
+   "final": "true",
+   "review": "upheld",
+   "checks": "not_checked",
+   "judge": "holds"
+  },
+  "grounded": {
+   "first": "true",
+   "final": "true",
+   "review": null,
+   "checks": null,
+   "judge": null
+  },
+  "nojf": {
+   "first": "true",
+   "final": "true",
+   "review": "upheld",
+   "checks": "not_checked",
+   "judge": "holds"
+  }
+ },
+ "case_c chl-word-symm": "TASK NOT FOUND",
+ "case_d 04-mutex_28-base_nr": {
+  "expected": "true",
+  "goblint": "true",
+  "goblint_bug": "true",
+  "r1": {
+   "first": "true",
+   "final": "unknown",
+   "review": "refuted",
+   "checks": "not_checked",
+   "judge": "refuted"
+  },
+  "r2": {
+   "first": "true",
+   "final": "true",
+   "review": "upheld",
+   "checks": "not_checked",
+   "judge": "holds"
+  },
+  "r3": {
+   "first": "true",
+   "final": "true",
+   "review": "upheld",
+   "checks": "not_checked",
+   "judge": "holds"
+  },
+  "grounded": {
+   "first": "true",
+   "final": "true",
+   "review": null,
+   "checks": null,
+   "judge": null
+  },
+  "nojf": {
+   "first": "true",
+   "final": "true",
+   "review": "upheld",
+   "checks": "not_checked",
+   "judge": "holds"
+  }
+ },
+ "verifier_calls": 894,
+ "verifier_atomic": 511,
+ "verifier_atomic_occurrences": 12028,
+ "sbs_wmm_correct": "269 of 283",
+ "nojf_va_FP": {
+  "before": 139,
+  "after": 47
+ },
+ "undecided": {
+  "n": 316,
+  "racy": 236,
+  "free": 80
+ },
+ "hyb_und_r1": {
+  "TP": 186,
+  "FN": 23,
+  "FP": 20,
+  "TN": 45,
+  "NA": 42,
+  "score": -780,
+  "n": 316,
+  "racy": 236,
+  "prec": 0.903,
+  "rec": 0.788
+ },
+ "hyb_und_r2": {
+  "TP": 190,
+  "FN": 23,
+  "FP": 21,
+  "TN": 43,
+  "NA": 39,
+  "score": -796,
+  "n": 316,
+  "racy": 236,
+  "prec": 0.9,
+  "rec": 0.805
+ },
+ "hyb_und_r3": {
+  "TP": 187,
+  "FN": 22,
+  "FP": 22,
+  "TN": 43,
+  "NA": 42,
+  "score": -783,
+  "n": 316,
+  "racy": 236,
+  "prec": 0.895,
+  "rec": 0.792
+ },
+ "hybrid_undecided_TP": "186\u2013190",
+ "hybrid_undecided_FN": "22\u201323",
+ "hybrid_undecided_FP": "20\u201322",
+ "hybrid_undecided_TN": "43\u201345",
+ "hybrid_undecided_NA": "39\u201342",
+ "hybrid_fewer_races_than_bugfinder": "42\u201346",
+ "hybrid_others": {
+  "grounded_facts one call": {
+   "FN": 35,
+   "FP": 29,
+   "hybrid_score": 147
+  },
+  "zero_shot": {
+   "FN": 66,
+   "FP": 19,
+   "hybrid_score": -696
+  },
+  "step_by_step": {
+   "FN": 51,
+   "FP": 16,
+   "hybrid_score": -147
+  },
+  "grounded": {
+   "FN": 44,
+   "FP": 27,
+   "hybrid_score": -114
+  },
+  "refine": {
+   "FN": 26,
+   "FP": 25,
+   "hybrid_score": 483
+  },
+  "review on grounded": {
+   "FN": 24,
+   "FP": 18,
+   "hybrid_score": 637
+  },
+  "no facts for LLM": {
+   "FN": 22,
+   "FP": 16,
+   "hybrid_score": 733
+  }
+ },
+ "hybrid_scores_racellm": {
+  "r1": 648,
+  "r2": 632,
+  "r3": 645
+ },
+ "hybrid_calls_r1": 633,
+ "hybrid_precision_undecided_wmm_weaver": {
+  "goblint_proves_wmm": 283,
+  "wmm": 283,
+  "weaver_undecided": 2
+ },
+ "realworld": {
+  "Goblint": {
+   "found": 4,
+   "still": 1,
+   "norace_on_racy": 0,
+   "racy_reports": 292,
+   "fixed_reports": 289,
+   "median_s": 3.0149999999999997
+  },
+  "zero_shot": {
+   "found": 2,
+   "still": 0,
+   "norace_on_racy": 1,
+   "racy_reports": 12,
+   "fixed_reports": 10,
+   "median_s": 15.585,
+   "median_prompt_tokens": 17362.0
+  },
+  "s-b-s": {
+   "found": 1,
+   "still": 0,
+   "norace_on_racy": 2,
+   "racy_reports": 8,
+   "fixed_reports": 13,
+   "median_s": 10.84,
+   "median_prompt_tokens": 17502.0
+  },
+  "RaceLLM facts": {
+   "found": 1,
+   "still": 0,
+   "norace_on_racy": 1,
+   "racy_reports": 9,
+   "fixed_reports": 9,
+   "median_s": 31.255000000000003,
+   "median_prompt_tokens": 54467.0,
+   "reviews": {
+    "race|refuted|grounded": 1,
+    "no_race|unsure|not_checked": 1,
+    "race|upheld|grounded": 7,
+    "no_race|refuted|not_checked": 1
+   }
+  },
+  "RaceLLM no facts": {
+   "found": 2,
+   "still": 1,
+   "norace_on_racy": 0,
+   "racy_reports": 16,
+   "fixed_reports": 12,
+   "median_s": 49.8,
+   "median_prompt_tokens": 35763.0,
+   "reviews": {
+    "no_race|refuted|not_checked": 1,
+    "race|upheld|grounded": 7,
+    "no_race|upheld|not_checked": 2
+   }
+  }
+ },
+ "rw_reviews_RaceLLM facts": {
+  "race|refuted|grounded": 1,
+  "no_race|unsure|not_checked": 1,
+  "race|upheld|grounded": 7,
+  "no_race|refuted|not_checked": 1
+ },
+ "rw_reviews_RaceLLM no facts": {
+  "no_race|refuted|not_checked": 1,
+  "race|upheld|grounded": 7,
+  "no_race|upheld|not_checked": 2
+ },
+ "rw_goblint_seconds": {
+  "aget/fixed": 3.0,
+  "aget/racy": 3.03,
+  "ctrace/fixed": 2.98,
+  "ctrace/racy": 2.93,
+  "knot/fixed": 900.39,
+  "knot/racy": 900.51,
+  "pfscan/fixed": 2.06,
+  "pfscan/racy": 2.14,
+  "smtprc/fixed": 40.58,
+  "smtprc/racy": 40.75
+ },
+ "rw_lines": {
+  "pfscan": 1269,
+  "ctrace": 1372,
+  "aget": 1261,
+  "knot": 2195,
+  "smtprc": 5723
+ },
+ "rw_unlabelled_reports": {
+  "distinct": 625,
+  "goblint_only": 574
+ }
+}

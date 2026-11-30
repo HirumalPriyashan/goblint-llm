@@ -1,0 +1,36 @@
+docker run --rm --platform linux/amd64 --name gb_bd3cb1d286 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint weaver/parallel-parallel-sum-2.wvr.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] n, s11, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, b, a, tmp, tmp___0, size, i, tmp, tmp, tmp, tmp, tmp, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190][CWE-191] Signed integer overflow and underflow in + (weaver/parallel-parallel-sum-2.wvr.c:185:10-185:15)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 168 (weaver/parallel-parallel-sum-2.wvr.c:168-168)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 103
+  dead: 1
+  total lines: 104
+[Warning][Deadcode][CWE-571] condition 's11 == 0' (possibly inserted by CIL) is always true (weaver/parallel-parallel-sum-2.wvr.c:157:3-157:100)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 35
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+
+[Info] runtime: 00:00:00.688
+[Info] vars: 585, evals: 1239
+
+[Info] |called|=0
+
+[Error][Analyzer] About to crash!
+Memory statistics: total=937.91MB, max=14.21MB, minor=935.84MB, major=14.95MB, promoted=12.88MB
+    minor collections=449  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

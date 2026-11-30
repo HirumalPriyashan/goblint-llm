@@ -1,0 +1,108 @@
+docker run --rm --platform linux/amd64 --name gb_a280e0ae23 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-atomic/qrcu-2.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] ctr1, ctr2, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, sum, readerstart1, readerstart2, tmp, tmp___0, tmp___1, tmp___2, myidx, tmp, tmp___0, myidx, tmp, tmp___0, readerstart2, tmp, tmp___0, readerstart1, tmp, tmp___0, myidx, myidx, tmp, myidx, tmp, __x, __x, __x, __bsx, tmp, __bsx, tmp, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-atomic/qrcu-2.i:695:3-695:9)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-atomic/qrcu-2.i:699:3-699:9)
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (pthread-atomic/qrcu-2.i:702:21-702:27)
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (pthread-atomic/qrcu-2.i:703:10-703:16)
+[Warning][Integer > Overflow][CWE-190][CWE-191] Signed integer overflow and underflow in + (pthread-atomic/qrcu-2.i:766:46-766:62)
+[Warning][Integer > Overflow][CWE-190][CWE-191] Signed integer overflow and underflow in + (pthread-atomic/qrcu-2.i:766:85-766:101)
+[Warning][Integer > Overflow][CWE-190][CWE-191] Signed integer overflow and underflow in + (pthread-atomic/qrcu-2.i:767:62-767:78)
+[Warning][Integer > Overflow][CWE-190][CWE-191] Signed integer overflow and underflow in + (pthread-atomic/qrcu-2.i:767:101-767:117)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-atomic/qrcu-2.i:771:21-771:27)
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (pthread-atomic/qrcu-2.i:771:38-771:44)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-atomic/qrcu-2.i:772:12-772:18)
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (pthread-atomic/qrcu-2.i:772:29-772:35)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-atomic/qrcu-2.i:72:1-76:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-atomic/qrcu-2.i:77:1-81:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-atomic/qrcu-2.i:82:1-86:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-atomic/qrcu-2.i:87:1-91:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-atomic/qrcu-2.i:92:1-96:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 78
+  dead: 5 (5 in uncalled functions)
+  total lines: 83
+[Warning][Deadcode][CWE-571] condition '1' is always true (pthread-atomic/qrcu-2.i:719:9-719:13)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-atomic/qrcu-2.i:725:10-725:11)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-atomic/qrcu-2.i:744:10-744:11)
+[Warning][Race] Memory location readerprogress1 (race with conf. 110): (pthread-atomic/qrcu-2.i:691:5-691:22)
+  write with thread:[main, qrcu_reader1@pthread-atomic/qrcu-2.i:784:3-784:42], region:{readerprogress1} (conf. 110)  (exp: & readerprogress1) (pthread-atomic/qrcu-2.i:737:3-737:22)
+  write with thread:[main, qrcu_reader1@pthread-atomic/qrcu-2.i:784:3-784:42], region:{readerprogress1} (conf. 110)  (exp: & readerprogress1) (pthread-atomic/qrcu-2.i:738:3-738:22)
+  read with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], lock:{[__VERIFIER_atomic]}, region:{readerprogress1} (conf. 110)  (exp: & readerprogress1) (pthread-atomic/qrcu-2.i:706:3-706:33)
+  read with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], lock:{[__VERIFIER_atomic]}, region:{readerprogress1} (conf. 110)  (exp: & readerprogress1) (pthread-atomic/qrcu-2.i:711:5-711:67)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-atomic/qrcu-2.i:16:73-16:74)
+[Warning][Race] Memory location ctr1 (race with conf. 110): (pthread-atomic/qrcu-2.i:690:5-690:11)
+  write with thread:[main, qrcu_reader1@pthread-atomic/qrcu-2.i:784:3-784:42], lock:{[__VERIFIER_atomic]}, region:{ctr1} (conf. 110)  (exp: & ctr1) (pthread-atomic/qrcu-2.i:695:3-695:9)
+  write with thread:[main, qrcu_reader2@pthread-atomic/qrcu-2.i:785:3-785:42], lock:{[__VERIFIER_atomic]}, region:{ctr1} (conf. 110)  (exp: & ctr1) (pthread-atomic/qrcu-2.i:695:3-695:9)
+  write with thread:[main, qrcu_reader1@pthread-atomic/qrcu-2.i:784:3-784:42], lock:{[__VERIFIER_atomic]}, region:{ctr1} (conf. 110)  (exp: & ctr1) (pthread-atomic/qrcu-2.i:702:21-702:27)
+  write with thread:[main, qrcu_reader2@pthread-atomic/qrcu-2.i:785:3-785:42], lock:{[__VERIFIER_atomic]}, region:{ctr1} (conf. 110)  (exp: & ctr1) (pthread-atomic/qrcu-2.i:702:21-702:27)
+  write with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], lock:{mutex}, region:{ctr1} (conf. 110)  (exp: & ctr1) (pthread-atomic/qrcu-2.i:771:38-771:44)
+  write with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], lock:{mutex}, region:{ctr1} (conf. 110)  (exp: & ctr1) (pthread-atomic/qrcu-2.i:772:12-772:18)
+  read with thread:[main, qrcu_reader1@pthread-atomic/qrcu-2.i:784:3-784:42], lock:{[__VERIFIER_atomic]}, region:{ctr1} (conf. 110)  (exp: & ctr1) (pthread-atomic/qrcu-2.i:694:3-694:44)
+  read with thread:[main, qrcu_reader2@pthread-atomic/qrcu-2.i:785:3-785:42], lock:{[__VERIFIER_atomic]}, region:{ctr1} (conf. 110)  (exp: & ctr1) (pthread-atomic/qrcu-2.i:694:3-694:44)
+  read with thread:[main, qrcu_reader1@pthread-atomic/qrcu-2.i:784:3-784:42], lock:{[__VERIFIER_atomic]}, region:{ctr1} (conf. 110)  (exp: & ctr1) (pthread-atomic/qrcu-2.i:695:3-695:9)
+  read with thread:[main, qrcu_reader2@pthread-atomic/qrcu-2.i:785:3-785:42], lock:{[__VERIFIER_atomic]}, region:{ctr1} (conf. 110)  (exp: & ctr1) (pthread-atomic/qrcu-2.i:695:3-695:9)
+  read with thread:[main, qrcu_reader1@pthread-atomic/qrcu-2.i:784:3-784:42], lock:{[__VERIFIER_atomic]}, region:{ctr1} (conf. 110)  (exp: & ctr1) (pthread-atomic/qrcu-2.i:702:21-702:27)
+  read with thread:[main, qrcu_reader2@pthread-atomic/qrcu-2.i:785:3-785:42], lock:{[__VERIFIER_atomic]}, region:{ctr1} (conf. 110)  (exp: & ctr1) (pthread-atomic/qrcu-2.i:702:21-702:27)
+  read with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], region:{ctr1} (conf. 110)  (exp: & ctr1) (pthread-atomic/qrcu-2.i:766:34-766:44)
+  read with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], region:{ctr1} (conf. 110)  (exp: & ctr1) (pthread-atomic/qrcu-2.i:766:85-766:101)
+  read with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], region:{ctr1} (conf. 110)  (exp: & ctr1) (pthread-atomic/qrcu-2.i:767:50-767:60)
+  read with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], region:{ctr1} (conf. 110)  (exp: & ctr1) (pthread-atomic/qrcu-2.i:767:101-767:117)
+  read with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], lock:{mutex}, region:{ctr1} (conf. 110)  (exp: & ctr1) (pthread-atomic/qrcu-2.i:771:38-771:44)
+  read with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], lock:{mutex}, region:{ctr1} (conf. 110)  (exp: & ctr1) (pthread-atomic/qrcu-2.i:772:12-772:18)
+  read with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], lock:{mutex}, region:{ctr1} (conf. 110)  (exp: & ctr1) (pthread-atomic/qrcu-2.i:773:28-773:36)
+[Warning][Race] Memory location ctr2 (race with conf. 110): (pthread-atomic/qrcu-2.i:690:13-690:19)
+  write with thread:[main, qrcu_reader1@pthread-atomic/qrcu-2.i:784:3-784:42], lock:{[__VERIFIER_atomic]}, region:{ctr2} (conf. 110)  (exp: & ctr2) (pthread-atomic/qrcu-2.i:699:3-699:9)
+  write with thread:[main, qrcu_reader2@pthread-atomic/qrcu-2.i:785:3-785:42], lock:{[__VERIFIER_atomic]}, region:{ctr2} (conf. 110)  (exp: & ctr2) (pthread-atomic/qrcu-2.i:699:3-699:9)
+  write with thread:[main, qrcu_reader1@pthread-atomic/qrcu-2.i:784:3-784:42], lock:{[__VERIFIER_atomic]}, region:{ctr2} (conf. 110)  (exp: & ctr2) (pthread-atomic/qrcu-2.i:703:10-703:16)
+  write with thread:[main, qrcu_reader2@pthread-atomic/qrcu-2.i:785:3-785:42], lock:{[__VERIFIER_atomic]}, region:{ctr2} (conf. 110)  (exp: & ctr2) (pthread-atomic/qrcu-2.i:703:10-703:16)
+  write with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], lock:{mutex}, region:{ctr2} (conf. 110)  (exp: & ctr2) (pthread-atomic/qrcu-2.i:771:21-771:27)
+  write with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], lock:{mutex}, region:{ctr2} (conf. 110)  (exp: & ctr2) (pthread-atomic/qrcu-2.i:772:29-772:35)
+  read with thread:[main, qrcu_reader1@pthread-atomic/qrcu-2.i:784:3-784:42], lock:{[__VERIFIER_atomic]}, region:{ctr2} (conf. 110)  (exp: & ctr2) (pthread-atomic/qrcu-2.i:698:3-698:44)
+  read with thread:[main, qrcu_reader2@pthread-atomic/qrcu-2.i:785:3-785:42], lock:{[__VERIFIER_atomic]}, region:{ctr2} (conf. 110)  (exp: & ctr2) (pthread-atomic/qrcu-2.i:698:3-698:44)
+  read with thread:[main, qrcu_reader1@pthread-atomic/qrcu-2.i:784:3-784:42], lock:{[__VERIFIER_atomic]}, region:{ctr2} (conf. 110)  (exp: & ctr2) (pthread-atomic/qrcu-2.i:699:3-699:9)
+  read with thread:[main, qrcu_reader2@pthread-atomic/qrcu-2.i:785:3-785:42], lock:{[__VERIFIER_atomic]}, region:{ctr2} (conf. 110)  (exp: & ctr2) (pthread-atomic/qrcu-2.i:699:3-699:9)
+  read with thread:[main, qrcu_reader1@pthread-atomic/qrcu-2.i:784:3-784:42], lock:{[__VERIFIER_atomic]}, region:{ctr2} (conf. 110)  (exp: & ctr2) (pthread-atomic/qrcu-2.i:703:10-703:16)
+  read with thread:[main, qrcu_reader2@pthread-atomic/qrcu-2.i:785:3-785:42], lock:{[__VERIFIER_atomic]}, region:{ctr2} (conf. 110)  (exp: & ctr2) (pthread-atomic/qrcu-2.i:703:10-703:16)
+  read with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], region:{ctr2} (conf. 110)  (exp: & ctr2) (pthread-atomic/qrcu-2.i:766:46-766:62)
+  read with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], region:{ctr2} (conf. 110)  (exp: & ctr2) (pthread-atomic/qrcu-2.i:766:73-766:83)
+  read with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], region:{ctr2} (conf. 110)  (exp: & ctr2) (pthread-atomic/qrcu-2.i:767:62-767:78)
+  read with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], region:{ctr2} (conf. 110)  (exp: & ctr2) (pthread-atomic/qrcu-2.i:767:89-767:99)
+  read with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], lock:{mutex}, region:{ctr2} (conf. 110)  (exp: & ctr2) (pthread-atomic/qrcu-2.i:771:21-771:27)
+  read with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], lock:{mutex}, region:{ctr2} (conf. 110)  (exp: & ctr2) (pthread-atomic/qrcu-2.i:772:29-772:35)
+  read with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], lock:{mutex}, region:{ctr2} (conf. 110)  (exp: & ctr2) (pthread-atomic/qrcu-2.i:774:19-774:27)
+[Warning][Race] Memory location idx (race with conf. 110): (pthread-atomic/qrcu-2.i:689:5-689:10)
+  write with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], lock:{mutex}, region:{idx} (conf. 110)  (exp: & idx) (pthread-atomic/qrcu-2.i:771:29-771:36)
+  write with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], lock:{mutex}, region:{idx} (conf. 110)  (exp: & idx) (pthread-atomic/qrcu-2.i:772:20-772:27)
+  read with thread:[main, qrcu_reader1@pthread-atomic/qrcu-2.i:784:3-784:42], region:{idx} (conf. 110)  (exp: & idx) (pthread-atomic/qrcu-2.i:726:5-726:16)
+  read with thread:[main, qrcu_reader2@pthread-atomic/qrcu-2.i:785:3-785:42], region:{idx} (conf. 110)  (exp: & idx) (pthread-atomic/qrcu-2.i:745:5-745:16)
+[Warning][Race] Memory location readerprogress2 (race with conf. 110): (pthread-atomic/qrcu-2.i:691:24-691:41)
+  write with thread:[main, qrcu_reader2@pthread-atomic/qrcu-2.i:785:3-785:42], region:{readerprogress2} (conf. 110)  (exp: & readerprogress2) (pthread-atomic/qrcu-2.i:756:3-756:22)
+  write with thread:[main, qrcu_reader2@pthread-atomic/qrcu-2.i:785:3-785:42], region:{readerprogress2} (conf. 110)  (exp: & readerprogress2) (pthread-atomic/qrcu-2.i:757:3-757:22)
+  read with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], lock:{[__VERIFIER_atomic]}, region:{readerprogress2} (conf. 110)  (exp: & readerprogress2) (pthread-atomic/qrcu-2.i:707:3-707:33)
+  read with thread:[main, qrcu_updater@pthread-atomic/qrcu-2.i:786:3-786:42], lock:{[__VERIFIER_atomic]}, region:{readerprogress2} (conf. 110)  (exp: & readerprogress2) (pthread-atomic/qrcu-2.i:718:5-718:67)
+[Warning][Deadcode][CWE-571] condition '1' is always true (pthread-atomic/qrcu-2.i:712:9-712:13)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 32
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.651
+[Info] vars: 547, evals: 1059
+
+[Info] |called|=0
+
+Memory statistics: total=698.60MB, max=11.95MB, minor=696.46MB, major=14.07MB, promoted=11.94MB
+    minor collections=335  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

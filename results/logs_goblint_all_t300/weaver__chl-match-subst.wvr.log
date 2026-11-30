@@ -1,0 +1,35 @@
+docker run --rm --platform linux/amd64 --name gb_fb9248dc43 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint weaver/chl-match-subst.wvr.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] score_0, score_3, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, b, a, tmp, tmp___0, tmp, s1, s2, tmp, tmp___0, tmp___1, tmp___2, tmp___3, s1, s2, tmp, tmp___0, tmp___1, tmp___2, tmp___3, s1, s2, tmp, tmp___0, tmp___1, tmp___2, tmp___3, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190][CWE-191] Signed integer overflow and underflow in + (weaver/chl-match-subst.wvr.c:97:10-97:15)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 91 (weaver/chl-match-subst.wvr.c:91-91)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 43
+  dead: 1
+  total lines: 44
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.517
+[Info] vars: 368, evals: 514
+
+[Info] |called|=0
+
+Memory statistics: total=438.47MB, max=9.34MB, minor=436.48MB, major=10.76MB, promoted=8.77MB
+    minor collections=210  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

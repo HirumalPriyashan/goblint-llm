@@ -1,0 +1,38 @@
+docker run --rm --platform linux/amd64 --name gb_a3b97fd687 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint goblint-regression/04-mutex_37-indirect_rc.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/04-mutex_37-indirect_rc.c:17:4-17:10)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/04-mutex_37-indirect_rc.c:29:4-29:10)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 11
+  dead: 0
+  total lines: 11
+[Warning][Race] Memory location g (race with conf. 110): (goblint-regression/04-mutex_37-indirect_rc.c:10:5-10:6)
+  write with thread:[main, t_fun@goblint-regression/04-mutex_37-indirect_rc.c:27:3-27:40], lock:{mutex}, region:{g, g1, g2} (conf. 110)  (exp: & *g1) (goblint-regression/04-mutex_37-indirect_rc.c:17:4-17:10)
+  write with thread:[main], mhp:{created={[main, t_fun@goblint-regression/04-mutex_37-indirect_rc.c:27:3-27:40]}}, region:{g, g1, g2} (conf. 110)  (exp: & *g2) (goblint-regression/04-mutex_37-indirect_rc.c:29:4-29:10)
+  read with thread:[main, t_fun@goblint-regression/04-mutex_37-indirect_rc.c:27:3-27:40], lock:{mutex}, region:{g, g1, g2} (conf. 110)  (exp: & *g1) (goblint-regression/04-mutex_37-indirect_rc.c:17:4-17:10)
+  read with thread:[main], mhp:{created={[main, t_fun@goblint-regression/04-mutex_37-indirect_rc.c:27:3-27:40]}}, region:{g, g1, g2} (conf. 110)  (exp: & *g2) (goblint-regression/04-mutex_37-indirect_rc.c:29:4-29:10)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.297
+[Info] vars: 35, evals: 50
+
+[Info] |called|=0
+
+Memory statistics: total=66.80MB, max=7.85MB, minor=64.76MB, major=8.02MB, promoted=5.98MB
+    minor collections=32  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

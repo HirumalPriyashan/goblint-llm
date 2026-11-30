@@ -1,0 +1,99 @@
+docker run --rm --platform linux/amd64 --name gb_2cf20ce48f --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-wmm/safe016_rmo.opt.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] x$w_buff0_used, x$w_buff1_used, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, tmp, tmp___0, tmp___1, tmp___2, tmp___3, tmp___4, tmp___5, tmp___7, tmp, tmp, tmp___0, tmp___1, tmp___2, tmp___3, tmp___4, tmp___6, tmp___8, tmp, tmp, __x, __x, __x, __bsx, tmp, __bsx, tmp, expression, cond[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-wmm/safe016_rmo.opt.i:776:3-776:42)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-wmm/safe016_rmo.opt.i:793:3-793:42)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-wmm/safe016_rmo.opt.i:828:3-828:42)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-wmm/safe016_rmo.opt.i:845:3-845:42)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (pthread-wmm/safe016_rmo.opt.i:892:3-892:159)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-wmm/safe016_rmo.opt.i:85:1-89:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-wmm/safe016_rmo.opt.i:90:1-94:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-wmm/safe016_rmo.opt.i:95:1-99:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-wmm/safe016_rmo.opt.i:100:1-104:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-wmm/safe016_rmo.opt.i:105:1-109:1)
+[Warning][Deadcode] Function 'fence' is uncalled: 1 LLoC (pthread-wmm/safe016_rmo.opt.i:849:1-851:1)
+[Warning][Deadcode] Function 'isync' is uncalled: 1 LLoC (pthread-wmm/safe016_rmo.opt.i:852:1-854:1)
+[Warning][Deadcode] Function 'lwfence' is uncalled: 1 LLoC (pthread-wmm/safe016_rmo.opt.i:855:1-857:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 123
+  dead: 8 (8 in uncalled functions)
+  total lines: 131
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:873:3-873:104)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff1_used' (possibly inserted by CIL) is always false (pthread-wmm/safe016_rmo.opt.i:873:3-873:104)
+[Warning][Deadcode][CWE-571] condition '! x$w_buff0_used' (possibly inserted by CIL) is always true (pthread-wmm/safe016_rmo.opt.i:807:3-807:228)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:874:3-874:80)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:875:3-875:116)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff1_used' (possibly inserted by CIL) is always false (pthread-wmm/safe016_rmo.opt.i:875:3-875:116)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:876:3-876:80)
+[Warning][Deadcode][CWE-571] condition '! x$w_buff0_used' (possibly inserted by CIL) is always true (pthread-wmm/safe016_rmo.opt.i:808:3-808:222)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:877:3-877:116)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff1_used' (possibly inserted by CIL) is always false (pthread-wmm/safe016_rmo.opt.i:877:3-877:116)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-wmm/safe016_rmo.opt.i:17:73-17:74)
+[Warning][Deadcode][CWE-571] condition '! x$w_buff0_used' is always true (pthread-wmm/safe016_rmo.opt.i:884:3-884:163)
+[Warning][Deadcode][CWE-571] condition '! x$w_buff0_used' (possibly inserted by CIL) is always true (pthread-wmm/safe016_rmo.opt.i:809:3-809:228)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:769:3-769:104)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff1_used' (possibly inserted by CIL) is always false (pthread-wmm/safe016_rmo.opt.i:769:3-769:104)
+[Warning][Deadcode][CWE-571] condition '! x$w_buff0_used' (possibly inserted by CIL) is always true (pthread-wmm/safe016_rmo.opt.i:885:3-885:209)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:770:3-770:80)
+[Warning][Deadcode][CWE-571] condition '! x$w_buff0_used' (possibly inserted by CIL) is always true (pthread-wmm/safe016_rmo.opt.i:810:3-810:222)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:771:3-771:116)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff1_used' (possibly inserted by CIL) is always false (pthread-wmm/safe016_rmo.opt.i:771:3-771:116)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:772:3-772:80)
+[Warning][Deadcode][CWE-571] condition '! x$w_buff0_used' (possibly inserted by CIL) is always true (pthread-wmm/safe016_rmo.opt.i:886:3-886:209)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:773:3-773:116)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff1_used' (possibly inserted by CIL) is always false (pthread-wmm/safe016_rmo.opt.i:773:3-773:116)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:821:3-821:104)
+[Warning][Deadcode][CWE-571] condition '! x$w_buff0_used' (possibly inserted by CIL) is always true (pthread-wmm/safe016_rmo.opt.i:887:3-887:228)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff1_used' (possibly inserted by CIL) is always false (pthread-wmm/safe016_rmo.opt.i:821:3-821:104)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:786:3-786:104)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff1_used' (possibly inserted by CIL) is always false (pthread-wmm/safe016_rmo.opt.i:786:3-786:104)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:822:3-822:80)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:823:3-823:116)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:787:3-787:80)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff1_used' (possibly inserted by CIL) is always false (pthread-wmm/safe016_rmo.opt.i:823:3-823:116)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:788:3-788:116)
+[Warning][Deadcode][CWE-571] condition '! x$w_buff0_used' (possibly inserted by CIL) is always true (pthread-wmm/safe016_rmo.opt.i:888:3-888:222)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:824:3-824:80)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff1_used' (possibly inserted by CIL) is always false (pthread-wmm/safe016_rmo.opt.i:788:3-788:116)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:825:3-825:116)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:789:3-789:80)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff1_used' (possibly inserted by CIL) is always false (pthread-wmm/safe016_rmo.opt.i:825:3-825:116)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:790:3-790:116)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff1_used' (possibly inserted by CIL) is always false (pthread-wmm/safe016_rmo.opt.i:790:3-790:116)
+[Warning][Deadcode][CWE-571] condition '! x$w_buff0_used' (possibly inserted by CIL) is always true (pthread-wmm/safe016_rmo.opt.i:889:3-889:228)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:838:3-838:104)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff1_used' (possibly inserted by CIL) is always false (pthread-wmm/safe016_rmo.opt.i:838:3-838:104)
+[Warning][Deadcode][CWE-571] condition '! x$w_buff0_used' is always true (pthread-wmm/safe016_rmo.opt.i:804:3-804:163)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:839:3-839:80)
+[Warning][Deadcode][CWE-571] condition '! x$w_buff0_used' (possibly inserted by CIL) is always true (pthread-wmm/safe016_rmo.opt.i:890:3-890:222)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:840:3-840:116)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff1_used' (possibly inserted by CIL) is always false (pthread-wmm/safe016_rmo.opt.i:840:3-840:116)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:841:3-841:80)
+[Warning][Deadcode][CWE-571] condition '! x$w_buff0_used' (possibly inserted by CIL) is always true (pthread-wmm/safe016_rmo.opt.i:805:3-805:209)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff0_used' is always false (pthread-wmm/safe016_rmo.opt.i:842:3-842:116)
+[Warning][Deadcode][CWE-570] condition 'x$w_buff1_used' (possibly inserted by CIL) is always false (pthread-wmm/safe016_rmo.opt.i:842:3-842:116)
+[Warning][Deadcode][CWE-571] condition '! x$w_buff0_used' (possibly inserted by CIL) is always true (pthread-wmm/safe016_rmo.opt.i:806:3-806:209)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.777
+[Info] vars: 694, evals: 2276
+
+[Info] |called|=0
+
+Memory statistics: total=1024.00MB, max=15.81MB, minor=1021.82MB, major=19.28MB, promoted=17.10MB
+    minor collections=490  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

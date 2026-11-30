@@ -1,0 +1,56 @@
+\section{Evaluation Setup}
+\label{sec:setup}
+
+\paragraph{Subjects.}
+We use all \cmd{no-data-race} tasks of SV-COMP~2026 (tag \cmd{svcomp26}): \textbf{1030 tasks} in 18
+directories, 236 racy and 794 race-free (Table~\ref{tab:bydir}). SV-COMP gives every task a ground-truth
+verdict, Goblint runs on all of them, and prior LLM studies of concurrency used the same
+source~\cite{guo2026drpbench,jain2025concurrent}, so results are comparable. A whole-program verdict on
+an unlabelled real program cannot be scored, so for \RQ{6} we add five real programs from Goblint's
+benchmark collection, each with one known race and a patch that fixes it (Section~\ref{sec:realworld}).
+The SV-COMP programs have a median of 767 non-blank lines before preparation (90th
+percentile 1\,099, largest 12\,776).
+
+\paragraph{Metrics.}
+Confusion counts use racy as the positive class; \cmd{unknown}, timeouts and errors are ``no answer''.
+We report precision, recall (no answer counts against it) and the SV-COMP score
+(Section~\ref{sec:problem}). For the review we report, separately for race and no\_race answers, the
+share of refuted answers that were wrong (refutation precision) and the share of wrong answers that were
+refuted (refutation recall). Cost is LLM calls, prompt and completion tokens and wall-clock time per
+task. Stability is the share of tasks with the same verdict in three runs of the same configuration. All
+variants answer the same tasks, so comparisons are paired: an exact McNemar test on per-task correctness,
+with Holm's correction across the ablation comparisons. The test treats each run's answers as fixed, so it
+understates run-to-run noise: three runs of the same configuration differ by up to 5 misses and 17 false
+alarms before the review (Section~\ref{sec:rq4}). A difference between two runs is therefore called real
+only if it exceeds that spread; a variant re-scored from the same run is called real if it holds in all
+three repeats. Per-directory numbers are descriptive only.
+
+\paragraph{Configurations.}
+Goblint runs as described in Section~\ref{sec:goblint}: release 2.9.0 (Docker image digest recorded in the
+artifact) with its SV-COMP~2025 configuration \cmd{svcomp25.json}, as a single run, with a 300\,s time limit,
+4\,GB of memory and one CPU per task, three tasks in parallel. Goblint's SV-COMP~2026 entry instead runs
+a sequence of six configurations of increasing precision (\cmd{conf/svcomp26}), which our runner does
+not drive. \sys{} uses Qwen~3.6 35B A3B (\cmd{qwen3.6:35b}) served by NUS
+SoCLaaS through an OpenAI-compatible API, at temperature~0 with a reply limit of 8\,192 tokens, the judge
+being the same model; six tasks run in parallel. Clang is Apple clang 21.0. The variants are:
+\begin{itemize}
+\item \textbf{Prompt ladder} (one call, method \cmd{direct}): \cmd{zero\_shot} (definition only),
+  \cmd{step\_by\_step} (generic steps), \cmd{grounded} (semantics, evidence rules, grounded steps) and
+  \cmd{grounded\_facts} (plus facts). The \cmd{grounded\_facts} row is the first answer of \sys{}'s
+  \emph{record} run, which is exactly a one-call answer.
+\item \textbf{Review} (method \cmd{verified}): \sys{} is \cmd{grounded\_facts} with the review and the
+  \emph{unknown} policy, run three times with the \emph{record} policy and re-scored. Code checks only,
+  judge without the counterexample check, review of only one verdict side, and no repair turn are
+  re-scored from run~1; \emph{refine} and a judge that sees the explanation are separate runs. The review
+  is also run on \cmd{grounded}, which separates the facts as prompt input from the facts as data for the
+  checks and the judge.
+\item \textbf{No facts for the LLM}: the review on \cmd{grounded} with
+  the facts block also left out of the judge's prompt, so only the code checks use the facts. Added to test
+  the explanation of Section~\ref{sec:negative}, it removes one block and adds no wording.
+\end{itemize}
+
+\paragraph{Fairness.}
+Both tools get the same task file; \sys{} sees the prepared version, which has the same code without
+comments and header declarations. Goblint runs on an Apple M2 Pro laptop under x86-64 emulation (Docker
+with Rosetta), so its times overstate native cost; LLM times include network and queueing on a shared GPU
+service. We report the two separately and do not compare them as equals. Goblint is scored in both views.

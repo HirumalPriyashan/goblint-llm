@@ -1,0 +1,52 @@
+docker run --rm --platform linux/amd64 --name gb_6de6f2b174 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-lit/sssc12_variant.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] len, next, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, tmp___0, c, end, cond, cond, __x, __x, __x, __bsx, tmp, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-191] Unsigned integer underflow in arithmethic conversion (pthread-lit/sssc12_variant.i:1059:5-1059:37)
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in * (pthread-lit/sssc12_variant.i:1059:5-1059:37)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-lit/sssc12_variant.i:1041:9-1041:25)
+[Warning][Deadcode] Function '__bswap_16' is uncalled: 1 LLoC (pthread-lit/sssc12_variant.i:765:1-769:1)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-lit/sssc12_variant.i:770:1-774:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-lit/sssc12_variant.i:775:15-779:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-lit/sssc12_variant.i:780:1-784:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-lit/sssc12_variant.i:785:1-789:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-lit/sssc12_variant.i:790:1-794:1)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 1063 (pthread-lit/sssc12_variant.i:1063-1063)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 30
+  dead: 7 (6 in uncalled functions)
+  total lines: 37
+[Warning][Race] Memory location (alloc@sid:61@tid:[main])[?] (race with conf. 110): (pthread-lit/sssc12_variant.i:1059:5-1059:37)
+  write with region:{data} (conf. 110)  (exp: & *(data + c)) (pthread-lit/sssc12_variant.i:1047:2-1047:13)
+  write with thread:[main, thr@pthread-lit/sssc12_variant.i:1061:2-1061:31], region:{data} (conf. 110)  (exp: & *(data + c)) (pthread-lit/sssc12_variant.i:1047:2-1047:13)
+  write with region:{data} (conf. 110)  (exp: & *(data + c)) (pthread-lit/sssc12_variant.i:1048:2-1048:13)
+  write with thread:[main, thr@pthread-lit/sssc12_variant.i:1061:2-1061:31], region:{data} (conf. 110)  (exp: & *(data + c)) (pthread-lit/sssc12_variant.i:1048:2-1048:13)
+  read with region:{data} (conf. 110)  (exp: & *(data + c)) (pthread-lit/sssc12_variant.i:1049:2-1049:33)
+  read with thread:[main, thr@pthread-lit/sssc12_variant.i:1061:2-1061:31], region:{data} (conf. 110)  (exp: & *(data + c)) (pthread-lit/sssc12_variant.i:1049:2-1049:33)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-lit/sssc12_variant.i:1018:73-1018:74)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-lit/sssc12_variant.i:1060:11-1060:12)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 7
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.396
+[Info] vars: 121, evals: 252
+
+[Info] |called|=0
+
+Memory statistics: total=258.27MB, max=9.03MB, minor=256.05MB, major=10.77MB, promoted=8.56MB
+    minor collections=124  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

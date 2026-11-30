@@ -1,0 +1,43 @@
+docker run --rm --platform linux/amd64 --name gb_f02c689441 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-ext/46_monabsex2_vs.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] s, l, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, __x, __x, __x, __bsx, tmp, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Deadcode] Function '__bswap_16' is uncalled: 1 LLoC (pthread-ext/46_monabsex2_vs.i:78:1-82:1)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-ext/46_monabsex2_vs.i:83:1-87:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-ext/46_monabsex2_vs.i:88:15-92:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-ext/46_monabsex2_vs.i:93:1-97:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-ext/46_monabsex2_vs.i:98:1-102:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-ext/46_monabsex2_vs.i:103:1-107:1)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 719 (pthread-ext/46_monabsex2_vs.i:719-719)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 14
+  dead: 7 (6 in uncalled functions)
+  total lines: 21
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-ext/46_monabsex2_vs.i:12:73-12:74)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/46_monabsex2_vs.i:708:5-708:15)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/46_monabsex2_vs.i:718:9-718:10)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.470
+[Info] vars: 82, evals: 223
+
+[Info] |called|=0
+
+Memory statistics: total=138.16MB, max=7.85MB, minor=136.09MB, major=8.75MB, promoted=6.68MB
+    minor collections=66  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

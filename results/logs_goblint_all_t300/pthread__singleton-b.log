@@ -1,0 +1,45 @@
+docker run --rm --platform linux/amd64 --name gb_4254088a74 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread/singleton-b.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, expression, __x, __x, __x, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (pthread/singleton-b.i:1116:3-1116:13)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (pthread/singleton-b.i:1121:3-1121:13)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (pthread/singleton-b.i:1144:3-1144:33)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread/singleton-b.i:179:1-183:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread/singleton-b.i:184:1-188:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread/singleton-b.i:189:1-193:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread/singleton-b.i:194:1-198:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread/singleton-b.i:199:1-203:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 28
+  dead: 5 (5 in uncalled functions)
+  total lines: 33
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread/singleton-b.i:20:73-20:74)
+[Warning][Race] Memory location (alloc@sid:19@tid:[main, thread0@pthread/singleton-b.i:1142:3-1142:36, thread1@pthread/singleton-b.i:1127:3-1127:37])[?] (race with conf. 110): (pthread/singleton-b.i:1111:3-1111:27)
+  write with thread:[main, thread0@pthread/singleton-b.i:1142:3-1142:36, thread2@pthread/singleton-b.i:1129:3-1129:37], mhp:{must_joined={[main, thread0@pthread/singleton-b.i:1142:3-1142:36, thread1@pthread/singleton-b.i:1127:3-1127:37]}}, region:{v} (conf. 110)  (exp: & *(v + 0)) (pthread/singleton-b.i:1116:3-1116:13)
+  write with thread:[main, thread0@pthread/singleton-b.i:1142:3-1142:36, thread2@pthread/singleton-b.i:1131:3-1131:37], mhp:{must_joined={[main, thread0@pthread/singleton-b.i:1142:3-1142:36, thread1@pthread/singleton-b.i:1127:3-1127:37]}}, region:{v} (conf. 110)  (exp: & *(v + 0)) (pthread/singleton-b.i:1116:3-1116:13)
+  write with thread:[main, thread0@pthread/singleton-b.i:1142:3-1142:36, thread2@pthread/singleton-b.i:1132:3-1132:37], mhp:{must_joined={[main, thread0@pthread/singleton-b.i:1142:3-1142:36, thread1@pthread/singleton-b.i:1127:3-1127:37]}}, region:{v} (conf. 110)  (exp: & *(v + 0)) (pthread/singleton-b.i:1116:3-1116:13)
+  write with thread:[main, thread0@pthread/singleton-b.i:1142:3-1142:36, thread3@pthread/singleton-b.i:1130:3-1130:37], mhp:{must_joined={[main, thread0@pthread/singleton-b.i:1142:3-1142:36, thread1@pthread/singleton-b.i:1127:3-1127:37]}}, region:{v} (conf. 110)  (exp: & *(v + 0)) (pthread/singleton-b.i:1121:3-1121:13)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.324
+[Info] vars: 93, evals: 153
+
+[Info] |called|=0
+
+Memory statistics: total=126.41MB, max=8.77MB, minor=124.27MB, major=9.69MB, promoted=7.54MB
+    minor collections=61  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

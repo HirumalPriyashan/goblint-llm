@@ -1,0 +1,44 @@
+docker run --rm --platform linux/amd64 --name gb_0696817b2b --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-divine/condvar.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] x, x_set, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, __x, __x, __x, __bsx, tmp, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Deadcode] Function '__bswap_16' is uncalled: 1 LLoC (pthread-divine/condvar.i:63:1-67:1)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-divine/condvar.i:68:1-72:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-divine/condvar.i:73:15-77:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-divine/condvar.i:78:1-82:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-divine/condvar.i:83:1-87:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-divine/condvar.i:88:1-92:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 16
+  dead: 6 (6 in uncalled functions)
+  total lines: 22
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-divine/condvar.i:696:73-696:74)
+[Warning][Race] Memory location x_set (race with conf. 110): (pthread-divine/condvar.i:700:7-700:16)
+  write with thread:[main], mhp:{created={[main, thread@pthread-divine/condvar.i:712:5-712:59]}}, region:{x_set} (conf. 110)  (exp: & x_set) (pthread-divine/condvar.i:715:5-715:14)
+  read with thread:[main, thread@pthread-divine/condvar.i:712:5-712:59], lock:{lock}, region:{x_set} (conf. 110)  (exp: & x_set) (pthread-divine/condvar.i:704:13-704:20)
+[Warning][Race] Memory location x (race with conf. 110): (pthread-divine/condvar.i:699:5-699:6)
+  write with thread:[main], mhp:{created={[main, thread@pthread-divine/condvar.i:712:5-712:59]}}, region:{x} (conf. 110)  (exp: & x) (pthread-divine/condvar.i:714:9-714:14)
+  read with thread:[main, thread@pthread-divine/condvar.i:712:5-712:59], lock:{lock}, region:{x} (conf. 110)  (exp: & x) (pthread-divine/condvar.i:706:6-706:43)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 3
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.304
+[Info] vars: 52, evals: 101
+
+[Info] |called|=0
+
+Memory statistics: total=82.64MB, max=7.85MB, minor=80.57MB, major=8.25MB, promoted=6.18MB
+    minor collections=40  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

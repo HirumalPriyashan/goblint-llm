@@ -1,0 +1,75 @@
+docker run --rm --platform linux/amd64 --name gb_9728dad202 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-ext/06_ticket.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] function fetch_and_increment__next_ticket uses mod, enable congruence domain recursively for:[0;0;00m
+[0;34m[Info]   "down":[0;0;00m
+[0;34m[Info]   "up":[0;0;00m
+[0;34m[Info]     acquire_lock[0;0;00m
+[0;34m[Info]     thr1[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] now_serving, c, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, my_ticket, value, __x, __x, __x, __bsx, tmp, __bsx, tmp, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in + (pthread-ext/06_ticket.i:695:8-695:44)
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in + (pthread-ext/06_ticket.i:701:4-701:41)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-ext/06_ticket.i:726:2-726:5)
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (pthread-ext/06_ticket.i:728:2-728:5)
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in + (pthread-ext/06_ticket.i:721:2-721:15)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-ext/06_ticket.i:73:1-77:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-ext/06_ticket.i:78:1-82:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-ext/06_ticket.i:83:1-87:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-ext/06_ticket.i:88:1-92:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-ext/06_ticket.i:93:1-97:1)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'assume_abort_if_not' has dead code:
+  on line 4 (pthread-ext/06_ticket.i:4-4)
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 735 (pthread-ext/06_ticket.i:735-735)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 30
+  dead: 7 (5 in uncalled functions)
+  total lines: 37
+[Warning][Deadcode][CWE-571] condition '! cond' is always true (pthread-ext/06_ticket.i:3:6-3:11)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-ext/06_ticket.i:16:73-16:74)
+[Warning][Race] Memory location now_serving (race with conf. 110): (pthread-ext/06_ticket.i:691:19-691:34)
+  write with region:{now_serving} (conf. 110)  (exp: & now_serving) (pthread-ext/06_ticket.i:721:2-721:15)
+  write with thread:[main, thr1@pthread-ext/06_ticket.i:734:13-734:43], region:{now_serving} (conf. 110)  (exp: & now_serving) (pthread-ext/06_ticket.i:721:2-721:15)
+  read with lock:{[__VERIFIER_atomic]}, region:{now_serving} (conf. 110)  (exp: & now_serving) (pthread-ext/06_ticket.i:695:8-695:44)
+  read with thread:[main, thr1@pthread-ext/06_ticket.i:734:13-734:43], lock:{[__VERIFIER_atomic]}, region:{now_serving} (conf. 110)  (exp: & now_serving) (pthread-ext/06_ticket.i:695:8-695:44)
+  read with region:{now_serving} (conf. 110)  (exp: & now_serving) (pthread-ext/06_ticket.i:713:7-713:31)
+  read with thread:[main, thr1@pthread-ext/06_ticket.i:734:13-734:43], region:{now_serving} (conf. 110)  (exp: & now_serving) (pthread-ext/06_ticket.i:713:7-713:31)
+  read with region:{now_serving} (conf. 110)  (exp: & now_serving) (pthread-ext/06_ticket.i:721:2-721:15)
+  read with thread:[main, thr1@pthread-ext/06_ticket.i:734:13-734:43], region:{now_serving} (conf. 110)  (exp: & now_serving) (pthread-ext/06_ticket.i:721:2-721:15)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/06_ticket.i:712:9-712:10)
+[Warning][Race] Memory location c (race with conf. 110): (pthread-ext/06_ticket.i:723:5-723:10)
+  write with region:{c} (conf. 110)  (exp: & c) (pthread-ext/06_ticket.i:726:2-726:5)
+  write with thread:[main, thr1@pthread-ext/06_ticket.i:734:13-734:43], region:{c} (conf. 110)  (exp: & c) (pthread-ext/06_ticket.i:726:2-726:5)
+  write with region:{c} (conf. 110)  (exp: & c) (pthread-ext/06_ticket.i:728:2-728:5)
+  write with thread:[main, thr1@pthread-ext/06_ticket.i:734:13-734:43], region:{c} (conf. 110)  (exp: & c) (pthread-ext/06_ticket.i:728:2-728:5)
+  read with region:{c} (conf. 110)  (exp: & c) (pthread-ext/06_ticket.i:726:2-726:5)
+  read with thread:[main, thr1@pthread-ext/06_ticket.i:734:13-734:43], region:{c} (conf. 110)  (exp: & c) (pthread-ext/06_ticket.i:726:2-726:5)
+  read with region:{c} (conf. 110)  (exp: & c) (pthread-ext/06_ticket.i:727:7-727:16)
+  read with thread:[main, thr1@pthread-ext/06_ticket.i:734:13-734:43], region:{c} (conf. 110)  (exp: & c) (pthread-ext/06_ticket.i:727:7-727:16)
+  read with region:{c} (conf. 110)  (exp: & c) (pthread-ext/06_ticket.i:728:2-728:5)
+  read with thread:[main, thr1@pthread-ext/06_ticket.i:734:13-734:43], region:{c} (conf. 110)  (exp: & c) (pthread-ext/06_ticket.i:728:2-728:5)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/06_ticket.i:734:8-734:9)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 1
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.402
+[Info] vars: 132, evals: 345
+
+[Info] |called|=0
+
+Memory statistics: total=271.53MB, max=9.03MB, minor=269.46MB, major=9.83MB, promoted=7.76MB
+    minor collections=130  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

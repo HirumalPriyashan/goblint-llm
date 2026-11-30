@@ -1,0 +1,38 @@
+docker run --rm --platform linux/amd64 --name gb_5e627fe412 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint weaver/chl-poker-hand-symm.wvr.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/chl-poker-hand-symm.wvr.c:60:7-60:26)
+[Warning][Integer > Overflow][CWE-190][CWE-191] Signed integer overflow and underflow in binary - (weaver/chl-poker-hand-symm.wvr.c:254:10-254:15)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/chl-poker-hand-symm.wvr.c:144:7-144:28)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 237 (weaver/chl-poker-hand-symm.wvr.c:237-237)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 174
+  dead: 1
+  total lines: 175
+[Warning][Deadcode][CWE-571] condition 'i2_11 <= 12' (possibly inserted by CIL) is always true (weaver/chl-poker-hand-symm.wvr.c:91:5-91:59)
+[Warning][Deadcode][CWE-571] condition 'i2_16 <= 12' (possibly inserted by CIL) is always true (weaver/chl-poker-hand-symm.wvr.c:169:7-169:59)
+[Warning][Deadcode][CWE-571] condition 'i2_16 <= 12' (possibly inserted by CIL) is always true (weaver/chl-poker-hand-symm.wvr.c:175:5-175:59)
+[Warning][Deadcode][CWE-571] condition 'i2_11 <= 12' (possibly inserted by CIL) is always true (weaver/chl-poker-hand-symm.wvr.c:85:7-85:59)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 19
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:01.228
+[Info] vars: 1546, evals: 3725
+
+[Info] |called|=0
+
+Memory statistics: total=3098.35MB, max=20.91MB, minor=3096.08MB, major=36.86MB, promoted=34.58MB
+    minor collections=1481  major collections=10 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

@@ -1,0 +1,124 @@
+docker run --rm --platform linux/amd64 --name gb_fe7cc71183 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-lit/fk2012.i
+
+[0;34m[Info] unrolling loop at pthread-lit/fk2012.i:1039:2-1042:2 with factor 11[0;0;00m
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] counter, lock1, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, tmp, batch, tmp, __x, __x, __x, __bsx, tmp, __bsx, tmp, cond, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (pthread-lit/fk2012.i:1054:5-1054:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-lit/fk2012.i:1032:2-1032:11)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-lit/fk2012.i:1040:6-1040:15)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-lit/fk2012.i:1040:6-1040:15)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-lit/fk2012.i:1040:6-1040:15)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-lit/fk2012.i:1040:6-1040:15)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-lit/fk2012.i:1040:6-1040:15)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-lit/fk2012.i:1040:6-1040:15)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-lit/fk2012.i:1040:6-1040:15)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-lit/fk2012.i:1040:6-1040:15)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-lit/fk2012.i:1040:6-1040:15)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-lit/fk2012.i:1040:6-1040:15)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-lit/fk2012.i:1040:6-1040:15)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-lit/fk2012.i:1040:6-1040:15)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-lit/fk2012.i:179:1-183:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-lit/fk2012.i:184:1-188:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-lit/fk2012.i:189:1-193:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-lit/fk2012.i:194:1-198:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-lit/fk2012.i:199:1-203:1)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 1072 (pthread-lit/fk2012.i:1072-1072)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 65
+  dead: 6 (5 in uncalled functions)
+  total lines: 71
+[Warning][Race] Memory location counter (race with conf. 110): (pthread-lit/fk2012.i:1002:14-1002:21)
+  write with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1032:2-1032:11)
+  write with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1032:2-1032:11)
+  write with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1038:2-1038:13)
+  write with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1038:2-1038:13)
+  write with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  write with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1054:5-1054:14)
+  write with thread:[main, consumer@pthread-lit/fk2012.i:1069:6-1069:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1054:5-1054:14)
+  read with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1031:9-1031:20)
+  read with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1031:9-1031:20)
+  read with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1032:2-1032:11)
+  read with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1032:2-1032:11)
+  read with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1040:6-1040:15)
+  read with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1043:2-1043:17)
+  read with thread:[main, producer@pthread-lit/fk2012.i:1067:6-1067:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1043:2-1043:17)
+  read with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1051:6-1051:17)
+  read with thread:[main, consumer@pthread-lit/fk2012.i:1069:6-1069:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1051:6-1051:17)
+  read with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1054:5-1054:14)
+  read with thread:[main, consumer@pthread-lit/fk2012.i:1069:6-1069:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1054:5-1054:14)
+  read with region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1055:5-1055:36)
+  read with thread:[main, consumer@pthread-lit/fk2012.i:1069:6-1069:40], region:{counter} (conf. 110)  (exp: & counter) (pthread-lit/fk2012.i:1055:5-1055:36)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-lit/fk2012.i:12:73-12:74)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-lit/fk2012.i:1049:12-1049:13)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-lit/fk2012.i:1065:11-1065:12)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 3
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.599
+[Info] vars: 395, evals: 915
+
+[Info] |called|=0
+
+Memory statistics: total=690.71MB, max=11.95MB, minor=688.49MB, major=14.45MB, promoted=12.23MB
+    minor collections=331  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

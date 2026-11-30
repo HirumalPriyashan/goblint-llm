@@ -1,0 +1,54 @@
+docker run --rm --platform linux/amd64 --name gb_ccdcf42842 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-race-challenges/per-thread-array-join-counter-race-4.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] threads_total, threads_alive, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, i___0, i, cond, __x, __x, __x, __bsx, tmp, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (pthread-race-challenges/per-thread-array-join-counter-race-4.i:1066:9-1066:24)
+[Warning][Unknown] unlocking mutex (((alloc@sid:60@tid:[main]), pthread-race-challenges/per-thread-array-join-counter-race-4.i:1084:3-1084:64)[def_exc:Unknown int([0,31]); intervals:[0,178956969]; enums:not {} ([0,31]); congruences:ℤ]) which may not be held (pthread-race-challenges/per-thread-array-join-counter-race-4.i:1071:7-1071:44)
+[Warning][Unknown] unlocking mutex (((alloc@sid:60@tid:[main]), pthread-race-challenges/per-thread-array-join-counter-race-4.i:1084:3-1084:64)[def_exc:Unknown int([0,31]); intervals:[0,178956969]; enums:not {} ([0,31]); congruences:ℤ]) which may not be held (pthread-race-challenges/per-thread-array-join-counter-race-4.i:1056:3-1056:40)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-race-challenges/per-thread-array-join-counter-race-4.i:1092:5-1092:20)
+[Warning][Deadcode] Function '__bswap_16' is uncalled: 1 LLoC (pthread-race-challenges/per-thread-array-join-counter-race-4.i:170:1-174:1)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-race-challenges/per-thread-array-join-counter-race-4.i:175:1-179:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-race-challenges/per-thread-array-join-counter-race-4.i:180:15-184:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-race-challenges/per-thread-array-join-counter-race-4.i:185:1-189:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-race-challenges/per-thread-array-join-counter-race-4.i:190:1-194:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-race-challenges/per-thread-array-join-counter-race-4.i:195:1-199:1)
+[Warning][Deadcode] Function 'cleaner' has dead code:
+  on line 1074 (pthread-race-challenges/per-thread-array-join-counter-race-4.i:1074-1074)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 46
+  dead: 7 (6 in uncalled functions)
+  total lines: 53
+[Warning][Race] Memory location (alloc@sid:54@tid:[main])[?] (race with conf. 110): (pthread-race-challenges/per-thread-array-join-counter-race-4.i:1080:3-1080:51)
+  write with thread:[main], mhp:{created={[main, thread@pthread-race-challenges/per-thread-array-join-counter-race-4.i:1090:5-1090:61], [main, cleaner@pthread-race-challenges/per-thread-array-join-counter-race-4.i:1088:3-1088:67], [main, {thread@pthread-race-challenges/per-thread-array-join-counter-race-4.i:1090:5-1090:61}]}}, region:{tids} (conf. 110)  (exp: (pthread_t * __restrict  )(tids + i___0)) (pthread-race-challenges/per-thread-array-join-counter-race-4.i:1090:5-1090:61)
+  write with thread:[main], mhp:{created={[main, thread@pthread-race-challenges/per-thread-array-join-counter-race-4.i:1090:5-1090:61], [main, cleaner@pthread-race-challenges/per-thread-array-join-counter-race-4.i:1088:3-1088:67], [main, {thread@pthread-race-challenges/per-thread-array-join-counter-race-4.i:1090:5-1090:61}]}}, region:{tids} (conf. 110)  (exp: & *((pthread_t * __restrict  )(tids + i___0))) (pthread-race-challenges/per-thread-array-join-counter-race-4.i:1090:5-1090:61)
+  read with thread:[main, cleaner@pthread-race-challenges/per-thread-array-join-counter-race-4.i:1088:3-1088:67], region:{tids} (conf. 110)  (exp: & *(tids + i)) (pthread-race-challenges/per-thread-array-join-counter-race-4.i:1064:9-1064:43)
+[Warning][Race] Memory location (alloc@sid:57@tid:[main])[?] (race with conf. 110): (pthread-race-challenges/per-thread-array-join-counter-race-4.i:1082:3-1082:47)
+  write with region:{datas} (conf. 110)  (exp: & *(datas + i)) (pthread-race-challenges/per-thread-array-join-counter-race-4.i:1055:3-1055:15)
+  write with thread:[main, thread@pthread-race-challenges/per-thread-array-join-counter-race-4.i:1090:5-1090:61], region:{datas} (conf. 110)  (exp: & *(datas + i)) (pthread-race-challenges/per-thread-array-join-counter-race-4.i:1055:3-1055:15)
+  write with thread:[main, cleaner@pthread-race-challenges/per-thread-array-join-counter-race-4.i:1088:3-1088:67], region:{datas} (conf. 110)  (exp: & *(datas + i)) (pthread-race-challenges/per-thread-array-join-counter-race-4.i:1069:9-1069:21)
+  read with thread:[main, cleaner@pthread-race-challenges/per-thread-array-join-counter-race-4.i:1088:3-1088:67], region:{datas} (conf. 110)  (exp: & *(datas + i)) (pthread-race-challenges/per-thread-array-join-counter-race-4.i:1063:11-1063:19)
+  read with thread:[main], mhp:{created={[main, thread@pthread-race-challenges/per-thread-array-join-counter-race-4.i:1090:5-1090:61], [main, cleaner@pthread-race-challenges/per-thread-array-join-counter-race-4.i:1088:3-1088:67], [main, {thread@pthread-race-challenges/per-thread-array-join-counter-race-4.i:1090:5-1090:61}]}}, region:{datas} (conf. 110)  (exp: & *(datas + 0)) (pthread-race-challenges/per-thread-array-join-counter-race-4.i:1101:10-1101:18)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-race-challenges/per-thread-array-join-counter-race-4.i:1060:10-1060:11)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 15
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.486
+[Info] vars: 233, evals: 653
+
+[Info] |called|=0
+
+Memory statistics: total=377.79MB, max=10.39MB, minor=375.57MB, major=11.97MB, promoted=9.75MB
+    minor collections=181  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

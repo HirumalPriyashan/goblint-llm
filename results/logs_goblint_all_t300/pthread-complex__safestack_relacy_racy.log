@@ -1,0 +1,71 @@
+docker run --rm --platform linux/amd64 --name gb_2a8bb22608 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-complex/safestack_relacy_racy.i
+
+[0;34m[Info] unrolling loop at pthread-complex/safestack_relacy_racy.i:1737:5-1749:5 with factor 2[0;0;00m
+[0;34m[Info] unrolling loop at pthread-complex/safestack_relacy_racy.i:1756:5-1758:5 with factor 3[0;0;00m
+[0;34m[Info] unrolling loop at pthread-complex/safestack_relacy_racy.i:1759:5-1761:5 with factor 3[0;0;00m
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, elem, i, idx, index, head1, tmp, tmp___0, next1, tmp___2, head1, tmp, tmp___0, tmp___1, i, pushCount, __x, __x, __x, __bsx, tmp, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Imprecise] Invalidating expressions: & stack.count (pthread-complex/safestack_relacy_racy.i:1694:5-1694:49)
+[Info][Imprecise] Invalidating expressions: & stack.head (pthread-complex/safestack_relacy_racy.i:1695:5-1695:40)
+[Info][Imprecise] Invalidating expressions: & stack.array[i].Next (pthread-complex/safestack_relacy_racy.i:1698:9-1698:57)
+[Info][Imprecise] Invalidating expressions: & stack.array[pushCount - 1].Next (pthread-complex/safestack_relacy_racy.i:1700:5-1700:62)
+[Info][Imprecise] Invalidating expressions: & stack.array[head1].Next (pthread-complex/safestack_relacy_racy.i:1718:17-1718:72)
+[Info][Imprecise] Invalidating expressions: & tmp___2 (pthread-complex/safestack_relacy_racy.i:1704:12-1704:48)
+[Info][Imprecise] Invalidating expressions: & tmp (pthread-complex/safestack_relacy_racy.i:1706:13-1706:52)
+[Info][Imprecise] Invalidating expressions: & stack.array[head1].Next (pthread-complex/safestack_relacy_racy.i:1707:13-1707:73)
+[Info][Imprecise] Invalidating expressions: & tmp___0 (pthread-complex/safestack_relacy_racy.i:1707:13-1707:73)
+[Info][Imprecise] Invalidating expressions: & stack.head, & head2 (pthread-complex/safestack_relacy_racy.i:1711:17-1711:81)
+[Info][Imprecise] Invalidating expressions: & tmp___1 (pthread-complex/safestack_relacy_racy.i:1711:17-1711:81)
+[Info][Imprecise] Invalidating expressions: & stack.count (pthread-complex/safestack_relacy_racy.i:1713:17-1713:55)
+[Info][Imprecise] Invalidating expressions: & tmp (pthread-complex/safestack_relacy_racy.i:1726:9-1726:48)
+[Info][Imprecise] Invalidating expressions: & stack.array[index].Next (pthread-complex/safestack_relacy_racy.i:1729:9-1729:61)
+[Info][Imprecise] Invalidating expressions: & stack.head, & head1 (pthread-complex/safestack_relacy_racy.i:1730:14-1730:82)
+[Info][Imprecise] Invalidating expressions: & tmp___0 (pthread-complex/safestack_relacy_racy.i:1730:14-1730:82)
+[Info][Imprecise] Invalidating expressions: & stack.count (pthread-complex/safestack_relacy_racy.i:1731:5-1731:43)
+[Warning][Deadcode] Function '__bswap_16' is uncalled: 1 LLoC (pthread-complex/safestack_relacy_racy.i:380:1-384:1)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-complex/safestack_relacy_racy.i:385:1-389:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-complex/safestack_relacy_racy.i:390:15-394:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-complex/safestack_relacy_racy.i:395:1-399:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-complex/safestack_relacy_racy.i:400:1-404:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-complex/safestack_relacy_racy.i:405:1-409:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 41
+  dead: 6 (6 in uncalled functions)
+  total lines: 47
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-complex/safestack_relacy_racy.i:12:73-12:74)
+[Warning][Race] Memory location stack.array[?].Value (race with conf. 110): (pthread-complex/safestack_relacy_racy.i:1690:11-1690:16)
+  write with thread:[main, thread@pthread-complex/safestack_relacy_racy.i:1757:9-1757:68], region:{stack.array[?].Value} (conf. 110)  (exp: & stack.array[elem].Value) (pthread-complex/safestack_relacy_racy.i:1746:9-1746:38)
+  write with thread:[main, thread@pthread-complex/safestack_relacy_racy.i:1757:9-1757:68], region:{stack.array[?].Value} (conf. 110)  (exp: & stack.array[elem].Value) (pthread-complex/safestack_relacy_racy.i:1746:9-1746:38)
+  write with thread:[main, thread@pthread-complex/safestack_relacy_racy.i:1757:9-1757:68], region:{stack.array[?].Value} (conf. 110)  (exp: & stack.array[elem].Value) (pthread-complex/safestack_relacy_racy.i:1746:9-1746:38)
+  write with thread:[main, thread@pthread-complex/safestack_relacy_racy.i:1757:9-1757:68], region:{stack.array[?].Value} (conf. 110)  (exp: & stack.array[elem].Value) (pthread-complex/safestack_relacy_racy.i:1746:9-1746:38)
+  write with thread:[main, thread@pthread-complex/safestack_relacy_racy.i:1757:9-1757:68], region:{stack.array[?].Value} (conf. 110)  (exp: & stack.array[elem].Value) (pthread-complex/safestack_relacy_racy.i:1746:9-1746:38)
+  write with thread:[main, thread@pthread-complex/safestack_relacy_racy.i:1757:9-1757:68], region:{stack.array[?].Value} (conf. 110)  (exp: & stack.array[elem].Value) (pthread-complex/safestack_relacy_racy.i:1746:9-1746:38)
+  read with thread:[main, thread@pthread-complex/safestack_relacy_racy.i:1757:9-1757:68], region:{stack.array[?].Value} (conf. 110)  (exp: & stack.array[elem].Value) (pthread-complex/safestack_relacy_racy.i:1747:12-1747:45)
+  read with thread:[main, thread@pthread-complex/safestack_relacy_racy.i:1757:9-1757:68], region:{stack.array[?].Value} (conf. 110)  (exp: & stack.array[elem].Value) (pthread-complex/safestack_relacy_racy.i:1747:12-1747:45)
+  read with thread:[main, thread@pthread-complex/safestack_relacy_racy.i:1757:9-1757:68], region:{stack.array[?].Value} (conf. 110)  (exp: & stack.array[elem].Value) (pthread-complex/safestack_relacy_racy.i:1747:12-1747:45)
+  read with thread:[main, thread@pthread-complex/safestack_relacy_racy.i:1757:9-1757:68], region:{stack.array[?].Value} (conf. 110)  (exp: & stack.array[elem].Value) (pthread-complex/safestack_relacy_racy.i:1747:12-1747:45)
+  read with thread:[main, thread@pthread-complex/safestack_relacy_racy.i:1757:9-1757:68], region:{stack.array[?].Value} (conf. 110)  (exp: & stack.array[elem].Value) (pthread-complex/safestack_relacy_racy.i:1747:12-1747:45)
+  read with thread:[main, thread@pthread-complex/safestack_relacy_racy.i:1757:9-1757:68], region:{stack.array[?].Value} (conf. 110)  (exp: & stack.array[elem].Value) (pthread-complex/safestack_relacy_racy.i:1747:12-1747:45)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 32
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.715
+[Info] vars: 417, evals: 1487
+
+[Info] |called|=0
+
+Memory statistics: total=965.19MB, max=14.94MB, minor=962.90MB, major=17.74MB, promoted=15.44MB
+    minor collections=462  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

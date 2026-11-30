@@ -1,0 +1,45 @@
+docker run --rm --platform linux/amd64 --name gb_45ef81cf9e --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-nondet/nondet-loop-bound-2.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] n, x, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, tmp___0, cond, cond, __x, __x, __x, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in implicit conversion (pthread-nondet/nondet-loop-bound-2.i:704:5-704:33)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-nondet/nondet-loop-bound-2.i:698:5-698:14)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-nondet/nondet-loop-bound-2.i:55:1-59:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-nondet/nondet-loop-bound-2.i:60:1-64:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-nondet/nondet-loop-bound-2.i:65:1-69:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-nondet/nondet-loop-bound-2.i:70:1-74:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-nondet/nondet-loop-bound-2.i:75:1-79:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 21
+  dead: 5 (5 in uncalled functions)
+  total lines: 26
+[Warning][Race] Memory location x (race with conf. 110): (pthread-nondet/nondet-loop-bound-2.i:690:14-690:15)
+  write with region:{x} (conf. 110)  (exp: & x) (pthread-nondet/nondet-loop-bound-2.i:698:5-698:14)
+  write with thread:[main, thr2@pthread-nondet/nondet-loop-bound-2.i:708:7-708:38], region:{x} (conf. 110)  (exp: & x) (pthread-nondet/nondet-loop-bound-2.i:698:5-698:14)
+  read with thread:[main, thr1@pthread-nondet/nondet-loop-bound-2.i:706:5-706:36], region:{x} (conf. 110)  (exp: & x) (pthread-nondet/nondet-loop-bound-2.i:693:5-693:30)
+  read with region:{x} (conf. 110)  (exp: & x) (pthread-nondet/nondet-loop-bound-2.i:697:5-697:10)
+  read with thread:[main, thr2@pthread-nondet/nondet-loop-bound-2.i:708:7-708:38], region:{x} (conf. 110)  (exp: & x) (pthread-nondet/nondet-loop-bound-2.i:697:5-697:10)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-nondet/nondet-loop-bound-2.i:683:73-683:74)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 2
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.358
+[Info] vars: 85, evals: 140
+
+[Info] |called|=0
+
+Memory statistics: total=141.71MB, max=7.85MB, minor=139.64MB, major=8.84MB, promoted=6.76MB
+    minor collections=68  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

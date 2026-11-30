@@ -1,0 +1,50 @@
+docker run --rm --platform linux/amd64 --name gb_ed5cffe60c --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread/sigma.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] SIGMA, array_index, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, tid, sum, expression, __x, __x, __x, __bsx, tmp, __bsx, tmp, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in implicit conversion (pthread/sigma.i:1126:2-1126:24)
+[Warning][Integer > Overflow][CWE-190][CWE-191] Unsigned integer overflow and underflow in internal cast (pthread/sigma.i:12:1-12:1)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in implicit conversion (pthread/sigma.i:1127:2-1127:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread/sigma.i:1129:3-1129:16)
+[Warning][Deadcode] Function 'reach_error' is uncalled: 1 LLoC (pthread/sigma.i:24:1-24:158)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread/sigma.i:183:1-187:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread/sigma.i:188:1-192:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread/sigma.i:193:1-197:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread/sigma.i:198:1-202:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread/sigma.i:203:1-207:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 21
+  dead: 6 (6 in uncalled functions)
+  total lines: 27
+[Warning][Deadcode][CWE-570] condition '! expression' is always false (pthread/sigma.i:1111:46-1111:57)
+[Warning][Race] Memory location (alloc@sid:28@tid:[main])[?] (race with conf. 110): (pthread/sigma.i:1125:2-1125:44)
+  write with region:{array} (conf. 110)  (exp: & *(array + array_index)) (pthread/sigma.i:1117:2-1117:24)
+  write with thread:[main, thread@pthread/sigma.i:1130:3-1130:40], region:{array} (conf. 110)  (exp: & *(array + array_index)) (pthread/sigma.i:1117:2-1117:24)
+  read with thread:[main], mhp:{created={[main, thread@pthread/sigma.i:1130:3-1130:40], [main, {thread@pthread/sigma.i:1130:3-1130:40}]}}, region:{array} (conf. 110)  (exp: & *(array + tid)) (pthread/sigma.i:1136:3-1136:20)
+[Warning][Race] Memory location array_index (race with conf. 110): (pthread/sigma.i:1114:5-1114:19)
+  write with thread:[main], mhp:{created={[main, thread@pthread/sigma.i:1130:3-1130:40], [main, {thread@pthread/sigma.i:1130:3-1130:40}]}}, region:{array_index} (conf. 110)  (exp: & array_index) (pthread/sigma.i:1129:3-1129:16)
+  read with region:{array_index} (conf. 110)  (exp: & array_index) (pthread/sigma.i:1117:2-1117:24)
+  read with thread:[main, thread@pthread/sigma.i:1130:3-1130:40], region:{array_index} (conf. 110)  (exp: & array_index) (pthread/sigma.i:1117:2-1117:24)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 14
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.395
+[Info] vars: 86, evals: 146
+
+[Info] |called|=0
+
+Memory statistics: total=248.61MB, max=10.08MB, minor=246.39MB, major=10.80MB, promoted=8.58MB
+    minor collections=119  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

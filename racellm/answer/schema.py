@@ -25,7 +25,6 @@ class Answer:
     explanation: str = ""
     confidence: Optional[float] = None
     races: list = field(default_factory=list)      # [Race], witnesses when verdict == race
-    extra: dict = field(default_factory=dict)      # any other keys the model returned
 
     def to_dict(self) -> dict:
         return asdict(self)

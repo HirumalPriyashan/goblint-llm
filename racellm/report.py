@@ -1,5 +1,5 @@
 """Comparing result files: scripts/score.py's confusion matrix and SV-COMP score, plus LLM columns
-(parse/API errors, truncations, tokens, cost). Works for Goblint result files too."""
+(parse/API errors, truncations, answers a review refuted, tokens, cost). Works for Goblint result files too."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from pathlib import Path
 from racellm.config import SCORE_SCRIPT
 
 SCORE_COLS = ["n", "TP", "FN", "FP", "TN", "no_answer", "precision", "recall", "svcomp_score"]
-LLM_COLS = ["parse_err", "api_err", "truncated", "avg_s", "tok_in", "tok_out", "cost_usd"]
+LLM_COLS = ["parse_err", "api_err", "truncated", "refuted", "avg_s", "tok_in", "tok_out", "cost_usd"]
 
 
 def _score_module(field: str):
@@ -33,10 +33,13 @@ def summarize(rows: list, scorer) -> dict:
     if not is_llm:
         return {**s, **{c: "-" for c in LLM_COLS}, "avg_s": round(s["time_s"] / max(len(rows), 1), 2)}
     cost = [r["cost_usd"] for r in rows if r.get("cost_usd") is not None]
+    reviews = [(r.get("notes") or {}).get("review") for r in rows]
+    refuted = sum(bool(v) and v.get("outcome") == "refuted" for v in reviews) if any(reviews) else "-"
     return {**s,
             "parse_err": sum(r.get("status") == "parse_error" for r in rows),
             "api_err": sum(r.get("status") in ("api_error", "input_error") for r in rows),
             "truncated": sum(bool(r.get("truncated")) for r in rows),
+            "refuted": refuted,
             "avg_s": round(s["time_s"] / max(len(rows), 1), 2),
             "tok_in": sum(r.get("prompt_tokens") or 0 for r in rows),
             "tok_out": sum(r.get("completion_tokens") or 0 for r in rows),

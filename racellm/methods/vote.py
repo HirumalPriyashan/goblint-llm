@@ -18,18 +18,23 @@ class Vote(Method):
     defaults = {"samples": 5, "temperature": 0.7, "parallel": 1}
 
     def _one(self, ctx, i: int):
+        """(answer, None) for an accepted sample, (None, reason) for a rejected one."""
         completion = ctx.chat(ctx.messages(), temperature=self.options["temperature"])
         try:
-            return parse_answer(completion.text)
-        except AnswerParseError:
-            return None
+            return parse_answer(completion.text), None
+        except AnswerParseError as exc:
+            return None, exc.reason
 
     def analyze(self, ctx) -> MethodResult:
         n = self.options["samples"]
         with ThreadPoolExecutor(max(1, self.options["parallel"])) as pool:
-            answers = [a for a in pool.map(lambda i: self._one(ctx, i), range(n)) if a is not None]
+            results = list(pool.map(lambda i: self._one(ctx, i), range(n)))
+        answers = [a for a, _ in results if a is not None]
+        rejected = [reason for _, reason in results if reason is not None]
         if not answers:
-            raise AnswerParseError(f"none of the {n} samples had a readable verdict")
+            raise AnswerParseError(f"all {n} samples were rejected: "
+                                   + "; ".join(f"[sample {i}] {r}" for i, r in enumerate(rejected, 1)),
+                                   notes={"samples": n, "parsed_samples": 0, "rejected": rejected})
         tally = Counter(a.verdict for a in answers)
         ranked = tally.most_common()
         verdict = ranked[0][0] if len(ranked) == 1 or ranked[0][1] > ranked[1][1] else UNKNOWN
@@ -37,4 +42,5 @@ class Vote(Method):
         best = max(backing, key=lambda a: a.confidence or 0.0)
         best.verdict = verdict
         best.confidence = tally[verdict] / len(answers) if verdict != UNKNOWN else 0.0
-        return MethodResult(best, notes={"votes": dict(tally), "parsed_samples": len(answers), "samples": n})
+        return MethodResult(best, notes={"votes": dict(tally), "parsed_samples": len(answers), "samples": n,
+                                         "rejected": rejected})

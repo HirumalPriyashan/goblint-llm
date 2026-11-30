@@ -1,0 +1,55 @@
+docker run --rm --platform linux/amd64 --name gb_3f78f87a9f --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint goblint-regression/28-race_reach_72-funloop_hard_racing.i
+
+[0;34m[Info] unrolling loop at goblint-regression/28-race_reach_72-funloop_hard_racing.i:946:3-946:52 with factor 10[0;0;00m
+[0;34m[Info] unrolling loop at goblint-regression/28-race_reach_72-funloop_hard_racing.i:950:3-951:58 with factor 10[0;0;00m
+[0;34m[Info] unrolling loop at goblint-regression/28-race_reach_72-funloop_hard_racing.i:954:3-954:52 with factor 10[0;0;00m
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, i___0, i___1, i___2, tmp, i, tmp, cond, cond, __x, __x, __x, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/28-race_reach_72-funloop_hard_racing.i:941:84-941:98)
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (goblint-regression/28-race_reach_72-funloop_hard_racing.i:941:193-941:207)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/28-race_reach_72-funloop_hard_racing.i:956:84-956:100)
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (goblint-regression/28-race_reach_72-funloop_hard_racing.i:956:195-956:211)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (goblint-regression/28-race_reach_72-funloop_hard_racing.i:62:1-66:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (goblint-regression/28-race_reach_72-funloop_hard_racing.i:67:1-71:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (goblint-regression/28-race_reach_72-funloop_hard_racing.i:72:1-76:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (goblint-regression/28-race_reach_72-funloop_hard_racing.i:77:1-81:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (goblint-regression/28-race_reach_72-funloop_hard_racing.i:82:1-86:1)
+[Warning][Deadcode] Function 'assume_abort_if_not' is uncalled: 2 LLoC (goblint-regression/28-race_reach_72-funloop_hard_racing.i:931:1-933:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 21
+  dead: 7 (7 in uncalled functions)
+  total lines: 28
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_72-funloop_hard_racing.i:956:260-956:262)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_72-funloop_hard_racing.i:956:273-956:275)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_72-funloop_hard_racing.i:956:411-956:413)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_72-funloop_hard_racing.i:956:424-956:426)
+[Warning][Deadcode][CWE-570] condition '0' is always false (goblint-regression/28-race_reach_72-funloop_hard_racing.i:928:73-928:74)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_72-funloop_hard_racing.i:941:147-941:149)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_72-funloop_hard_racing.i:941:256-941:258)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_72-funloop_hard_racing.i:941:269-941:271)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_72-funloop_hard_racing.i:941:405-941:407)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_72-funloop_hard_racing.i:956:149-956:151)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_72-funloop_hard_racing.i:941:418-941:420)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 7
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:01.635
+[Info] vars: 1426, evals: 5172
+
+[Info] |called|=0
+
+Memory statistics: total=3290.90MB, max=17.64MB, minor=3288.49MB, major=35.18MB, promoted=32.77MB
+    minor collections=1573  major collections=10 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

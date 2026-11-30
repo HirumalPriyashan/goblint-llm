@@ -1,0 +1,50 @@
+docker run --rm --platform linux/amd64 --name gb_2947e465b4 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-ext/04_incdec_cas-race.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] value, inc_flag, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, r, tmp, dec__v, dec__casret, dec__vn, dec__v, inc__v, inc__casret, inc__vn, inc__v, e, __x, __x, __x, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in internal cast (pthread-ext/04_incdec_cas-race.i:707:1-707:1)
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in internal cast (pthread-ext/04_incdec_cas-race.i:725:1-725:1)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-ext/04_incdec_cas-race.i:68:1-72:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-ext/04_incdec_cas-race.i:73:1-77:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-ext/04_incdec_cas-race.i:78:1-82:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-ext/04_incdec_cas-race.i:83:1-87:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-ext/04_incdec_cas-race.i:88:1-92:1)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 751 (pthread-ext/04_incdec_cas-race.i:751-751)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 39
+  dead: 6 (5 in uncalled functions)
+  total lines: 45
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/04_incdec_cas-race.i:748:8-748:9)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-ext/04_incdec_cas-race.i:13:73-13:74)
+[Warning][Race] Memory location value (race with conf. 110): (pthread-ext/04_incdec_cas-race.i:701:19-701:28)
+  write with lock:{[__VERIFIER_atomic]}, region:{value} (conf. 110)  (exp: & *v) (pthread-ext/04_incdec_cas-race.i:694:3-694:28)
+  write with thread:[main, thr1@pthread-ext/04_incdec_cas-race.i:749:3-749:33], lock:{[__VERIFIER_atomic]}, region:{value} (conf. 110)  (exp: & *v) (pthread-ext/04_incdec_cas-race.i:694:3-694:28)
+  read with region:{value} (conf. 110)  (exp: & value) (pthread-ext/04_incdec_cas-race.i:711:3-711:17)
+  read with thread:[main, thr1@pthread-ext/04_incdec_cas-race.i:749:3-749:33], region:{value} (conf. 110)  (exp: & value) (pthread-ext/04_incdec_cas-race.i:711:3-711:17)
+  read with region:{value} (conf. 110)  (exp: & value) (pthread-ext/04_incdec_cas-race.i:729:3-729:17)
+  read with thread:[main, thr1@pthread-ext/04_incdec_cas-race.i:749:3-749:33], region:{value} (conf. 110)  (exp: & value) (pthread-ext/04_incdec_cas-race.i:729:3-729:17)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 28
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.495
+[Info] vars: 227, evals: 497
+
+[Info] |called|=0
+
+Memory statistics: total=403.31MB, max=10.39MB, minor=401.22MB, major=11.23MB, promoted=9.14MB
+    minor collections=193  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

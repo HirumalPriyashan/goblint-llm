@@ -43,6 +43,9 @@ def adhoc_task(path) -> Task:
     return Task(yml=p.name, input=str(p), expected="unknown", arch="", loc=loc, subdir="adhoc")
 
 
+def source_file(task: Task, bench: Path = BENCH_DIR) -> Path:
+    return Path(task.input) if Path(task.input).is_absolute() else task.source_path(bench)
+
+
 def read_source(task: Task, bench: Path = BENCH_DIR) -> str:
-    path = Path(task.input) if Path(task.input).is_absolute() else task.source_path(bench)
-    return path.read_text(encoding="utf-8", errors="replace")
+    return source_file(task, bench).read_text(encoding="utf-8", errors="replace")

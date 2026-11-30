@@ -1,0 +1,10 @@
+# LaTeX build files: build.sh writes them to build/ (main.pdf and main-final.pdf are kept)
+build/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz

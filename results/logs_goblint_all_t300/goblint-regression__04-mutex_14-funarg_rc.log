@@ -1,0 +1,38 @@
+docker run --rm --platform linux/amd64 --name gb_96910ae3ba --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint goblint-regression/04-mutex_14-funarg_rc.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] myglobal, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, x[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/04-mutex_14-funarg_rc.c:18:3-18:22)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/04-mutex_14-funarg_rc.c:24:10-24:13)
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in internal cast (goblint-regression/04-mutex_14-funarg_rc.c:24:10-24:13)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 17
+  dead: 0
+  total lines: 17
+[Warning][Race] Memory location myglobal (race with conf. 110): (goblint-regression/04-mutex_14-funarg_rc.c:11:5-11:13)
+  write with thread:[main, t_fun@goblint-regression/04-mutex_14-funarg_rc.c:29:3-29:40], lock:{mutex1}, region:{myglobal} (conf. 110)  (exp: & myglobal) (goblint-regression/04-mutex_14-funarg_rc.c:18:3-18:22)
+  read with thread:[main], lock:{mutex2}, mhp:{created={[main, t_fun@goblint-regression/04-mutex_14-funarg_rc.c:29:3-29:40]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (goblint-regression/04-mutex_14-funarg_rc.c:32:3-32:42)
+  read with thread:[main], lock:{mutex3}, mhp:{created={[main, t_fun@goblint-regression/04-mutex_14-funarg_rc.c:29:3-29:40]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (goblint-regression/04-mutex_14-funarg_rc.c:36:3-36:17)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.299
+[Info] vars: 44, evals: 76
+
+[Info] |called|=0
+
+Memory statistics: total=78.08MB, max=7.85MB, minor=75.94MB, major=8.75MB, promoted=6.62MB
+    minor collections=38  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

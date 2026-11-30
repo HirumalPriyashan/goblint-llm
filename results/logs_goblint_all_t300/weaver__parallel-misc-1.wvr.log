@@ -1,0 +1,37 @@
+docker run --rm --platform linux/amd64 --name gb_4b90b5c038 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint weaver/parallel-misc-1.wvr.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] bag1, sum1, i___0, count, tmp, count, i___0, j___0, i___1, j___1, k, size, r, expression, b, a, tmp, tmp___0, size, i___0, tmp, tmp, tmp, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190][CWE-191] Signed integer overflow and underflow in + (weaver/parallel-misc-1.wvr.c:122:10-122:15)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/parallel-misc-1.wvr.c:56:5-56:8)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/parallel-misc-1.wvr.c:73:5-73:8)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 105 (weaver/parallel-misc-1.wvr.c:105-105)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 52
+  dead: 1
+  total lines: 53
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 25
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.457
+[Info] vars: 355, evals: 500
+
+[Info] |called|=0
+
+Memory statistics: total=424.14MB, max=9.34MB, minor=422.12MB, major=10.78MB, promoted=8.75MB
+    minor collections=203  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

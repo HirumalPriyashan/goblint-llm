@@ -1,0 +1,53 @@
+\section{Preliminaries}
+\label{sec:prelim}
+
+\subsection{Data races and the SV-COMP property}
+\label{sec:problem}
+
+A program has a data race if some execution contains two accesses to the same memory location,
+made by different threads, at least one of them a write, that are not ordered by synchronisation. Ordering of accesses can be done by
+mutexes, locks, joins, barriers, condition variables and semaphores. For example, if one thread writes
+to a variable while another reads it, we can introduce a mutex to ensure that the write happens before
+the read, or vice versa. If no such ordering exists, then the two accesses can occur simultaneously,
+leading to a data race which can cause unpredictable behavior. Two atomic accesses never form a data race,
+even when they are not ordered: C11 defines a race only between conflicting accesses that are not both
+atomic.
+
+SV-COMP~\cite{beyer2026svcomp} is a competition for software verification tools, which includes a
+\cmd{no-data-race} property that formalises the absence of data races in C programs that use POSIX or
+C11 threads. Each task in this category is a C file with an expected verdict: \cmd{true} (race-free) or
+\cmd{false} (racy). A tool can answer \cmd{true}, \cmd{false} or \cmd{unknown}. SV-COMP scores a correct
+\cmd{true} with $+2$ and a correct \cmd{false} with $+1$, a wrong \cmd{false} (a false alarm) with $-16$
+and a wrong \cmd{true} (a missed race) with $-32$; \cmd{unknown}, timeouts and errors score 0. Therefore,
+the scoring rewards abstaining over guessing, as the penalty for an incorrect answer is much higher than
+the reward for a correct one.
+In this context, ``racy'' is the positive class: a true positive is a racy task answered racy, a false positive
+is a race-free task answered racy, a false negative is a racy task answered race-free and a true negative
+is a race-free task answered race-free.
+
+\subsection{The baseline: Goblint}
+\label{sec:goblint}
+
+Goblint~\cite{schwarz2026digest} is a static analyser for C built on thread-modular abstract
+interpretation. Instead of enumerating all possible interleavings, it analyses each thread modularly
+using a local-trace semantics and represents inter-thread communication through side effects in a
+constraint system that is solved to a fixpoint.
+
+Its race detector operates in two phases. During analysis, Goblint records each potentially reachable access
+to an abstract memory location as a tuple containing its program location, whether it is a read or write,
+and a product of \emph{digests}. A digest is a compact abstraction of the execution history leading to the
+access. The digests implemented by Goblint capture information such as definitely held mutexes, whether
+execution is still single-threaded, history-based thread identifiers, thread uniqueness, and threads that
+have definitely been joined. Additional digests reason about fresh thread-local memory, symbolic per-element
+locksets, and memory regions.
+
+After the fixpoint has been computed, Goblint compares accesses to the same or potentially overlapping
+abstract memory locations. A pair is potentially conflicting when at least one access is a write. For each
+such pair, a may-happen-in-parallel predicate combines the information supplied by the active digests. A
+common mutex, execution in the single-threaded phase, membership in the same unique thread, or
+thread-creation and join information may each prove that the accesses cannot occur in parallel. If no digest
+excludes parallel execution, Goblint reports a possible data race. Since the analysis over-approximates
+reachable executions, the absence of a warning establishes race freedom under the analysis assumptions,
+whereas a reported warning may be spurious. In SV-COMP mode Goblint therefore answers \cmd{true} when no warning remains and \cmd{unknown}
+otherwise; it never answers \cmd{false} for a race, since an over-approximating analysis cannot confirm
+that a warning is real.

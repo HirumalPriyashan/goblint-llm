@@ -1,0 +1,47 @@
+docker run --rm --platform linux/amd64 --name gb_87d7702712 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-ext/37_stack_lock_p0_vs_concur.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] top, next_alloc_idx, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, newTop, d, oldTop, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'assume_abort_if_not' has dead code:
+  on line 4 (pthread-ext/37_stack_lock_p0_vs_concur.i:4-4)
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 720 (pthread-ext/37_stack_lock_p0_vs_concur.i:720-720)
+[Warning][Deadcode] Function 'thr1' has dead code:
+  on line 714 (pthread-ext/37_stack_lock_p0_vs_concur.i:714-714)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 23
+  dead: 3
+  total lines: 26
+[Warning][Race] Memory location memory[?] (race with conf. 110): (pthread-ext/37_stack_lock_p0_vs_concur.i:689:5-689:21)
+  write with region:{memory[?]} (conf. 110)  (exp: & memory[newTop]) (pthread-ext/37_stack_lock_p0_vs_concur.i:704:3-704:23)
+  write with thread:[main, thr1@pthread-ext/37_stack_lock_p0_vs_concur.i:719:13-719:43], region:{memory[?]} (conf. 110)  (exp: & memory[newTop]) (pthread-ext/37_stack_lock_p0_vs_concur.i:704:3-704:23)
+  write with lock:{m}, region:{memory[?]} (conf. 110)  (exp: & memory[newTop + 1]) (pthread-ext/37_stack_lock_p0_vs_concur.i:707:3-707:28)
+  write with thread:[main, thr1@pthread-ext/37_stack_lock_p0_vs_concur.i:719:13-719:43], lock:{m}, region:{memory[?]} (conf. 110)  (exp: & memory[newTop + 1]) (pthread-ext/37_stack_lock_p0_vs_concur.i:707:3-707:28)
+[Warning][Deadcode][CWE-571] condition '! cond' is always true (pthread-ext/37_stack_lock_p0_vs_concur.i:3:6-3:11)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-ext/37_stack_lock_p0_vs_concur.i:16:73-16:74)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/37_stack_lock_p0_vs_concur.i:713:9-713:10)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/37_stack_lock_p0_vs_concur.i:719:8-719:9)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 1
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.403
+[Info] vars: 128, evals: 297
+
+[Info] |called|=0
+
+Memory statistics: total=226.59MB, max=9.03MB, minor=224.52MB, major=9.63MB, promoted=7.56MB
+    minor collections=109  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

@@ -1,0 +1,40 @@
+docker run --rm --platform linux/amd64 --name gb_18f247d4d6 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint weaver/popl20-commit-1.wvr.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] manager_front, manager_back, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, size, i, tmp, tmp___0, tmp___2, tmp, tmp___1, tmp___2, tmp, tmp___1, tmp___2, tmp___4, tmp___5, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-commit-1.wvr.c:61:5-61:16)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-commit-1.wvr.c:73:5-73:18)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-commit-1.wvr.c:85:5-85:17)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-commit-1.wvr.c:91:5-91:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-commit-1.wvr.c:103:5-103:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-commit-1.wvr.c:109:5-109:19)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 150 (weaver/popl20-commit-1.wvr.c:150-150)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 86
+  dead: 1
+  total lines: 87
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 28
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.809
+[Info] vars: 646, evals: 1661
+
+[Info] |called|=0
+
+Memory statistics: total=1180.31MB, max=14.21MB, minor=1178.23MB, major=17.84MB, promoted=15.77MB
+    minor collections=565  major collections=7 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

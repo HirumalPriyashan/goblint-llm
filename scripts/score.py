@@ -8,6 +8,8 @@ Positive class = racy (false). So:
   FP: expected true,  said false   (false alarm)
   TN: expected true,  said true    (race-freedom proved)
   unknown / timeout / error / memout are counted as "no answer".
+  Rows whose expected verdict is neither true nor false (unlabelled programs) are left out of the
+  counts and the score; only their time is added.
 Also prints the SV-COMP score: +2 correct true, +1 correct false, -16 wrong false, -32 wrong true.
 
 Usage (from goblint-llm/): python3 scripts/score.py results/goblint.jsonl [results/llm/<manifest>/<run>.jsonl ...] [--by-dir] [--mode bugfinder]
@@ -21,7 +23,8 @@ FIELD = "verdict"
 
 
 def score(rows):
-    rows = [dict(r, verdict=r.get(FIELD, r["verdict"])) for r in rows]
+    all_rows = rows
+    rows = [dict(r, verdict=r.get(FIELD, r["verdict"])) for r in rows if r.get("expected") in ("true", "false")]
     c = Counter()
     for r in rows:
         e, v = r["expected"], r["verdict"]
@@ -38,7 +41,7 @@ def score(rows):
     svcomp = 2 * tn + 1 * tp - 16 * fp - 32 * fn
     return dict(n=len(rows), TP=tp, FN=fn, FP=fp, TN=tn, no_answer=c["no_answer"],
                 precision=round(prec, 3), recall=round(rec, 3), svcomp_score=svcomp,
-                time_s=round(sum(r.get("wall_s", 0) for r in rows), 1))
+                time_s=round(sum(r.get("wall_s", 0) for r in all_rows), 1), unlabelled=len(all_rows) - len(rows))
 
 
 def main():

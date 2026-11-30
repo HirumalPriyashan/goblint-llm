@@ -1,0 +1,45 @@
+docker run --rm --platform linux/amd64 --name gb_5710ef09c8 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint weaver/popl20-horseshoe.wvr.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] q1_back, q1_front, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, size, i, k, tmp, j, tmp, tmp___0, i, tmp, tmp___0, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-horseshoe.wvr.c:51:5-51:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-horseshoe.wvr.c:57:3-57:12)
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (weaver/popl20-horseshoe.wvr.c:73:5-73:44)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-horseshoe.wvr.c:74:5-74:14)
+[Warning][Integer > Overflow][CWE-190][CWE-191] Signed integer overflow and underflow in + (weaver/popl20-horseshoe.wvr.c:76:5-76:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-horseshoe.wvr.c:91:5-91:15)
+[Warning][Integer > Overflow][CWE-190][CWE-191] Signed integer overflow and underflow in + (weaver/popl20-horseshoe.wvr.c:93:5-93:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-horseshoe.wvr.c:126:3-126:40)
+[Warning][Integer > Overflow][CWE-190][CWE-191] Signed integer overflow and underflow in * (weaver/popl20-horseshoe.wvr.c:126:3-126:40)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 129 (weaver/popl20-horseshoe.wvr.c:129-129)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 69
+  dead: 1
+  total lines: 70
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (weaver/popl20-horseshoe.wvr.c:87:10-87:11)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (weaver/popl20-horseshoe.wvr.c:65:10-65:11)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 29
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.771
+[Info] vars: 450, evals: 928
+
+[Info] |called|=0
+
+Memory statistics: total=700.93MB, max=12.35MB, minor=698.90MB, major=13.47MB, promoted=11.43MB
+    minor collections=336  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

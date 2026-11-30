@@ -1,0 +1,39 @@
+docker run --rm --platform linux/amd64 --name gb_84fc3008f6 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-atomic/lamport.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] y, x, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 43
+  dead: 0
+  total lines: 43
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-atomic/lamport.i:12:73-12:74)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-atomic/lamport.i:735:10-735:11)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-atomic/lamport.i:761:10-761:11)
+[Warning][Race] Memory location X (race with conf. 110): (pthread-atomic/lamport.i:733:5-733:6)
+  write with thread:[main, thr1@pthread-atomic/lamport.i:788:3-788:34], region:{X} (conf. 110)  (exp: & X) (pthread-atomic/lamport.i:754:3-754:8)
+  write with thread:[main, thr2@pthread-atomic/lamport.i:789:3-789:34], region:{X} (conf. 110)  (exp: & X) (pthread-atomic/lamport.i:780:3-780:8)
+  read with thread:[main, thr1@pthread-atomic/lamport.i:788:3-788:34], region:{X} (conf. 110)  (exp: & X) (pthread-atomic/lamport.i:755:7-755:16)
+  read with thread:[main, thr2@pthread-atomic/lamport.i:789:3-789:34], region:{X} (conf. 110)  (exp: & X) (pthread-atomic/lamport.i:781:7-781:16)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 8
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.382
+[Info] vars: 107, evals: 257
+
+[Info] |called|=0
+
+Memory statistics: total=196.22MB, max=7.85MB, minor=194.15MB, major=9.29MB, promoted=7.22MB
+    minor collections=94  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

@@ -1,0 +1,51 @@
+tool	yml	program	version	status	verdict	reports	known_hit	known_var	invalid_lines	wall_s	prompt_tokens	completion_tokens	truncated	facts_error
+goblint:goblint_realworld_t900	pfscan/racy.yml	pfscan	racy	done	unknown	4	True	True	0	2.14				False
+goblint:goblint_realworld_t900	pfscan/fixed.yml	pfscan	fixed	done	unknown	3	False	False	0	2.06				False
+direct-step_by_step-rw__qwen3.6-35b	pfscan/racy.yml	pfscan	racy	done	true	0	False	False	0	10.67	15650	904	False	False
+direct-step_by_step-rw__qwen3.6-35b	pfscan/fixed.yml	pfscan	fixed	done	true	0	False	False	0	16.21	15670	1330	False	False
+direct-zero_shot-rw__qwen3.6-35b	pfscan/racy.yml	pfscan	racy	done	true	0	False	False	0	12.87	15510	1093	False	False
+direct-zero_shot-rw__qwen3.6-35b	pfscan/fixed.yml	pfscan	fixed	done	true	0	False	False	0	3.51	15530	334	False	False
+verified-grounded_facts-rw__qwen3.6-35b	pfscan/racy.yml	pfscan	racy	done	false	1	False	False	0	59.1	36672	4681	False	False
+verified-grounded_facts-rw__qwen3.6-35b	pfscan/fixed.yml	pfscan	fixed	done	true	0	False	False	0	157.85	63635	13932	True	False
+verified-grounded-abl-nojf-rw__qwen3.6-35b	pfscan/racy.yml	pfscan	racy	done	true	0	False	False	0	73.4	32085	5104	False	False
+verified-grounded-abl-nojf-rw__qwen3.6-35b	pfscan/fixed.yml	pfscan	fixed	done	true	0	False	False	0	106.98	32125	7933	False	False
+goblint:goblint_realworld_t900	ctrace/racy.yml	ctrace	racy	done	unknown	25	True	True	0	2.93				False
+goblint:goblint_realworld_t900	ctrace/fixed.yml	ctrace	fixed	done	unknown	24	False	False	0	2.98				False
+direct-step_by_step-rw__qwen3.6-35b	ctrace/racy.yml	ctrace	racy	done	true	0	False	False	0	10.55	17493	1423	False	False
+direct-step_by_step-rw__qwen3.6-35b	ctrace/fixed.yml	ctrace	fixed	done	false	4	False	False	0	42.56	17511	3601	False	False
+direct-zero_shot-rw__qwen3.6-35b	ctrace/racy.yml	ctrace	racy	done	false	1	False	False	0	16.32	17353	1278	False	False
+direct-zero_shot-rw__qwen3.6-35b	ctrace/fixed.yml	ctrace	fixed	done	true	0	False	False	0	14.85	17371	1278	False	False
+verified-grounded_facts-rw__qwen3.6-35b	ctrace/racy.yml	ctrace	racy	done	true	0	False	False	0	51.59	45227	9282	True	False
+verified-grounded_facts-rw__qwen3.6-35b	ctrace/fixed.yml	ctrace	fixed	done	false	1	False	False	0	24.98	45299	4342	False	False
+verified-grounded-abl-nojf-rw__qwen3.6-35b	ctrace/racy.yml	ctrace	racy	done	false	1	False	False	0	15.58	35719	1460	False	False
+verified-grounded-abl-nojf-rw__qwen3.6-35b	ctrace/fixed.yml	ctrace	fixed	done	true	0	False	False	0	92.17	35807	8042	False	False
+goblint:goblint_realworld_t900	aget/racy.yml	aget	racy	done	unknown	56	True	True	0	3.03				False
+goblint:goblint_realworld_t900	aget/fixed.yml	aget	fixed	done	unknown	56	True	True	0	3.0				False
+direct-step_by_step-rw__qwen3.6-35b	aget/racy.yml	aget	racy	done	false	2	True	True	0	10.12	17420	1392	False	False
+direct-step_by_step-rw__qwen3.6-35b	aget/fixed.yml	aget	fixed	done	false	2	False	False	0	11.01	17450	1472	False	False
+direct-zero_shot-rw__qwen3.6-35b	aget/racy.yml	aget	racy	done	false	3	True	True	0	26.53	17280	2137	False	False
+direct-zero_shot-rw__qwen3.6-35b	aget/fixed.yml	aget	fixed	done	false	3	False	False	0	16.38	17310	1421	False	False
+verified-grounded_facts-rw__qwen3.6-35b	aget/racy.yml	aget	racy	done	false	1	False	False	0	9.85	40281	966	False	False
+verified-grounded_facts-rw__qwen3.6-35b	aget/fixed.yml	aget	fixed	done	false	1	False	False	0	9.71	40425	981	False	False
+verified-grounded-abl-nojf-rw__qwen3.6-35b	aget/racy.yml	aget	racy	done	false	4	True	True	0	52.85	35674	5189	False	False
+verified-grounded-abl-nojf-rw__qwen3.6-35b	aget/fixed.yml	aget	fixed	done	false	3	False	False	0	45.58	35693	4747	False	False
+goblint:goblint_realworld_t900	knot/racy.yml	knot	racy	timeout	timeout	0	False	False	0	900.51				False
+goblint:goblint_realworld_t900	knot/fixed.yml	knot	fixed	timeout	timeout	0	False	False	0	900.39				False
+direct-step_by_step-rw__qwen3.6-35b	knot/racy.yml	knot	racy	done	false	5	True	False	0	7.49	29727	938	False	False
+direct-step_by_step-rw__qwen3.6-35b	knot/fixed.yml	knot	fixed	done	false	5	False	False	0	7.06	29745	822	False	False
+direct-zero_shot-rw__qwen3.6-35b	knot/racy.yml	knot	racy	done	false	7	True	True	0	13.57	29587	1144	False	False
+direct-zero_shot-rw__qwen3.6-35b	knot/fixed.yml	knot	fixed	done	false	5	False	False	0	14.58	29605	1030	False	False
+verified-grounded_facts-rw__qwen3.6-35b	knot/racy.yml	knot	racy	done	false	7	True	True	0	28.92	70104	2435	False	False
+verified-grounded_facts-rw__qwen3.6-35b	knot/fixed.yml	knot	fixed	done	false	6	False	False	0	18.41	70181	2741	False	False
+verified-grounded-abl-nojf-rw__qwen3.6-35b	knot/racy.yml	knot	racy	done	false	7	True	True	0	33.69	60391	2911	False	False
+verified-grounded-abl-nojf-rw__qwen3.6-35b	knot/fixed.yml	knot	fixed	done	false	7	True	True	0	35.03	60494	3473	False	False
+goblint:goblint_realworld_t900	smtprc/racy.yml	smtprc	racy	done	unknown	207	True	True	0	40.75				False
+goblint:goblint_realworld_t900	smtprc/fixed.yml	smtprc	fixed	done	unknown	206	False	False	0	40.58				False
+direct-step_by_step-rw__qwen3.6-35b	smtprc/racy.yml	smtprc	racy	done	false	1	False	False	0	20.71	98459	2077	False	False
+direct-step_by_step-rw__qwen3.6-35b	smtprc/fixed.yml	smtprc	fixed	done	false	2	False	False	0	20.74	98523	694	False	False
+direct-zero_shot-rw__qwen3.6-35b	smtprc/racy.yml	smtprc	racy	done	false	1	False	False	0	26.18	98319	1362	False	False
+direct-zero_shot-rw__qwen3.6-35b	smtprc/fixed.yml	smtprc	fixed	done	false	2	False	False	0	26.67	98383	1203	False	False
+verified-grounded_facts-rw__qwen3.6-35b	smtprc/racy.yml	smtprc	racy	done	false	1	False	False	0	33.59	219761	3486	False	False
+verified-grounded_facts-rw__qwen3.6-35b	smtprc/fixed.yml	smtprc	fixed	done	false	1	False	False	0	81.67	220057	3257	False	False
+verified-grounded-abl-nojf-rw__qwen3.6-35b	smtprc/racy.yml	smtprc	racy	done	false	4	False	False	0	50.9	197761	2627	False	False
+verified-grounded-abl-nojf-rw__qwen3.6-35b	smtprc/fixed.yml	smtprc	fixed	done	false	2	False	False	0	48.7	197813	3789	False	False

@@ -1,0 +1,45 @@
+docker run --rm --platform linux/amd64 --name gb_ea2d9d257d --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint goblint-regression/28-race_reach_40-trylock_racing.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] global, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, i___0, cond, cond, __x, __x, __x, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Imprecise] Invalidating expressions: & mutexattr (goblint-regression/28-race_reach_40-trylock_racing.i:707:3-707:37)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/28-race_reach_40-trylock_racing.i:702:50-702:59)
+[Warning][Unknown] unlocking mutex (mutex) which may not be held (goblint-regression/28-race_reach_40-trylock_racing.i:713:3-713:31)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (goblint-regression/28-race_reach_40-trylock_racing.i:62:1-66:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (goblint-regression/28-race_reach_40-trylock_racing.i:67:1-71:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (goblint-regression/28-race_reach_40-trylock_racing.i:72:1-76:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (goblint-regression/28-race_reach_40-trylock_racing.i:77:1-81:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (goblint-regression/28-race_reach_40-trylock_racing.i:82:1-86:1)
+[Warning][Deadcode] Function 'assume_abort_if_not' is uncalled: 2 LLoC (goblint-regression/28-race_reach_40-trylock_racing.i:693:1-695:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 17
+  dead: 7 (7 in uncalled functions)
+  total lines: 24
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_40-trylock_racing.i:712:125-712:127)
+[Warning][Deadcode][CWE-570] condition '0' is always false (goblint-regression/28-race_reach_40-trylock_racing.i:690:73-690:74)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_40-trylock_racing.i:702:108-702:110)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_40-trylock_racing.i:702:212-702:214)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_40-trylock_racing.i:702:225-702:227)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 8
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.451
+[Info] vars: 135, evals: 515
+
+[Info] |called|=0
+
+Memory statistics: total=365.24MB, max=9.03MB, minor=363.17MB, major=10.55MB, promoted=8.47MB
+    minor collections=175  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

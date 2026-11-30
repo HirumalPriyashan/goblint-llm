@@ -1,0 +1,38 @@
+docker run --rm --platform linux/amd64 --name gb_ffeeadb5ed --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint goblint-regression/05-lval_ls_07-glob_fld_rc.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/05-lval_ls_07-glob_fld_rc.c:16:3-16:11)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/05-lval_ls_07-glob_fld_rc.c:23:3-23:11)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 7
+  dead: 0
+  total lines: 7
+[Warning][Race] Memory location data.x (race with conf. 110): (goblint-regression/05-lval_ls_07-glob_fld_rc.c:13:3-13:7)
+  write with thread:[main, t_fun@goblint-regression/05-lval_ls_07-glob_fld_rc.c:22:3-22:40], region:{data.x} (conf. 110)  (exp: & data.x) (goblint-regression/05-lval_ls_07-glob_fld_rc.c:16:3-16:11)
+  write with thread:[main], mhp:{created={[main, t_fun@goblint-regression/05-lval_ls_07-glob_fld_rc.c:22:3-22:40]}}, region:{data.x} (conf. 110)  (exp: & data.x) (goblint-regression/05-lval_ls_07-glob_fld_rc.c:23:3-23:11)
+  read with thread:[main, t_fun@goblint-regression/05-lval_ls_07-glob_fld_rc.c:22:3-22:40], region:{data.x} (conf. 110)  (exp: & data.x) (goblint-regression/05-lval_ls_07-glob_fld_rc.c:16:3-16:11)
+  read with thread:[main], mhp:{created={[main, t_fun@goblint-regression/05-lval_ls_07-glob_fld_rc.c:22:3-22:40]}}, region:{data.x} (conf. 110)  (exp: & data.x) (goblint-regression/05-lval_ls_07-glob_fld_rc.c:23:3-23:11)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+
+[Info] runtime: 00:00:00.288
+[Info] vars: 21, evals: 24
+
+[Info] |called|=0
+
+Memory statistics: total=46.67MB, max=7.85MB, minor=44.63MB, major=7.81MB, promoted=5.77MB
+    minor collections=22  major collections=3 compactions=0
+
+
+[Error][Analyzer] About to crash!
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

@@ -1,0 +1,44 @@
+docker run --rm --platform linux/amd64 --name gb_1c784e190d --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint goblint-regression/10-synch_02-thread_nonunique.c
+
+[0;34m[Info] unrolling loop at goblint-regression/10-synch_02-thread_nonunique.c:21:3-22:45 with factor 10[0;0;00m
+[0;34m[Info] unrolling loop at goblint-regression/10-synch_02-thread_nonunique.c:23:3-24:30 with factor 10[0;0;00m
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 9
+  dead: 0
+  total lines: 9
+[Warning][Race] Memory location myglobal (race with conf. 110): (goblint-regression/10-synch_02-thread_nonunique.c:11:5-11:13)
+  write with thread:[main, t_fun@goblint-regression/10-synch_02-thread_nonunique.c:22:5-22:45], region:{myglobal} (conf. 110)  (exp: & myglobal) (goblint-regression/10-synch_02-thread_nonunique.c:14:3-14:14)
+  write with thread:[main, t_fun@goblint-regression/10-synch_02-thread_nonunique.c:22:5-22:45], region:{myglobal} (conf. 110)  (exp: & myglobal) (goblint-regression/10-synch_02-thread_nonunique.c:14:3-14:14)
+  write with thread:[main, t_fun@goblint-regression/10-synch_02-thread_nonunique.c:22:5-22:45], region:{myglobal} (conf. 110)  (exp: & myglobal) (goblint-regression/10-synch_02-thread_nonunique.c:14:3-14:14)
+  write with thread:[main, t_fun@goblint-regression/10-synch_02-thread_nonunique.c:22:5-22:45], region:{myglobal} (conf. 110)  (exp: & myglobal) (goblint-regression/10-synch_02-thread_nonunique.c:14:3-14:14)
+  write with thread:[main, t_fun@goblint-regression/10-synch_02-thread_nonunique.c:22:5-22:45], region:{myglobal} (conf. 110)  (exp: & myglobal) (goblint-regression/10-synch_02-thread_nonunique.c:14:3-14:14)
+  write with thread:[main, t_fun@goblint-regression/10-synch_02-thread_nonunique.c:22:5-22:45], region:{myglobal} (conf. 110)  (exp: & myglobal) (goblint-regression/10-synch_02-thread_nonunique.c:14:3-14:14)
+  write with thread:[main, t_fun@goblint-regression/10-synch_02-thread_nonunique.c:22:5-22:45], region:{myglobal} (conf. 110)  (exp: & myglobal) (goblint-regression/10-synch_02-thread_nonunique.c:14:3-14:14)
+  write with thread:[main, t_fun@goblint-regression/10-synch_02-thread_nonunique.c:22:5-22:45], region:{myglobal} (conf. 110)  (exp: & myglobal) (goblint-regression/10-synch_02-thread_nonunique.c:14:3-14:14)
+  write with thread:[main, t_fun@goblint-regression/10-synch_02-thread_nonunique.c:22:5-22:45], region:{myglobal} (conf. 110)  (exp: & myglobal) (goblint-regression/10-synch_02-thread_nonunique.c:14:3-14:14)
+  write with thread:[main, t_fun@goblint-regression/10-synch_02-thread_nonunique.c:22:5-22:45], region:{myglobal} (conf. 110)  (exp: & myglobal) (goblint-regression/10-synch_02-thread_nonunique.c:14:3-14:14)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 2
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.343
+[Info] vars: 153, evals: 244
+
+[Info] |called|=0
+
+Memory statistics: total=212.87MB, max=9.03MB, minor=210.70MB, major=9.92MB, promoted=7.75MB
+    minor collections=102  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

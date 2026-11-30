@@ -1,0 +1,38 @@
+docker run --rm --platform linux/amd64 --name gb_120701b764 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint weaver/popl20-bad-dot-product-alt.wvr.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] maxA, N, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, b, a, tmp, tmp___0, size, i, i, tmp___0, i, tmp, i, tmp, i, tmp, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-191] Unsigned integer underflow in cast (weaver/popl20-bad-dot-product-alt.wvr.c:93:3-93:73)
+[Warning][Integer > Overflow][CWE-191] Unsigned integer underflow in cast (weaver/popl20-bad-dot-product-alt.wvr.c:94:3-94:52)
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in * (weaver/popl20-bad-dot-product-alt.wvr.c:94:3-94:52)
+[Warning][Integer > Overflow][CWE-190][CWE-191] Signed integer overflow and underflow in + (weaver/popl20-bad-dot-product-alt.wvr.c:129:10-129:15)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 112 (weaver/popl20-bad-dot-product-alt.wvr.c:112-112)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 57
+  dead: 1
+  total lines: 58
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 46
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.755
+[Info] vars: 448, evals: 1201
+
+[Info] |called|=0
+
+Memory statistics: total=993.51MB, max=12.35MB, minor=991.47MB, major=15.78MB, promoted=13.74MB
+    minor collections=476  major collections=7 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

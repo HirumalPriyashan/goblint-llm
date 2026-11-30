@@ -1,0 +1,59 @@
+docker run --rm --platform linux/amd64 --name gb_fc8e622414 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-C-DAC/pthread-numerical-integration.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] numberOfIntervals, iCount, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, ret_count, tmp___0, myInterval, myID, __bsx, tmp, __bsx, tmp, cond, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Imprecise] Invalidating expressions: & ret_count (pthread-C-DAC/pthread-numerical-integration.i:1354:5-1354:58)
+[Info][Imprecise] Invalidating expressions: & pta (pthread-C-DAC/pthread-numerical-integration.i:1374:5-1374:38)
+[Info][Imprecise] Invalidating expressions: & ret_count (pthread-C-DAC/pthread-numerical-integration.i:1374:5-1374:38)
+[Info][Imprecise] Invalidating expressions: & ret_count (pthread-C-DAC/pthread-numerical-integration.i:1390:9-1390:109)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-numerical-integration.i:1333:9-1333:31)
+[Warning][Float][CWE-189][CWE-739] First operand of arithmetic operation could be +/-infinity or Nan (pthread-C-DAC/pthread-numerical-integration.i:1336:9-1336:75)
+[Warning][Float][CWE-189][CWE-739] First operand of arithmetic operation could be +/-infinity or Nan (pthread-C-DAC/pthread-numerical-integration.i:1338:5-1338:36)
+[Warning][Float][CWE-189][CWE-739] First operand of arithmetic operation could be +/-infinity or Nan (pthread-C-DAC/pthread-numerical-integration.i:1340:5-1340:19)
+[Warning][Float][CWE-189][CWE-739] Second operand of arithmetic operation could be +/-infinity or Nan (pthread-C-DAC/pthread-numerical-integration.i:1340:5-1340:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-numerical-integration.i:1388:42-1388:52)
+[Info][Imprecise] Invalidating expressions: & ret_count (pthread-C-DAC/pthread-numerical-integration.i:1398:9-1398:61)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-numerical-integration.i:1396:48-1396:58)
+[Info][Imprecise] Invalidating expressions: & ret_count (pthread-C-DAC/pthread-numerical-integration.i:1404:5-1404:41)
+[Warning][Float][CWE-189][CWE-739] First operand of arithmetic operation could be +/-infinity or Nan (pthread-C-DAC/pthread-numerical-integration.i:1411:5-1411:128)
+[Warning][Float][CWE-189][CWE-739] First operand of comparison could be +/-infinity or Nan (pthread-C-DAC/pthread-numerical-integration.i:1411:5-1411:128)
+[Warning][Float][CWE-1077] Equality/Inequality between `double` is dangerous! (pthread-C-DAC/pthread-numerical-integration.i:1411:5-1411:128)
+[Warning][Float][CWE-189][CWE-739] Second operand of arithmetic operation could be +/-infinity or Nan (pthread-C-DAC/pthread-numerical-integration.i:1411:5-1411:128)
+[Warning][Float][CWE-189][CWE-739] First operand of comparison could be +/-infinity or Nan (pthread-C-DAC/pthread-numerical-integration.i:1411:5-1411:128)
+[Warning][Float][CWE-1077] Equality/Inequality between `double` is dangerous! (pthread-C-DAC/pthread-numerical-integration.i:1411:5-1411:128)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-C-DAC/pthread-numerical-integration.i:71:1-75:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-C-DAC/pthread-numerical-integration.i:76:1-80:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 57
+  dead: 2 (2 in uncalled functions)
+  total lines: 59
+[Warning][Race] Memory location area (race with conf. 110): (pthread-C-DAC/pthread-numerical-integration.i:1324:41-1324:51)
+  write with lock:{area_mutex}, region:{area} (conf. 110)  (exp: & area) (pthread-C-DAC/pthread-numerical-integration.i:1340:5-1340:19)
+  write with thread:[main, myPartOfCalc@pthread-C-DAC/pthread-numerical-integration.i:1390:9-1390:109], lock:{area_mutex}, region:{area} (conf. 110)  (exp: & area) (pthread-C-DAC/pthread-numerical-integration.i:1340:5-1340:19)
+  read with thread:[main], mhp:{created={[main, myPartOfCalc@pthread-C-DAC/pthread-numerical-integration.i:1390:9-1390:109], [main, {myPartOfCalc@pthread-C-DAC/pthread-numerical-integration.i:1390:9-1390:109}]}}, region:{area} (conf. 110)  (exp: & area) (pthread-C-DAC/pthread-numerical-integration.i:1410:5-1410:62)
+  read with thread:[main], mhp:{created={[main, myPartOfCalc@pthread-C-DAC/pthread-numerical-integration.i:1390:9-1390:109], [main, {myPartOfCalc@pthread-C-DAC/pthread-numerical-integration.i:1390:9-1390:109}]}}, region:{area} (conf. 110)  (exp: & area) (pthread-C-DAC/pthread-numerical-integration.i:1411:5-1411:128)
+  read with thread:[main], mhp:{created={[main, myPartOfCalc@pthread-C-DAC/pthread-numerical-integration.i:1390:9-1390:109], [main, {myPartOfCalc@pthread-C-DAC/pthread-numerical-integration.i:1390:9-1390:109}]}}, region:{area} (conf. 110)  (exp: & area) (pthread-C-DAC/pthread-numerical-integration.i:1411:5-1411:128)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-C-DAC/pthread-numerical-integration.i:12:73-12:74)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 4
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.728
+[Info] vars: 401, evals: 1017
+
+[Info] |called|=0
+
+Memory statistics: total=910.70MB, max=15.34MB, minor=908.46MB, major=17.56MB, promoted=15.32MB
+    minor collections=436  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

@@ -1,0 +1,81 @@
+docker run --rm --platform linux/amd64 --name gb_80ae3406ad --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread/reorder_5-race.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] iSet, iCheck, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, err, argc, __x, __x, __x, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (pthread/reorder_5-race.i:1240:13-1240:61)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (pthread/reorder_5-race.i:1240:13-1240:61)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (pthread/reorder_5-race.i:1240:13-1240:61)
+[Info][Imprecise] Invalidating expressions: & iSet (pthread/reorder_5-race.i:1243:13-1243:41)
+[Info][Imprecise] Invalidating expressions: & iCheck (pthread/reorder_5-race.i:1244:13-1244:43)
+[Warning][Integer > Overflow][CWE-191] Unsigned integer underflow in internal cast (pthread/reorder_5-race.i:1250:5-1250:28)
+[Warning][Integer > Overflow][CWE-191] Unsigned integer underflow in internal cast (pthread/reorder_5-race.i:1251:5-1251:32)
+[Info][Imprecise] Invalidating expressions: & err (pthread/reorder_5-race.i:1253:13-1253:91)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (pthread/reorder_5-race.i:1254:13-1254:76)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (pthread/reorder_5-race.i:1254:13-1254:76)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (pthread/reorder_5-race.i:1254:13-1254:76)
+[Info][Unsound] Write to unknown address: privatization is unsound. (pthread/reorder_5-race.i:1254:13-1254:76)
+[Info][Imprecise] Invalidating expressions: & err (pthread/reorder_5-race.i:1259:13-1260:53)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (pthread/reorder_5-race.i:1286:9-1286:40)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (pthread/reorder_5-race.i:1286:9-1286:40)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (pthread/reorder_5-race.i:1286:9-1286:40)
+[Info][Unsound] Write to unknown address: privatization is unsound. (pthread/reorder_5-race.i:1286:9-1286:40)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (pthread/reorder_5-race.i:1261:13-1261:78)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (pthread/reorder_5-race.i:1261:13-1261:78)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (pthread/reorder_5-race.i:1261:13-1261:78)
+[Info][Unsound] Write to unknown address: privatization is unsound. (pthread/reorder_5-race.i:1261:13-1261:78)
+[Info][Imprecise] Invalidating expressions: & err (pthread/reorder_5-race.i:1266:13-1266:63)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (pthread/reorder_5-race.i:1267:13-1267:61)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (pthread/reorder_5-race.i:1267:13-1267:61)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (pthread/reorder_5-race.i:1267:13-1267:61)
+[Info][Unsound] Write to unknown address: privatization is unsound. (pthread/reorder_5-race.i:1267:13-1267:61)
+[Info][Imprecise] Invalidating expressions: & err (pthread/reorder_5-race.i:1272:13-1272:65)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (pthread/reorder_5-race.i:1273:13-1273:61)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (pthread/reorder_5-race.i:1273:13-1273:61)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (pthread/reorder_5-race.i:1273:13-1273:61)
+[Info][Unsound] Write to unknown address: privatization is unsound. (pthread/reorder_5-race.i:1273:13-1273:61)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread/reorder_5-race.i:170:1-174:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread/reorder_5-race.i:175:1-179:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread/reorder_5-race.i:180:1-184:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread/reorder_5-race.i:185:1-189:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread/reorder_5-race.i:190:1-194:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 38
+  dead: 5 (5 in uncalled functions)
+  total lines: 43
+[Warning][Race] Memory location b (race with conf. 110): (pthread/reorder_5-race.i:1230:12-1230:17)
+  write with region:{b} (conf. 110)  (exp: & b) (pthread/reorder_5-race.i:1281:5-1281:11)
+  write with thread:[main, setThread@pthread/reorder_5-race.i:1253:13-1253:91], region:{b} (conf. 110)  (exp: & b) (pthread/reorder_5-race.i:1281:5-1281:11)
+  read with region:{b} (conf. 110)  (exp: & b) (pthread/reorder_5-race.i:1285:9-1285:54)
+  read with thread:[main, checkThread@pthread/reorder_5-race.i:1259:13-1260:53], region:{b} (conf. 110)  (exp: & b) (pthread/reorder_5-race.i:1285:9-1285:54)
+  read with region:{b} (conf. 110)  (exp: & b) (pthread/reorder_5-race.i:1285:9-1285:54)
+  read with thread:[main, checkThread@pthread/reorder_5-race.i:1259:13-1260:53], region:{b} (conf. 110)  (exp: & b) (pthread/reorder_5-race.i:1285:9-1285:54)
+[Warning][Race] Memory location a (race with conf. 110): (pthread/reorder_5-race.i:1229:12-1229:17)
+  write with region:{a} (conf. 110)  (exp: & a) (pthread/reorder_5-race.i:1280:5-1280:10)
+  write with thread:[main, setThread@pthread/reorder_5-race.i:1253:13-1253:91], region:{a} (conf. 110)  (exp: & a) (pthread/reorder_5-race.i:1280:5-1280:10)
+  read with region:{a} (conf. 110)  (exp: & a) (pthread/reorder_5-race.i:1285:9-1285:54)
+  read with thread:[main, checkThread@pthread/reorder_5-race.i:1259:13-1260:53], region:{a} (conf. 110)  (exp: & a) (pthread/reorder_5-race.i:1285:9-1285:54)
+  read with region:{a} (conf. 110)  (exp: & a) (pthread/reorder_5-race.i:1285:9-1285:54)
+  read with thread:[main, checkThread@pthread/reorder_5-race.i:1259:13-1260:53], region:{a} (conf. 110)  (exp: & a) (pthread/reorder_5-race.i:1285:9-1285:54)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 14
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.780
+[Info] vars: 145, evals: 761
+
+[Info] |called|=0
+
+Memory statistics: total=1142.41MB, max=15.34MB, minor=1140.13MB, major=18.31MB, promoted=16.03MB
+    minor collections=546  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

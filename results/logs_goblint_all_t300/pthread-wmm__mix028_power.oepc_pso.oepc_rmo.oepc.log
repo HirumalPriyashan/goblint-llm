@@ -1,0 +1,89 @@
+docker run --rm --platform linux/amd64 --name gb_60d760a2a6 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] z$w_buff0_used, z$r_buff0_thd3, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, tmp, tmp, tmp___0, tmp___1, tmp___2, tmp___3, tmp___4, tmp___6, tmp___8, tmp, tmp, tmp___0, __x, __x, __x, __bsx, tmp, __bsx, tmp, expression, cond[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:765:3-765:42)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:785:3-785:42)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:821:3-821:42)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:85:1-89:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:90:1-94:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:95:1-99:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:100:1-104:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:105:1-109:1)
+[Warning][Deadcode] Function 'fence' is uncalled: 1 LLoC (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:825:1-827:1)
+[Warning][Deadcode] Function 'isync' is uncalled: 1 LLoC (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:828:1-830:1)
+[Warning][Deadcode] Function 'lwfence' is uncalled: 1 LLoC (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:831:1-833:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 105
+  dead: 8 (8 in uncalled functions)
+  total lines: 113
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd3' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:803:3-803:209)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:850:3-850:80)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd3' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:803:3-803:209)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff1_thd3' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:803:3-803:209)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:851:3-851:116)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff1_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:851:3-851:116)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd3' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:804:3-804:209)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd3' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:804:3-804:209)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff1_thd3' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:804:3-804:209)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd3' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:805:3-805:228)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd3' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:805:3-805:228)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff1_thd3' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:805:3-805:228)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:17:73-17:74)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd3' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:806:3-806:222)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd3' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:806:3-806:222)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff1_thd3' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:806:3-806:222)
+[Warning][Deadcode][CWE-571] condition 'z$w_buff0_used' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:747:3-747:57)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd3' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:807:3-807:228)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd3' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:807:3-807:228)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff1_thd3' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:807:3-807:228)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd3' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:808:3-808:222)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd3' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:808:3-808:222)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff1_thd3' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:808:3-808:222)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd3' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:814:3-814:104)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff1_thd3' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:814:3-814:104)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd2' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:778:3-778:104)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff1_thd2' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:778:3-778:104)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd3' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:815:3-815:80)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd3' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:816:3-816:116)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd2' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:779:3-779:80)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff1_thd3' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:816:3-816:116)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd2' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:780:3-780:116)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd3' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:817:3-817:80)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff1_thd2' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:780:3-780:116)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd3' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:818:3-818:116)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd2' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:781:3-781:80)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff1_thd3' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:818:3-818:116)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd2' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:782:3-782:116)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff1_thd2' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:782:3-782:116)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:847:3-847:104)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff1_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:847:3-847:104)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd3' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:802:3-802:163)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff0_thd3' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:802:3-802:163)
+[Warning][Deadcode][CWE-571] condition '! z$r_buff1_thd3' (possibly inserted by CIL) is always true (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:802:3-802:163)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:848:3-848:80)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff0_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:849:3-849:116)
+[Warning][Deadcode][CWE-570] condition 'z$r_buff1_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix028_power.oepc_pso.oepc_rmo.oepc.i:849:3-849:116)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.816
+[Info] vars: 558, evals: 1772
+
+[Info] |called|=0
+
+Memory statistics: total=1199.57MB, max=15.81MB, minor=1197.44MB, major=19.68MB, promoted=17.55MB
+    minor collections=574  major collections=7 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

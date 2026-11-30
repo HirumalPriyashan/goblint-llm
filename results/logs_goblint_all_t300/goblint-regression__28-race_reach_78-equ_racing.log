@@ -1,0 +1,56 @@
+docker run --rm --platform linux/amd64 --name gb_b0d707a4da --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint goblint-regression/28-race_reach_78-equ_racing.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, x, i, i___0, tmp, tmp___0, tmp, cond, cond, __x, __x, __x, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/28-race_reach_78-equ_racing.i:1013:84-1013:94)
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (goblint-regression/28-race_reach_78-equ_racing.i:1013:189-1013:199)
+[Warning][Unknown] lval (& s)->datum points to a non-local variable. Invalid pointer dereference may occur (/opt/goblint/analyzer/share/goblint/lib/stub/src/sv-comp.c:22:136-22:139)
+[Warning][Unknown] lval (& s)->mutex points to a non-local variable. Invalid pointer dereference may occur (/opt/goblint/analyzer/share/goblint/lib/stub/src/sv-comp.c:22:136-22:139)
+[Warning][Unknown] lval (& s)->datum points to a non-local variable. Invalid pointer dereference may occur (goblint-regression/28-race_reach_78-equ_racing.i:999:84-999:84)
+[Warning][Unknown] lval (& s)->mutex points to a non-local variable. Invalid pointer dereference may occur (goblint-regression/28-race_reach_78-equ_racing.i:999:84-999:84)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/28-race_reach_78-equ_racing.i:1038:84-1038:89)
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (goblint-regression/28-race_reach_78-equ_racing.i:1038:184-1038:189)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (goblint-regression/28-race_reach_78-equ_racing.i:62:1-66:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (goblint-regression/28-race_reach_78-equ_racing.i:67:1-71:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (goblint-regression/28-race_reach_78-equ_racing.i:72:1-76:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (goblint-regression/28-race_reach_78-equ_racing.i:77:1-81:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (goblint-regression/28-race_reach_78-equ_racing.i:82:1-86:1)
+[Warning][Deadcode] Function 'assume_abort_if_not' is uncalled: 2 LLoC (goblint-regression/28-race_reach_78-equ_racing.i:1001:1-1003:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 27
+  dead: 7 (7 in uncalled functions)
+  total lines: 34
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_78-equ_racing.i:1038:138-1038:140)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_78-equ_racing.i:1038:238-1038:240)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_78-equ_racing.i:1038:251-1038:253)
+[Warning][Deadcode][CWE-570] condition '0' is always false (goblint-regression/28-race_reach_78-equ_racing.i:998:73-998:74)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_78-equ_racing.i:1038:378-1038:380)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_78-equ_racing.i:1038:391-1038:393)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_78-equ_racing.i:1013:143-1013:145)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_78-equ_racing.i:1013:248-1013:250)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_78-equ_racing.i:1013:261-1013:263)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_78-equ_racing.i:1013:393-1013:395)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_78-equ_racing.i:1013:406-1013:408)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 46
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.591
+[Info] vars: 228, evals: 872
+
+[Info] |called|=0
+
+Memory statistics: total=762.80MB, max=11.95MB, minor=760.57MB, major=13.93MB, promoted=11.70MB
+    minor collections=365  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

@@ -1,0 +1,42 @@
+docker run --rm --platform linux/amd64 --name gb_d85ecd0b4f --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint goblint-regression/05-lval_ls_16-idxunknown_unlock.c
+
+[0;34m[Info] unrolling loop at goblint-regression/05-lval_ls_16-idxunknown_unlock.c:30:3-31:42 with factor 10[0;0;00m
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] data, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, i___0, tmp, tmp___0, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Imprecise] Invalidating expressions: & mutexattr (goblint-regression/05-lval_ls_16-idxunknown_unlock.c:28:3-28:37)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/05-lval_ls_16-idxunknown_unlock.c:22:3-22:9)
+[Warning][Unknown] unlocking mutex (m[def_exc:Unknown int([-31,31]); intervals:[-2147483647,2147483646]; enums:not {} ([-31,31]); congruences:ℤ]) which may not be held (goblint-regression/05-lval_ls_16-idxunknown_unlock.c:38:3-38:30)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/05-lval_ls_16-idxunknown_unlock.c:39:3-39:9)
+[Warning][Unknown] unlocking mutex (m[4]) which may not be held (goblint-regression/05-lval_ls_16-idxunknown_unlock.c:40:3-40:30)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 22
+  dead: 0
+  total lines: 22
+[Warning][Race] Memory location data (race with conf. 110): (goblint-regression/05-lval_ls_16-idxunknown_unlock.c:16:5-16:9)
+  write with thread:[main, t_fun@goblint-regression/05-lval_ls_16-idxunknown_unlock.c:36:3-36:40], lock:{m[4]}, region:{data} (conf. 110)  (exp: & data) (goblint-regression/05-lval_ls_16-idxunknown_unlock.c:22:3-22:9)
+  write with thread:[main], mhp:{created={[main, t_fun@goblint-regression/05-lval_ls_16-idxunknown_unlock.c:36:3-36:40]}}, region:{data} (conf. 110)  (exp: & data) (goblint-regression/05-lval_ls_16-idxunknown_unlock.c:39:3-39:9)
+  read with thread:[main, t_fun@goblint-regression/05-lval_ls_16-idxunknown_unlock.c:36:3-36:40], lock:{m[4]}, region:{data} (conf. 110)  (exp: & data) (goblint-regression/05-lval_ls_16-idxunknown_unlock.c:22:3-22:9)
+  read with thread:[main], mhp:{created={[main, t_fun@goblint-regression/05-lval_ls_16-idxunknown_unlock.c:36:3-36:40]}}, region:{data} (conf. 110)  (exp: & data) (goblint-regression/05-lval_ls_16-idxunknown_unlock.c:39:3-39:9)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 1
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.381
+[Info] vars: 89, evals: 134
+
+[Info] |called|=0
+
+Memory statistics: total=207.90MB, max=7.85MB, minor=205.83MB, major=8.84MB, promoted=6.77MB
+    minor collections=100  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

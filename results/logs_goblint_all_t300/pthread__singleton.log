@@ -1,0 +1,41 @@
+docker run --rm --platform linux/amd64 --name gb_15eb230cdb --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread/singleton.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, expression, __x, __x, __x, __bsx, tmp, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (pthread/singleton.i:1133:3-1133:13)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (pthread/singleton.i:1140:3-1140:13)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (pthread/singleton.i:1164:3-1164:33)
+[Warning][Deadcode] Function '__bswap_16' is uncalled: 1 LLoC (pthread/singleton.i:188:1-192:1)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread/singleton.i:193:1-197:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread/singleton.i:198:15-202:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread/singleton.i:203:1-207:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread/singleton.i:208:1-212:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread/singleton.i:213:1-217:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 32
+  dead: 6 (6 in uncalled functions)
+  total lines: 38
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread/singleton.i:20:73-20:74)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.333
+[Info] vars: 103, evals: 215
+
+[Info] |called|=0
+
+Memory statistics: total=151.82MB, max=8.77MB, minor=149.68MB, major=10.09MB, promoted=7.95MB
+    minor collections=73  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

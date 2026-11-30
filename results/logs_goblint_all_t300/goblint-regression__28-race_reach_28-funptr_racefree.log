@@ -1,0 +1,39 @@
+docker run --rm --platform linux/amd64 --name gb_4532981fe9 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint goblint-regression/28-race_reach_28-funptr_racefree.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] global, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, i___0, cond, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Deadcode] Function 'reach_error' is uncalled: 1 LLoC (goblint-regression/28-race_reach_28-funptr_racefree.i:883:1-883:164)
+[Warning][Deadcode] Function 'assume_abort_if_not' is uncalled: 2 LLoC (goblint-regression/28-race_reach_28-funptr_racefree.i:886:1-888:1)
+[Warning][Deadcode] Function 'bad' is uncalled: 2 LLoC (goblint-regression/28-race_reach_28-funptr_racefree.i:892:1-894:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 22
+  dead: 5 (5 in uncalled functions)
+  total lines: 27
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_28-funptr_racefree.i:916:125-916:127)
+[Warning][Deadcode][CWE-570] condition '! cond' is always false (goblint-regression/28-race_reach_28-funptr_racefree.i:884:39-884:46)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_28-funptr_racefree.i:897:108-897:110)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_28-funptr_racefree.i:897:212-897:214)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (goblint-regression/28-race_reach_28-funptr_racefree.i:897:225-897:227)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 4
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+
+[Info] runtime: 00:00:00.428
+[Info] vars: 114, evals: 359
+
+[Info] |called|=0
+
+Memory statistics: total=286.53MB, max=9.03MB, minor=284.33MB, major=10.61MB, promoted=8.41MB
+    minor collections=138  major collections=5 compactions=0
+
+
+[Error][Analyzer] About to crash!
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

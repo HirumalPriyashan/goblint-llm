@@ -1,0 +1,67 @@
+docker run --rm --platform linux/amd64 --name gb_4c93c6992a --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-C-DAC/pthread-finding-k-matches.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] function main uses mod, enable congruence domain recursively for:[0;0;00m
+[0;34m[Info]   "down":[0;0;00m
+[0;34m[Info]     __VERIFIER_assert[0;0;00m
+[0;34m[Info]     reach_error[0;0;00m
+[0;34m[Info]     __VERIFIER_nondet_int[0;0;00m
+[0;34m[Info]   "up":[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] num_threads, count, i, count___0, tmp, count___0, i, j, i___0, j___0, k, size, r, expression, i, ret_count, temp, i, end, start, local_count, __bsx, tmp, __bsx, tmp, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Imprecise] Invalidating expressions: & ret_count (pthread-C-DAC/pthread-finding-k-matches.i:1364:5-1364:62)
+[Info][Imprecise] Invalidating expressions: & attr (pthread-C-DAC/pthread-finding-k-matches.i:1369:5-1369:39)
+[Info][Imprecise] Invalidating expressions: & ret_count (pthread-C-DAC/pthread-finding-k-matches.i:1369:5-1369:39)
+[Info][Imprecise] Invalidating expressions: & attr (pthread-C-DAC/pthread-finding-k-matches.i:1374:5-1374:76)
+[Info][Imprecise] Invalidating expressions: & ret_count (pthread-C-DAC/pthread-finding-k-matches.i:1374:5-1374:76)
+[Info][Imprecise] Invalidating expressions: & ret_count (pthread-C-DAC/pthread-finding-k-matches.i:1381:9-1381:87)
+[Warning][Float][CWE-1077] Equality/Inequality between `double` is dangerous! (pthread-C-DAC/pthread-finding-k-matches.i:1332:14-1332:32)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-finding-k-matches.i:1333:13-1333:27)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-finding-k-matches.i:1337:5-1337:32)
+[Info][Imprecise] Invalidating expressions: & ret_count (pthread-C-DAC/pthread-finding-k-matches.i:1388:9-1388:58)
+[Warning][Float][CWE-1077] Equality/Inequality between `double` is dangerous! (pthread-C-DAC/pthread-finding-k-matches.i:1396:11-1396:28)
+[Info][Imprecise] Invalidating expressions: & ret_count (pthread-C-DAC/pthread-finding-k-matches.i:1401:5-1401:44)
+[Info][Imprecise] Invalidating expressions: & ret_count (pthread-C-DAC/pthread-finding-k-matches.i:1406:5-1406:52)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-C-DAC/pthread-finding-k-matches.i:67:1-71:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-C-DAC/pthread-finding-k-matches.i:72:1-76:1)
+[Warning][Deadcode] Function 'main' has dead code:
+  on lines 1358..1359 (pthread-C-DAC/pthread-finding-k-matches.i:1358-1359)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 64
+  dead: 4 (2 in uncalled functions)
+  total lines: 68
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-C-DAC/pthread-finding-k-matches.i:12:73-12:74)
+[Warning][Race] Memory location count (race with conf. 110): (pthread-C-DAC/pthread-finding-k-matches.i:1320:5-1320:11)
+  write with lock:{count_mutex}, region:{count} (conf. 110)  (exp: & count) (pthread-C-DAC/pthread-finding-k-matches.i:1337:5-1337:32)
+  write with thread:[main, find_entries@pthread-C-DAC/pthread-finding-k-matches.i:1381:9-1381:87], lock:{count_mutex}, region:{count} (conf. 110)  (exp: & count) (pthread-C-DAC/pthread-finding-k-matches.i:1337:5-1337:32)
+  read with thread:[main], mhp:{created={[main, find_entries@pthread-C-DAC/pthread-finding-k-matches.i:1381:9-1381:87], [main, {find_entries@pthread-C-DAC/pthread-finding-k-matches.i:1381:9-1381:87}]}}, region:{count} (conf. 110)  (exp: & count) (pthread-C-DAC/pthread-finding-k-matches.i:1399:5-1399:37)
+  read with thread:[main], mhp:{created={[main, find_entries@pthread-C-DAC/pthread-finding-k-matches.i:1381:9-1381:87], [main, {find_entries@pthread-C-DAC/pthread-finding-k-matches.i:1381:9-1381:87}]}}, region:{count} (conf. 110)  (exp: & count) (pthread-C-DAC/pthread-finding-k-matches.i:1400:5-1400:71)
+[Warning][Race] Memory location (alloc@sid:67@tid:[main])[?] (race with conf. 110): (pthread-C-DAC/pthread-finding-k-matches.i:1363:5-1363:53)
+  write with thread:[main], mhp:{created={[main, find_entries@pthread-C-DAC/pthread-finding-k-matches.i:1381:9-1381:87], [main, {find_entries@pthread-C-DAC/pthread-finding-k-matches.i:1381:9-1381:87}]}} (conf. 110)  (exp: & *(tids + i)) (pthread-C-DAC/pthread-finding-k-matches.i:1380:9-1380:20)
+  read (conf. 110)  (exp: & *mytid) (pthread-C-DAC/pthread-finding-k-matches.i:1328:5-1328:34)
+  read with thread:[main, find_entries@pthread-C-DAC/pthread-finding-k-matches.i:1381:9-1381:87] (conf. 110)  (exp: & *mytid) (pthread-C-DAC/pthread-finding-k-matches.i:1328:5-1328:34)
+  read (conf. 110)  (exp: & *mytid) (pthread-C-DAC/pthread-finding-k-matches.i:1330:5-1330:72)
+  read with thread:[main, find_entries@pthread-C-DAC/pthread-finding-k-matches.i:1381:9-1381:87] (conf. 110)  (exp: & *mytid) (pthread-C-DAC/pthread-finding-k-matches.i:1330:5-1330:72)
+[Warning][Deadcode][CWE-570] condition 'num_threads > 8' is always false (pthread-C-DAC/pthread-finding-k-matches.i:1357:9-1357:24)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 115
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.623
+[Info] vars: 227, evals: 796
+
+[Info] |called|=0
+
+Memory statistics: total=736.43MB, max=13.33MB, minor=734.16MB, major=15.50MB, promoted=13.23MB
+    minor collections=353  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

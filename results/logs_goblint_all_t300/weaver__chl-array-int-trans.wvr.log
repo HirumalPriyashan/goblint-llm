@@ -1,0 +1,37 @@
+docker run --rm --platform linux/amd64 --name gb_0a10518b54 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint weaver/chl-array-int-trans.wvr.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] n1, n2, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, b, a, tmp, tmp___0, size, i, tmp, i, i, i, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190][CWE-191] Signed integer overflow and underflow in binary - (weaver/chl-array-int-trans.wvr.c:127:10-127:15)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in binary - (weaver/chl-array-int-trans.wvr.c:63:3-63:17)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in binary - (weaver/chl-array-int-trans.wvr.c:77:3-77:17)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 110 (weaver/chl-array-int-trans.wvr.c:110-110)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 55
+  dead: 1
+  total lines: 56
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 35
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.589
+[Info] vars: 301, evals: 810
+
+[Info] |called|=0
+
+Memory statistics: total=649.94MB, max=10.74MB, minor=647.91MB, major=12.58MB, promoted=10.55MB
+    minor collections=311  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

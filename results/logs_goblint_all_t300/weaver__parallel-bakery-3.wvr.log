@@ -1,0 +1,46 @@
+docker run --rm --platform linux/amd64 --name gb_676ff2fabd --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint weaver/parallel-bakery-3.wvr.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] n1, n2, i___0, count, tmp, count, i___0, j, i___1, j___0, k, size, r, expression, tmp___9, tmp1, tmp2, tmp, tmp___0, tmp1, tmp3, tmp, tmp___0, tmp2, tmp3, tmp, tmp___0, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/parallel-bakery-3.wvr.c:46:3-46:7)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/parallel-bakery-3.wvr.c:57:3-57:13)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/parallel-bakery-3.wvr.c:70:3-70:7)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/parallel-bakery-3.wvr.c:81:3-81:13)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/parallel-bakery-3.wvr.c:94:3-94:7)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/parallel-bakery-3.wvr.c:105:3-105:13)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 139 (weaver/parallel-bakery-3.wvr.c:139-139)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 80
+  dead: 1
+  total lines: 81
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (weaver/parallel-bakery-3.wvr.c:75:3-75:100)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (weaver/parallel-bakery-3.wvr.c:78:3-78:100)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (weaver/parallel-bakery-3.wvr.c:99:3-99:100)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (weaver/parallel-bakery-3.wvr.c:102:3-102:100)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (weaver/parallel-bakery-3.wvr.c:51:3-51:100)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (weaver/parallel-bakery-3.wvr.c:54:3-54:100)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.464
+[Info] vars: 340, evals: 502
+
+[Info] |called|=0
+
+Memory statistics: total=422.65MB, max=9.34MB, minor=420.67MB, major=10.70MB, promoted=8.71MB
+    minor collections=203  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

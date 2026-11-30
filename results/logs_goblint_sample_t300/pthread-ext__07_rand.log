@@ -1,0 +1,72 @@
+docker run --rm --platform linux/amd64 --name gb_0dd645139f --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-ext/07_rand.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] function PseudoRandomUsingAtomic_nextInt uses mod, enable congruence domain recursively for:[0;0;00m
+[0;34m[Info]   "down":[0;0;00m
+[0;34m[Info]     __VERIFIER_nondet_int[0;0;00m
+[0;34m[Info]     reach_error[0;0;00m
+[0;34m[Info]     __VERIFIER_atomic_acquire[0;0;00m
+[0;34m[Info]     assume_abort_if_not[0;0;00m
+[0;34m[Info]     __VERIFIER_atomic_release[0;0;00m
+[0;34m[Info]     assume_abort_if_not[0;0;00m
+[0;34m[Info]   "up":[0;0;00m
+[0;34m[Info]     PseudoRandomUsingAtomic__threadmain[0;0;00m
+[0;34m[Info]     thr1[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] m, state, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, myrand, nexts, read, nextInt_return, __x, __x, __x, __bsx, tmp, __bsx, tmp, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-ext/07_rand.i:72:1-76:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-ext/07_rand.i:77:1-81:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-ext/07_rand.i:82:1-86:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-ext/07_rand.i:87:1-91:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-ext/07_rand.i:92:1-96:1)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'PseudoRandomUsingAtomic_monitor' has dead code:
+  on line 721 (pthread-ext/07_rand.i:721-721)
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 753 (pthread-ext/07_rand.i:753-753)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 46
+  dead: 7 (5 in uncalled functions)
+  total lines: 53
+[Warning][Race] Memory location seed (race with conf. 110): (pthread-ext/07_rand.i:700:14-700:18)
+  write with region:{seed} (conf. 110)  (exp: & seed) (pthread-ext/07_rand.i:711:2-711:14)
+  write with thread:[main, thr1@pthread-ext/07_rand.i:752:13-752:43], region:{seed} (conf. 110)  (exp: & seed) (pthread-ext/07_rand.i:711:2-711:14)
+  write with region:{seed} (conf. 110)  (exp: & seed) (pthread-ext/07_rand.i:723:2-723:13)
+  write with thread:[main, thr1@pthread-ext/07_rand.i:752:13-752:43], region:{seed} (conf. 110)  (exp: & seed) (pthread-ext/07_rand.i:723:2-723:13)
+  read with region:{seed} (conf. 110)  (exp: & seed) (pthread-ext/07_rand.i:704:2-704:13)
+  read with thread:[main, thr1@pthread-ext/07_rand.i:752:13-752:43], region:{seed} (conf. 110)  (exp: & seed) (pthread-ext/07_rand.i:704:2-704:13)
+  read with region:{seed} (conf. 110)  (exp: & seed) (pthread-ext/07_rand.i:719:8-719:20)
+  read with thread:[main, thr1@pthread-ext/07_rand.i:752:13-752:43], region:{seed} (conf. 110)  (exp: & seed) (pthread-ext/07_rand.i:719:8-719:20)
+[Warning][Race] Memory location state (race with conf. 110): (pthread-ext/07_rand.i:730:14-730:23)
+  write with region:{state} (conf. 110)  (exp: & state) (pthread-ext/07_rand.i:738:3-738:12)
+  write with thread:[main, thr1@pthread-ext/07_rand.i:752:13-752:43], region:{state} (conf. 110)  (exp: & state) (pthread-ext/07_rand.i:738:3-738:12)
+  read with region:{state} (conf. 110)  (exp: & state) (pthread-ext/07_rand.i:736:2-736:8)
+  read with thread:[main, thr1@pthread-ext/07_rand.i:752:13-752:43], region:{state} (conf. 110)  (exp: & state) (pthread-ext/07_rand.i:736:2-736:8)
+  read with region:{state} (conf. 110)  (exp: & state) (pthread-ext/07_rand.i:742:2-742:8)
+  read with thread:[main, thr1@pthread-ext/07_rand.i:752:13-752:43], region:{state} (conf. 110)  (exp: & state) (pthread-ext/07_rand.i:742:2-742:8)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/07_rand.i:752:8-752:9)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-ext/07_rand.i:17:73-17:74)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/07_rand.i:717:8-717:9)
+[Warning][Deadcode][CWE-570] condition '! (myrand <= 10)' is always false (pthread-ext/07_rand.i:728:7-728:22)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 13
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.449
+[Info] vars: 279, evals: 522
+
+[Info] |called|=0
+
+Memory statistics: total=348.58MB, max=10.39MB, minor=346.49MB, major=10.78MB, promoted=8.70MB
+    minor collections=167  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

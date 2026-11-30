@@ -1,0 +1,37 @@
+docker run --rm --platform linux/amd64 --name gb_cc3a7b138c --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-atomic/read_write_lock-1b.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] x, y, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 22
+  dead: 0
+  total lines: 22
+[Warning][Race] Memory location y (race with conf. 110): (pthread-atomic/read_write_lock-1b.i:674:8-674:9)
+  write with thread:[main, reader@pthread-atomic/read_write_lock-1b.i:692:3-692:36], lock:{read lock rwlock}, region:{y} (conf. 110)  (exp: & y) (pthread-atomic/read_write_lock-1b.i:684:3-684:8)
+  write with thread:[main, reader@pthread-atomic/read_write_lock-1b.i:694:3-694:36], lock:{read lock rwlock}, region:{y} (conf. 110)  (exp: & y) (pthread-atomic/read_write_lock-1b.i:684:3-684:8)
+  read with thread:[main, reader@pthread-atomic/read_write_lock-1b.i:692:3-692:36], lock:{read lock rwlock}, region:{y} (conf. 110)  (exp: & y) (pthread-atomic/read_write_lock-1b.i:685:7-685:16)
+  read with thread:[main, reader@pthread-atomic/read_write_lock-1b.i:694:3-694:36], lock:{read lock rwlock}, region:{y} (conf. 110)  (exp: & y) (pthread-atomic/read_write_lock-1b.i:685:7-685:16)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-atomic/read_write_lock-1b.i:12:73-12:74)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.300
+[Info] vars: 87, evals: 120
+
+[Info] |called|=0
+
+Memory statistics: total=103.24MB, max=7.85MB, minor=101.21MB, major=8.40MB, promoted=6.36MB
+    minor collections=50  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

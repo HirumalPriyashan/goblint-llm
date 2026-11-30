@@ -1,0 +1,69 @@
+docker run --rm --platform linux/amd64 --name gb_0ad242c78b --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-atomic/lamport-b.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] y, x, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 43
+  dead: 0
+  total lines: 43
+[Warning][Race] Memory location x (race with conf. 110): (pthread-atomic/lamport-b.i:674:5-674:6)
+  write with thread:[main, thr1@pthread-atomic/lamport-b.i:731:3-731:34], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/lamport-b.i:680:5-680:10)
+  write with thread:[main, thr2@pthread-atomic/lamport-b.i:732:3-732:34], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/lamport-b.i:706:5-706:10)
+  read with thread:[main, thr1@pthread-atomic/lamport-b.i:731:3-731:34], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/lamport-b.i:687:9-687:15)
+  read with thread:[main, thr2@pthread-atomic/lamport-b.i:732:3-732:34], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/lamport-b.i:713:9-713:15)
+[Warning][Race] Memory location y (race with conf. 110): (pthread-atomic/lamport-b.i:674:8-674:9)
+  write with thread:[main, thr1@pthread-atomic/lamport-b.i:731:3-731:34], region:{y} (conf. 110)  (exp: & y) (pthread-atomic/lamport-b.i:686:5-686:10)
+  write with thread:[main, thr1@pthread-atomic/lamport-b.i:731:3-731:34], region:{y} (conf. 110)  (exp: & y) (pthread-atomic/lamport-b.i:699:3-699:8)
+  write with thread:[main, thr2@pthread-atomic/lamport-b.i:732:3-732:34], region:{y} (conf. 110)  (exp: & y) (pthread-atomic/lamport-b.i:712:5-712:10)
+  write with thread:[main, thr2@pthread-atomic/lamport-b.i:732:3-732:34], region:{y} (conf. 110)  (exp: & y) (pthread-atomic/lamport-b.i:725:3-725:8)
+  read with thread:[main, thr1@pthread-atomic/lamport-b.i:731:3-731:34], region:{y} (conf. 110)  (exp: & y) (pthread-atomic/lamport-b.i:681:9-681:15)
+  read with thread:[main, thr1@pthread-atomic/lamport-b.i:731:3-731:34], region:{y} (conf. 110)  (exp: & y) (pthread-atomic/lamport-b.i:683:14-683:20)
+  read with thread:[main, thr1@pthread-atomic/lamport-b.i:731:3-731:34], region:{y} (conf. 110)  (exp: & y) (pthread-atomic/lamport-b.i:690:11-690:17)
+  read with thread:[main, thr1@pthread-atomic/lamport-b.i:731:3-731:34], region:{y} (conf. 110)  (exp: & y) (pthread-atomic/lamport-b.i:691:9-691:15)
+  read with thread:[main, thr2@pthread-atomic/lamport-b.i:732:3-732:34], region:{y} (conf. 110)  (exp: & y) (pthread-atomic/lamport-b.i:707:9-707:15)
+  read with thread:[main, thr2@pthread-atomic/lamport-b.i:732:3-732:34], region:{y} (conf. 110)  (exp: & y) (pthread-atomic/lamport-b.i:709:14-709:20)
+  read with thread:[main, thr2@pthread-atomic/lamport-b.i:732:3-732:34], region:{y} (conf. 110)  (exp: & y) (pthread-atomic/lamport-b.i:716:11-716:17)
+  read with thread:[main, thr2@pthread-atomic/lamport-b.i:732:3-732:34], region:{y} (conf. 110)  (exp: & y) (pthread-atomic/lamport-b.i:717:9-717:15)
+[Warning][Race] Memory location b1 (race with conf. 110): (pthread-atomic/lamport-b.i:675:5-675:7)
+  write with thread:[main, thr1@pthread-atomic/lamport-b.i:731:3-731:34], region:{b1} (conf. 110)  (exp: & b1) (pthread-atomic/lamport-b.i:679:5-679:11)
+  write with thread:[main, thr1@pthread-atomic/lamport-b.i:731:3-731:34], region:{b1} (conf. 110)  (exp: & b1) (pthread-atomic/lamport-b.i:682:7-682:13)
+  write with thread:[main, thr1@pthread-atomic/lamport-b.i:731:3-731:34], region:{b1} (conf. 110)  (exp: & b1) (pthread-atomic/lamport-b.i:688:7-688:13)
+  write with thread:[main, thr1@pthread-atomic/lamport-b.i:731:3-731:34], region:{b1} (conf. 110)  (exp: & b1) (pthread-atomic/lamport-b.i:700:3-700:9)
+  read with thread:[main, thr2@pthread-atomic/lamport-b.i:732:3-732:34], region:{b1} (conf. 110)  (exp: & b1) (pthread-atomic/lamport-b.i:715:14-715:21)
+[Warning][Race] Memory location X (race with conf. 110): (pthread-atomic/lamport-b.i:676:5-676:6)
+  write with thread:[main, thr1@pthread-atomic/lamport-b.i:731:3-731:34], region:{X} (conf. 110)  (exp: & X) (pthread-atomic/lamport-b.i:697:3-697:8)
+  write with thread:[main, thr2@pthread-atomic/lamport-b.i:732:3-732:34], region:{X} (conf. 110)  (exp: & X) (pthread-atomic/lamport-b.i:723:3-723:8)
+  read with thread:[main, thr1@pthread-atomic/lamport-b.i:731:3-731:34], region:{X} (conf. 110)  (exp: & X) (pthread-atomic/lamport-b.i:698:7-698:16)
+  read with thread:[main, thr2@pthread-atomic/lamport-b.i:732:3-732:34], region:{X} (conf. 110)  (exp: & X) (pthread-atomic/lamport-b.i:724:7-724:16)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-atomic/lamport-b.i:12:73-12:74)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-atomic/lamport-b.i:678:10-678:11)
+[Warning][Race] Memory location b2 (race with conf. 110): (pthread-atomic/lamport-b.i:675:9-675:11)
+  write with thread:[main, thr2@pthread-atomic/lamport-b.i:732:3-732:34], region:{b2} (conf. 110)  (exp: & b2) (pthread-atomic/lamport-b.i:705:5-705:11)
+  write with thread:[main, thr2@pthread-atomic/lamport-b.i:732:3-732:34], region:{b2} (conf. 110)  (exp: & b2) (pthread-atomic/lamport-b.i:708:7-708:13)
+  write with thread:[main, thr2@pthread-atomic/lamport-b.i:732:3-732:34], region:{b2} (conf. 110)  (exp: & b2) (pthread-atomic/lamport-b.i:714:7-714:13)
+  write with thread:[main, thr2@pthread-atomic/lamport-b.i:732:3-732:34], region:{b2} (conf. 110)  (exp: & b2) (pthread-atomic/lamport-b.i:726:3-726:9)
+  read with thread:[main, thr1@pthread-atomic/lamport-b.i:731:3-731:34], region:{b2} (conf. 110)  (exp: & b2) (pthread-atomic/lamport-b.i:689:14-689:21)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-atomic/lamport-b.i:704:10-704:11)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 8
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.351
+[Info] vars: 107, evals: 257
+
+[Info] |called|=0
+
+Memory statistics: total=182.42MB, max=7.85MB, minor=180.35MB, major=9.08MB, promoted=7.01MB
+    minor collections=87  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

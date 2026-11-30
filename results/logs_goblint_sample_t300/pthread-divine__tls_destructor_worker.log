@@ -1,0 +1,54 @@
+docker run --rm --platform linux/amd64 --name gb_296d96f8d0 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-divine/tls_destructor_worker.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, r, tmp, r, tmp, val, __x, __x, __x, __bsx, tmp, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Imprecise] Invalidating expressions: & key (pthread-divine/tls_destructor_worker.i:709:9-709:46)
+[Info][Imprecise] Invalidating expressions: & tmp (pthread-divine/tls_destructor_worker.i:709:9-709:46)
+[Info][Unsound] Unknown value type given as function argument (pthread-divine/tls_destructor_worker.i:709:9-709:46)
+[Info][Imprecise] INVALIDATING ALL GLOBALS! (pthread-divine/tls_destructor_worker.i:703:9-703:52)
+[Info][Imprecise] Invalidating expressions: (void const   *)((void *)42) (pthread-divine/tls_destructor_worker.i:703:9-703:52)
+[Info][Imprecise] Invalidating expressions: & tmp (pthread-divine/tls_destructor_worker.i:703:9-703:52)
+[Info][Unsound] Write to unknown address: privatization is unsound. (pthread-divine/tls_destructor_worker.i:703:9-703:52)
+[Info][Unsound] Access to unknown address could be global (pthread-divine/tls_destructor_worker.i:703:9-703:52)
+[Info][Imprecise] INVALIDATING ALL GLOBALS! (pthread-divine/tls_destructor_worker.i:713:5-713:47)
+[Info][Imprecise] Invalidating expressions: (void const   *)((void *)16) (pthread-divine/tls_destructor_worker.i:713:5-713:47)
+[Info][Imprecise] Invalidating expressions: & r (pthread-divine/tls_destructor_worker.i:713:5-713:47)
+[Info][Unsound] Write to unknown address: privatization is unsound. (pthread-divine/tls_destructor_worker.i:713:5-713:47)
+[Info][Unsound] Access to unknown address could be global (pthread-divine/tls_destructor_worker.i:713:5-713:47)
+[Warning][Deadcode] Function '__bswap_16' is uncalled: 1 LLoC (pthread-divine/tls_destructor_worker.i:63:1-67:1)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-divine/tls_destructor_worker.i:68:1-72:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-divine/tls_destructor_worker.i:73:15-77:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-divine/tls_destructor_worker.i:78:1-82:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-divine/tls_destructor_worker.i:83:1-87:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-divine/tls_destructor_worker.i:88:1-92:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 18
+  dead: 6 (6 in uncalled functions)
+  total lines: 24
+[Warning][Race] Memory location (void const   ) (race with conf. 90):
+  write with thread:[main, worker@pthread-divine/tls_destructor_worker.i:712:5-712:54] (conf. 90)  (exp: (void const   *)((void *)42)) (pthread-divine/tls_destructor_worker.i:703:9-703:52)
+  write with thread:[main], mhp:{created={[main, dtor@pthread-divine/tls_destructor_worker.i:709:9-709:46], [main, worker@pthread-divine/tls_destructor_worker.i:712:5-712:54], [main, {dtor@pthread-divine/tls_destructor_worker.i:709:9-709:46}]}} (conf. 90)  (exp: (void const   *)((void *)16)) (pthread-divine/tls_destructor_worker.i:713:5-713:47)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-divine/tls_destructor_worker.i:696:73-696:74)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.302
+[Info] vars: 91, evals: 80
+
+[Info] |called|=0
+
+Memory statistics: total=76.97MB, max=7.85MB, minor=74.92MB, major=8.19MB, promoted=6.14MB
+    minor collections=37  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

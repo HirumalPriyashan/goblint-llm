@@ -1,0 +1,35 @@
+docker run --rm --platform linux/amd64 --name gb_4c2f2dda7d --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint goblint-regression/13-privatized_40-traces-ex-6_true.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] g, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Error][Assert] Assertion "0" will fail. (goblint-regression/13-privatized_40-traces-ex-6_true.c:10:22-10:41)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 17
+  dead: 0
+  total lines: 17
+[Warning][Race] Memory location g (race with conf. 110): (goblint-regression/13-privatized_40-traces-ex-6_true.c:15:5-15:10)
+  write with thread:[main, t_fun@goblint-regression/13-privatized_40-traces-ex-6_true.c:31:3-31:40], lock:{D}, region:{g} (conf. 110)  (exp: & g) (goblint-regression/13-privatized_40-traces-ex-6_true.c:24:3-24:8)
+  read with thread:[main], lock:{A}, mhp:{created={[main, t_fun@goblint-regression/13-privatized_40-traces-ex-6_true.c:31:3-31:40]}}, region:{g} (conf. 110)  (exp: & g) (goblint-regression/13-privatized_40-traces-ex-6_true.c:36:3-36:28)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.289
+[Info] vars: 50, evals: 77
+
+[Info] |called|=0
+
+Memory statistics: total=65.19MB, max=7.85MB, minor=63.15MB, major=8.07MB, promoted=6.04MB
+    minor collections=32  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

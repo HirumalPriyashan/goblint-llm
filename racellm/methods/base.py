@@ -20,6 +20,7 @@ class Method:
     name = ""
     description = ""
     defaults: dict = {}
+    needs_facts = False      # True: the pipeline extracts facts for it, whatever the prompt
 
     def __init__(self, options: dict = None):
         unknown = set(options or {}) - set(self.defaults)

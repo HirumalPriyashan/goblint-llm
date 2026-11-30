@@ -1,0 +1,43 @@
+docker run --rm --platform linux/amd64 --name gb_81e7e25e1f --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-ext/04_incdec_cas.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] value, inc_flag, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, r, tmp, dec__v, dec__casret, dec__vn, dec__v, inc__v, inc__casret, inc__vn, inc__v, e, __x, __x, __x, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in internal cast (pthread-ext/04_incdec_cas.i:709:1-709:1)
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in internal cast (pthread-ext/04_incdec_cas.i:729:1-729:1)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-ext/04_incdec_cas.i:70:1-74:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-ext/04_incdec_cas.i:75:1-79:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-ext/04_incdec_cas.i:80:1-84:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-ext/04_incdec_cas.i:85:1-89:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-ext/04_incdec_cas.i:90:1-94:1)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 757 (pthread-ext/04_incdec_cas.i:757-757)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 43
+  dead: 6 (5 in uncalled functions)
+  total lines: 49
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/04_incdec_cas.i:754:8-754:9)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-ext/04_incdec_cas.i:13:73-13:74)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 28
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.883
+[Info] vars: 235, evals: 565
+
+[Info] |called|=0
+
+Memory statistics: total=431.47MB, max=10.39MB, minor=429.38MB, major=11.54MB, promoted=9.45MB
+    minor collections=207  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

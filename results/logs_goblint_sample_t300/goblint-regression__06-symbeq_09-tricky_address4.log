@@ -1,0 +1,41 @@
+docker run --rm --platform linux/amd64 --name gb_eecccb6b0c --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint goblint-regression/06-symbeq_09-tricky_address4.c
+
+[0;34m[Info] unrolling loop at goblint-regression/06-symbeq_09-tricky_address4.c:34:3-35:41 with factor 10[0;0;00m
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, i___0, tmp, tmp___0, i, tmp, tmp___0, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/06-symbeq_09-tricky_address4.c:28:3-28:15)
+[Warning][Unknown] unlocking mutex (a[def_exc:Unknown int([-31,31]); intervals:[-2147483647,2147483646]; enums:not {} ([-31,31]); congruences:ℤ].mutex) which may not be held (goblint-regression/06-symbeq_09-tricky_address4.c:29:3-29:34)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/06-symbeq_09-tricky_address4.c:43:3-43:15)
+[Warning][Unknown] unlocking mutex (a[def_exc:Unknown int([-31,31]); intervals:[-2147483647,2147483646]; enums:not {} ([-31,31]); congruences:ℤ].mutex) which may not be held (goblint-regression/06-symbeq_09-tricky_address4.c:44:3-44:36)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 23
+  dead: 0
+  total lines: 23
+[Warning][Race] Memory location a[?].datum (race with conf. 110): (goblint-regression/06-symbeq_09-tricky_address4.c:20:3-20:8)
+  write with thread:[main, t_fun@goblint-regression/06-symbeq_09-tricky_address4.c:40:3-40:40], region:{a[?].datum} (conf. 110)  (exp: & a[i].datum) (goblint-regression/06-symbeq_09-tricky_address4.c:28:3-28:15)
+  write with thread:[main], mhp:{created={[main, t_fun@goblint-regression/06-symbeq_09-tricky_address4.c:40:3-40:40]}}, symblock:{p-lock:*.mutex, i-lock:a[*].mutex}, region:{a[?].datum} (conf. 110)  (exp: & a[i___0].datum) (goblint-regression/06-symbeq_09-tricky_address4.c:43:3-43:15)
+  read with thread:[main, t_fun@goblint-regression/06-symbeq_09-tricky_address4.c:40:3-40:40], region:{a[?].datum} (conf. 110)  (exp: & a[i].datum) (goblint-regression/06-symbeq_09-tricky_address4.c:28:3-28:15)
+  read with thread:[main], mhp:{created={[main, t_fun@goblint-regression/06-symbeq_09-tricky_address4.c:40:3-40:40]}}, symblock:{p-lock:*.mutex, i-lock:a[*].mutex}, region:{a[?].datum} (conf. 110)  (exp: & a[i___0].datum) (goblint-regression/06-symbeq_09-tricky_address4.c:43:3-43:15)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.384
+[Info] vars: 103, evals: 136
+
+[Info] |called|=0
+
+Memory statistics: total=179.85MB, max=7.85MB, minor=177.68MB, major=9.53MB, promoted=7.36MB
+    minor collections=86  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

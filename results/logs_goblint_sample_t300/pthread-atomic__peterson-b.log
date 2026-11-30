@@ -1,0 +1,50 @@
+docker run --rm --platform linux/amd64 --name gb_3a61a740e3 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-atomic/peterson-b.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] turn, x, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 23
+  dead: 0
+  total lines: 23
+[Warning][Race] Memory location flag1 (race with conf. 110): (pthread-atomic/peterson-b.i:674:5-674:14)
+  write with thread:[main, thr1@pthread-atomic/peterson-b.i:697:3-697:34], region:{flag1} (conf. 110)  (exp: & flag1) (pthread-atomic/peterson-b.i:678:3-678:12)
+  write with thread:[main, thr1@pthread-atomic/peterson-b.i:697:3-697:34], region:{flag1} (conf. 110)  (exp: & flag1) (pthread-atomic/peterson-b.i:683:3-683:12)
+  read with thread:[main, thr2@pthread-atomic/peterson-b.i:698:3-698:34], region:{flag1} (conf. 110)  (exp: & flag1) (pthread-atomic/peterson-b.i:689:10-689:29)
+[Warning][Race] Memory location flag2 (race with conf. 110): (pthread-atomic/peterson-b.i:674:16-674:25)
+  write with thread:[main, thr2@pthread-atomic/peterson-b.i:698:3-698:34], region:{flag2} (conf. 110)  (exp: & flag2) (pthread-atomic/peterson-b.i:687:3-687:12)
+  write with thread:[main, thr2@pthread-atomic/peterson-b.i:698:3-698:34], region:{flag2} (conf. 110)  (exp: & flag2) (pthread-atomic/peterson-b.i:692:3-692:12)
+  read with thread:[main, thr1@pthread-atomic/peterson-b.i:697:3-697:34], region:{flag2} (conf. 110)  (exp: & flag2) (pthread-atomic/peterson-b.i:680:10-680:29)
+[Warning][Race] Memory location turn (race with conf. 110): (pthread-atomic/peterson-b.i:675:5-675:9)
+  write with thread:[main, thr1@pthread-atomic/peterson-b.i:697:3-697:34], region:{turn} (conf. 110)  (exp: & turn) (pthread-atomic/peterson-b.i:679:3-679:11)
+  write with thread:[main, thr2@pthread-atomic/peterson-b.i:698:3-698:34], region:{turn} (conf. 110)  (exp: & turn) (pthread-atomic/peterson-b.i:688:3-688:11)
+  read with thread:[main, thr1@pthread-atomic/peterson-b.i:697:3-697:34], region:{turn} (conf. 110)  (exp: & turn) (pthread-atomic/peterson-b.i:680:10-680:29)
+  read with thread:[main, thr2@pthread-atomic/peterson-b.i:698:3-698:34], region:{turn} (conf. 110)  (exp: & turn) (pthread-atomic/peterson-b.i:689:10-689:29)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-atomic/peterson-b.i:12:73-12:74)
+[Warning][Race] Memory location x (race with conf. 110): (pthread-atomic/peterson-b.i:676:5-676:6)
+  write with thread:[main, thr1@pthread-atomic/peterson-b.i:697:3-697:34], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/peterson-b.i:681:3-681:8)
+  write with thread:[main, thr2@pthread-atomic/peterson-b.i:698:3-698:34], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/peterson-b.i:690:3-690:8)
+  read with thread:[main, thr1@pthread-atomic/peterson-b.i:697:3-697:34], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/peterson-b.i:682:7-682:14)
+  read with thread:[main, thr2@pthread-atomic/peterson-b.i:698:3-698:34], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/peterson-b.i:691:7-691:14)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 2
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.300
+[Info] vars: 76, evals: 113
+
+[Info] |called|=0
+
+Memory statistics: total=98.02MB, max=7.85MB, minor=95.95MB, major=8.39MB, promoted=6.32MB
+    minor collections=47  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

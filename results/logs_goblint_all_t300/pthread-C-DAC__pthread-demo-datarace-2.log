@@ -1,0 +1,160 @@
+docker run --rm --platform linux/amd64 --name gb_4e54b30d64 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-C-DAC/pthread-demo-datarace-2.i
+
+[0;34m[Info] unrolling loop at pthread-C-DAC/pthread-demo-datarace-2.i:1323:5-1329:5 with factor 20[0;0;00m
+[0;34m[Info] unrolling loop at pthread-C-DAC/pthread-demo-datarace-2.i:1346:5-1349:5 with factor 20[0;0;00m
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] myglobal, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, tmp, tmp___0, i, j, __bsx, tmp, __bsx, tmp, cond[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Imprecise] Invalidating expressions: & tmp (pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1326:9-1326:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1326:9-1326:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1326:9-1326:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1326:9-1326:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1326:9-1326:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1326:9-1326:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1326:9-1326:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1326:9-1326:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1326:9-1326:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1326:9-1326:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1326:9-1326:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1326:9-1326:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1326:9-1326:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1326:9-1326:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1326:9-1326:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1326:9-1326:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1326:9-1326:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1326:9-1326:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1326:9-1326:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1326:9-1326:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+[Info][Imprecise] Invalidating expressions: & tmp___0 (pthread-C-DAC/pthread-demo-datarace-2.i:1350:10-1350:49)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-C-DAC/pthread-demo-datarace-2.i:66:1-70:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-C-DAC/pthread-demo-datarace-2.i:71:1-75:1)
+[Warning][Deadcode] Function 'main' does not return
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 26
+  dead: 2 (2 in uncalled functions)
+  total lines: 28
+[Warning][Race] Memory location myglobal (race with conf. 110): (pthread-C-DAC/pthread-demo-datarace-2.i:1318:5-1318:13)
+  write with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1328:9-1328:19)
+  write with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1328:9-1328:19)
+  write with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1328:9-1328:19)
+  write with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1328:9-1328:19)
+  write with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1328:9-1328:19)
+  write with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1328:9-1328:19)
+  write with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1328:9-1328:19)
+  write with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1328:9-1328:19)
+  write with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1328:9-1328:19)
+  write with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1328:9-1328:19)
+  write with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1328:9-1328:19)
+  write with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1328:9-1328:19)
+  write with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1328:9-1328:19)
+  write with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1328:9-1328:19)
+  write with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1328:9-1328:19)
+  write with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1328:9-1328:19)
+  write with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1328:9-1328:19)
+  write with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1328:9-1328:19)
+  write with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1328:9-1328:19)
+  write with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1328:9-1328:19)
+  write with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  write with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  write with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  write with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  write with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  write with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  write with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  write with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  write with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  write with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  write with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  write with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  write with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  write with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  write with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  write with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  write with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  write with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  write with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  write with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  read with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1325:9-1325:19)
+  read with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1325:9-1325:19)
+  read with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1325:9-1325:19)
+  read with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1325:9-1325:19)
+  read with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1325:9-1325:19)
+  read with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1325:9-1325:19)
+  read with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1325:9-1325:19)
+  read with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1325:9-1325:19)
+  read with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1325:9-1325:19)
+  read with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1325:9-1325:19)
+  read with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1325:9-1325:19)
+  read with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1325:9-1325:19)
+  read with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1325:9-1325:19)
+  read with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1325:9-1325:19)
+  read with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1325:9-1325:19)
+  read with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1325:9-1325:19)
+  read with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1325:9-1325:19)
+  read with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1325:9-1325:19)
+  read with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1325:9-1325:19)
+  read with thread:[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1325:9-1325:19)
+  read with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  read with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  read with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  read with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  read with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  read with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  read with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  read with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  read with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  read with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  read with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  read with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  read with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  read with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  read with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  read with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  read with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  read with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  read with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+  read with thread:[main], mhp:{created={[main, thread_function_datarace@pthread-C-DAC/pthread-demo-datarace-2.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (pthread-C-DAC/pthread-demo-datarace-2.i:1348:9-1348:28)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-C-DAC/pthread-demo-datarace-2.i:12:73-12:74)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 3
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.463
+[Info] vars: 257, evals: 523
+
+[Info] |called|=0
+
+Memory statistics: total=404.91MB, max=11.59MB, minor=402.66MB, major=12.63MB, promoted=10.39MB
+    minor collections=194  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

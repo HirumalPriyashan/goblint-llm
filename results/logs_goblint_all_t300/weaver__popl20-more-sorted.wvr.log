@@ -1,0 +1,34 @@
+docker run --rm --platform linux/amd64 --name gb_6889b4aca5 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint weaver/popl20-more-sorted.wvr.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] M, N, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, size, i, tmp___0, tmp, i, i, i, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 94 (weaver/popl20-more-sorted.wvr.c:94-94)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 40
+  dead: 1
+  total lines: 41
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 41
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.416
+[Info] vars: 167, evals: 365
+
+[Info] |called|=0
+
+Memory statistics: total=304.69MB, max=8.12MB, minor=302.69MB, major=9.56MB, promoted=7.56MB
+    minor collections=146  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

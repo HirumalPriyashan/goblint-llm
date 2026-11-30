@@ -1,0 +1,43 @@
+docker run --rm --platform linux/amd64 --name gb_eac658ca9f --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-wmm/safe028_pso.oepc_pso.opt_tso.oepc_tso.opt.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] __unbuffered_p0_EAX, __unbuffered_p2_EAX, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, __x, __x, __x, __bsx, tmp, __bsx, tmp, expression, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-wmm/safe028_pso.oepc_pso.opt_tso.oepc_tso.opt.i:735:3-735:42)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-wmm/safe028_pso.oepc_pso.opt_tso.oepc_tso.opt.i:747:3-747:42)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-wmm/safe028_pso.oepc_pso.opt_tso.oepc_tso.opt.i:762:3-762:42)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-wmm/safe028_pso.oepc_pso.opt_tso.oepc_tso.opt.i:85:1-89:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-wmm/safe028_pso.oepc_pso.opt_tso.oepc_tso.opt.i:90:1-94:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-wmm/safe028_pso.oepc_pso.opt_tso.oepc_tso.opt.i:95:1-99:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-wmm/safe028_pso.oepc_pso.opt_tso.oepc_tso.opt.i:100:1-104:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-wmm/safe028_pso.oepc_pso.opt_tso.oepc_tso.opt.i:105:1-109:1)
+[Warning][Deadcode] Function 'fence' is uncalled: 1 LLoC (pthread-wmm/safe028_pso.oepc_pso.opt_tso.oepc_tso.opt.i:766:1-768:1)
+[Warning][Deadcode] Function 'isync' is uncalled: 1 LLoC (pthread-wmm/safe028_pso.oepc_pso.opt_tso.oepc_tso.opt.i:769:1-771:1)
+[Warning][Deadcode] Function 'lwfence' is uncalled: 1 LLoC (pthread-wmm/safe028_pso.oepc_pso.opt_tso.oepc_tso.opt.i:772:1-774:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 58
+  dead: 8 (8 in uncalled functions)
+  total lines: 66
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-wmm/safe028_pso.oepc_pso.opt_tso.oepc_tso.opt.i:17:73-17:74)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.335
+[Info] vars: 135, evals: 274
+
+[Info] |called|=0
+
+Memory statistics: total=172.46MB, max=7.85MB, minor=170.43MB, major=9.38MB, promoted=7.34MB
+    minor collections=83  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

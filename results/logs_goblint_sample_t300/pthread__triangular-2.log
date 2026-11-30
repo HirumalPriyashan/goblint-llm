@@ -1,0 +1,49 @@
+docker run --rm --platform linux/amd64 --name gb_19af1e17ce --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread/triangular-2.i
+
+[0;34m[Info] unrolling loop at pthread/triangular-2.i:696:3-700:3 with factor 5[0;0;00m
+[0;34m[Info] unrolling loop at pthread/triangular-2.i:704:3-708:3 with factor 5[0;0;00m
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, j, i___0, count, tmp, count, i___0, j___0, i___1, j___1, k, size, r, expression, condI, condJ, k, k, __x, __x, __x, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread/triangular-2.i:698:5-698:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread/triangular-2.i:698:5-698:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread/triangular-2.i:698:5-698:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread/triangular-2.i:698:5-698:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread/triangular-2.i:698:5-698:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread/triangular-2.i:706:5-706:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread/triangular-2.i:706:5-706:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread/triangular-2.i:706:5-706:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread/triangular-2.i:706:5-706:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread/triangular-2.i:706:5-706:14)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread/triangular-2.i:63:1-67:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread/triangular-2.i:68:1-72:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread/triangular-2.i:73:1-77:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread/triangular-2.i:78:1-82:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread/triangular-2.i:83:1-87:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 25
+  dead: 5 (5 in uncalled functions)
+  total lines: 30
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread/triangular-2.i:693:73-693:74)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 4
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.420
+[Info] vars: 119, evals: 660
+
+[Info] |called|=0
+
+Memory statistics: total=314.65MB, max=9.03MB, minor=312.58MB, major=10.45MB, promoted=8.37MB
+    minor collections=151  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

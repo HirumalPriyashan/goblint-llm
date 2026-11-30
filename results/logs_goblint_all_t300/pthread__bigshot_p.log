@@ -1,0 +1,43 @@
+docker run --rm --platform linux/amd64 --name gb_dc8d313713 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread/bigshot_p.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, tmp, expression, __x, __x, __x, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Unsound] Unknown value in ((alloc@sid:19@tid:[main, thread1@pthread/bigshot_p.i:1122:3-1122:37]), pthread/bigshot_p.i:1111:3-1111:30)[0] could be an escaped pointer address! (pthread/bigshot_p.i:1111:3-1111:30)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (pthread/bigshot_p.i:1126:3-1126:39)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread/bigshot_p.i:179:1-183:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread/bigshot_p.i:184:1-188:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread/bigshot_p.i:189:1-193:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread/bigshot_p.i:194:1-198:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread/bigshot_p.i:199:1-203:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 15
+  dead: 5 (5 in uncalled functions)
+  total lines: 20
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread/bigshot_p.i:20:73-20:74)
+[Warning][Race] Memory location v (race with conf. 110): (pthread/bigshot_p.i:1108:6-1108:8)
+  write with thread:[main, thread1@pthread/bigshot_p.i:1122:3-1122:37], region:{v} (conf. 110)  (exp: & v) (pthread/bigshot_p.i:1111:3-1111:30)
+  read with thread:[main, thread2@pthread/bigshot_p.i:1123:3-1123:37], region:{v} (conf. 110)  (exp: & v) (pthread/bigshot_p.i:1116:7-1116:8)
+  read with thread:[main, thread2@pthread/bigshot_p.i:1123:3-1123:37], region:{v} (conf. 110)  (exp: & v) (pthread/bigshot_p.i:1116:10-1116:30)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.298
+[Info] vars: 60, evals: 63
+
+[Info] |called|=0
+
+Memory statistics: total=79.35MB, max=8.77MB, minor=77.21MB, major=9.17MB, promoted=7.02MB
+    minor collections=38  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

@@ -1,0 +1,42 @@
+docker run --rm --platform linux/amd64 --name gb_4c5b5f734e --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-ext/45_monabsex1_vs.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] s, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, l, tmp, __x, __x, __x, __bsx, tmp, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Deadcode] Function '__bswap_16' is uncalled: 1 LLoC (pthread-ext/45_monabsex1_vs.i:79:1-83:1)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-ext/45_monabsex1_vs.i:84:1-88:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-ext/45_monabsex1_vs.i:89:15-93:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-ext/45_monabsex1_vs.i:94:1-98:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-ext/45_monabsex1_vs.i:99:1-103:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-ext/45_monabsex1_vs.i:104:1-108:1)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 719 (pthread-ext/45_monabsex1_vs.i:719-719)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 15
+  dead: 7 (6 in uncalled functions)
+  total lines: 22
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-ext/45_monabsex1_vs.i:15:73-15:74)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/45_monabsex1_vs.i:718:9-718:10)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.345
+[Info] vars: 79, evals: 130
+
+[Info] |called|=0
+
+Memory statistics: total=107.58MB, max=7.85MB, minor=105.51MB, major=8.44MB, promoted=6.37MB
+    minor collections=52  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

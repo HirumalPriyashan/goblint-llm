@@ -1,0 +1,78 @@
+docker run --rm --platform linux/amd64 --name gb_745c3c94aa --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint goblint-regression/09-regions_12-arraycollapse_rc.c
+
+[0;34m[Info] unrolling loop at goblint-regression/09-regions_12-arraycollapse_rc.c:49:3-53:3 with factor 10[0;0;00m
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] malloc wrapper: new[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, j, k, tmp___0, tmp___1, tmp___2, tmp___3, i, tmp, tmp___0, x, __x, __x, __x, __bsx, tmp, __bsx, tmp, __bsx, tmp, cond[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_12-arraycollapse_rc.c:31:12-31:30)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_12-arraycollapse_rc.c:32:3-32:20)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_12-arraycollapse_rc.c:31:12-31:30)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_12-arraycollapse_rc.c:32:3-32:20)
+[Warning][Unknown] unlocking mutex (mutex[def_exc:Unknown int([-31,31]); intervals:[-2147483647,2147483646]; enums:not {} ([-31,31]); congruences:ℤ]) which may not be held (goblint-regression/09-regions_12-arraycollapse_rc.c:44:3-44:34)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_12-arraycollapse_rc.c:68:3-68:20)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_12-arraycollapse_rc.c:68:3-68:20)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_12-arraycollapse_rc.c:69:3-69:27)
+[Warning][Unknown] unlocking mutex (mutex[def_exc:Unknown int([-31,31]); intervals:[-2147483647,2147483646]; enums:not {} ([-31,31]); congruences:ℤ]) which may not be held (goblint-regression/09-regions_12-arraycollapse_rc.c:70:3-70:34)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 38
+  dead: 0
+  total lines: 38
+[Warning][Race] Memory location (struct s).next (race with conf. 100):
+  write with thread:[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40], region:{slot.next} (conf. 100)  (exp: & list->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:32:3-32:20)
+  read with thread:[main], mhp:{created={[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40]}}, region:{slot.next} (conf. 100)  (exp: & (slot[j])->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:68:3-68:20)
+[Warning][Race] Memory location (alloc@sid:96@tid:[main]).next (race with conf. 100): (goblint-regression/09-regions_12-arraycollapse_rc.c:51:5-51:21)
+  write with thread:[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40], region:{slot.next} (conf. 100)  (exp: & list->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:32:3-32:20)
+  read with thread:[main], mhp:{created={[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40]}}, region:{slot.next} (conf. 100)  (exp: & (slot[j])->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:68:3-68:20)
+[Warning][Race] Memory location (alloc@sid:123@tid:[main]).next (race with conf. 100): (goblint-regression/09-regions_12-arraycollapse_rc.c:51:5-51:21)
+  write with thread:[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40], region:{slot.next} (conf. 100)  (exp: & list->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:32:3-32:20)
+  read with thread:[main], mhp:{created={[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40]}}, region:{slot.next} (conf. 100)  (exp: & (slot[j])->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:68:3-68:20)
+[Warning][Race] Memory location (alloc@sid:69@tid:[main]).next (race with conf. 100): (goblint-regression/09-regions_12-arraycollapse_rc.c:51:5-51:21)
+  write with thread:[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40], region:{slot.next} (conf. 100)  (exp: & list->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:32:3-32:20)
+  read with thread:[main], mhp:{created={[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40]}}, region:{slot.next} (conf. 100)  (exp: & (slot[j])->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:68:3-68:20)
+[Warning][Race] Memory location (alloc@sid:114@tid:[main]).next (race with conf. 100): (goblint-regression/09-regions_12-arraycollapse_rc.c:51:5-51:21)
+  write with thread:[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40], region:{slot.next} (conf. 100)  (exp: & list->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:32:3-32:20)
+  read with thread:[main], mhp:{created={[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40]}}, region:{slot.next} (conf. 100)  (exp: & (slot[j])->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:68:3-68:20)
+[Warning][Race] Memory location (alloc@sid:105@tid:[main]).next (race with conf. 100): (goblint-regression/09-regions_12-arraycollapse_rc.c:51:5-51:21)
+  write with thread:[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40], region:{slot.next} (conf. 100)  (exp: & list->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:32:3-32:20)
+  read with thread:[main], mhp:{created={[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40]}}, region:{slot.next} (conf. 100)  (exp: & (slot[j])->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:68:3-68:20)
+[Warning][Race] Memory location (alloc@sid:132@tid:[main]).next (race with conf. 100): (goblint-regression/09-regions_12-arraycollapse_rc.c:51:5-51:21)
+  write with thread:[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40], region:{slot.next} (conf. 100)  (exp: & list->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:32:3-32:20)
+  read with thread:[main], mhp:{created={[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40]}}, region:{slot.next} (conf. 100)  (exp: & (slot[j])->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:68:3-68:20)
+[Warning][Race] Memory location (alloc@sid:51@tid:[main]).next (race with conf. 100): (goblint-regression/09-regions_12-arraycollapse_rc.c:51:5-51:21)
+  write with thread:[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40], region:{slot.next} (conf. 100)  (exp: & list->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:32:3-32:20)
+  read with thread:[main], mhp:{created={[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40]}}, region:{slot.next} (conf. 100)  (exp: & (slot[j])->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:68:3-68:20)
+[Warning][Race] Memory location (alloc@sid:60@tid:[main]).next (race with conf. 100): (goblint-regression/09-regions_12-arraycollapse_rc.c:51:5-51:21)
+  write with thread:[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40], region:{slot.next} (conf. 100)  (exp: & list->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:32:3-32:20)
+  read with thread:[main], mhp:{created={[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40]}}, region:{slot.next} (conf. 100)  (exp: & (slot[j])->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:68:3-68:20)
+[Warning][Race] Memory location (alloc@sid:78@tid:[main]).next (race with conf. 100): (goblint-regression/09-regions_12-arraycollapse_rc.c:51:5-51:21)
+  write with thread:[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40], region:{slot.next} (conf. 100)  (exp: & list->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:32:3-32:20)
+  read with thread:[main], mhp:{created={[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40]}}, region:{slot.next} (conf. 100)  (exp: & (slot[j])->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:68:3-68:20)
+[Warning][Race] Memory location (alloc@sid:40@tid:[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40]).next (race with conf. 110): (goblint-regression/09-regions_12-arraycollapse_rc.c:43:3-43:28)
+  read with thread:[main], mhp:{created={[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40]}}, region:{slot.next} (conf. 100)  (exp: & (slot[j])->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:68:3-68:20)
+  write with thread:[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40], region:{slot.next} (conf. 110)  (exp: & node->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:33:3-33:20)
+[Warning][Race] Memory location (alloc@sid:87@tid:[main]).next (race with conf. 100): (goblint-regression/09-regions_12-arraycollapse_rc.c:51:5-51:21)
+  write with thread:[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40], region:{slot.next} (conf. 100)  (exp: & list->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:32:3-32:20)
+  read with thread:[main], mhp:{created={[main, t_fun@goblint-regression/09-regions_12-arraycollapse_rc.c:65:3-65:40]}}, region:{slot.next} (conf. 100)  (exp: & (slot[j])->next) (goblint-regression/09-regions_12-arraycollapse_rc.c:68:3-68:20)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 5
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.649
+[Info] vars: 750, evals: 705
+
+[Info] |called|=0
+
+Memory statistics: total=743.32MB, max=17.64MB, minor=741.01MB, major=18.65MB, promoted=16.34MB
+    minor collections=356  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

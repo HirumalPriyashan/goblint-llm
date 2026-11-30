@@ -1,0 +1,11 @@
+yml	input	expected	arch	loc	subdir
+pfscan/racy.yml	pfscan/racy.c	false	64bit	1269	pfscan
+pfscan/fixed.yml	pfscan/fixed.c	unknown	64bit	1269	pfscan
+ctrace/racy.yml	ctrace/racy.c	false	64bit	1372	ctrace
+ctrace/fixed.yml	ctrace/fixed.c	unknown	64bit	1372	ctrace
+aget/racy.yml	aget/racy.c	false	64bit	1261	aget
+aget/fixed.yml	aget/fixed.c	unknown	64bit	1263	aget
+knot/racy.yml	knot/racy.c	false	64bit	2195	knot
+knot/fixed.yml	knot/fixed.c	unknown	64bit	2195	knot
+smtprc/racy.yml	smtprc/racy.c	false	64bit	5723	smtprc
+smtprc/fixed.yml	smtprc/fixed.c	unknown	64bit	5727	smtprc

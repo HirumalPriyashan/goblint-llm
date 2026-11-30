@@ -1,0 +1,96 @@
+docker run --rm --platform linux/amd64 --name gb_d07d1ffb9d --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint goblint-regression/04-mutex_35-trylock_rc.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] end_time, counter, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, status, tmp, status, tmp___1, misses, status, spin, tmp___1, __x, __x, __x, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Imprecise] Invalidating expressions: (time_t *)((void *)0) (goblint-regression/04-mutex_35-trylock_rc.i:1839:3-1839:37)
+[Info][Imprecise] Invalidating expressions: & tmp (goblint-regression/04-mutex_35-trylock_rc.i:1839:3-1839:37)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/04-mutex_35-trylock_rc.i:1839:3-1839:37)
+[Info][Imprecise] Invalidating expressions: & status (goblint-regression/04-mutex_35-trylock_rc.i:1840:3-1840:89)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/04-mutex_35-trylock_rc.i:1808:7-1808:16)
+[Info][Imprecise] Invalidating expressions: & status (goblint-regression/04-mutex_35-trylock_rc.i:1804:5-1804:41)
+[Info][Imprecise] Invalidating expressions: & status (goblint-regression/04-mutex_35-trylock_rc.i:1809:5-1809:43)
+[Info][Imprecise] Invalidating expressions: & tmp___0 (goblint-regression/04-mutex_35-trylock_rc.i:1811:12-1811:120)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (goblint-regression/04-mutex_35-trylock_rc.i:1811:12-1811:120)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (goblint-regression/04-mutex_35-trylock_rc.i:1811:12-1811:120)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (goblint-regression/04-mutex_35-trylock_rc.i:1811:12-1811:120)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/04-mutex_35-trylock_rc.i:1811:12-1811:120)
+[Info][Imprecise] Invalidating expressions: (time_t *)((void *)0) (goblint-regression/04-mutex_35-trylock_rc.i:1803:10-1803:39)
+[Info][Imprecise] Invalidating expressions: & tmp___1 (goblint-regression/04-mutex_35-trylock_rc.i:1803:10-1803:39)
+[Info][Imprecise] Invalidating expressions: & tmp___0 (goblint-regression/04-mutex_35-trylock_rc.i:1842:10-1842:127)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (goblint-regression/04-mutex_35-trylock_rc.i:1842:10-1842:127)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (goblint-regression/04-mutex_35-trylock_rc.i:1842:10-1842:127)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (goblint-regression/04-mutex_35-trylock_rc.i:1842:10-1842:127)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/04-mutex_35-trylock_rc.i:1842:10-1842:127)
+[Info][Imprecise] Invalidating expressions: & status (goblint-regression/04-mutex_35-trylock_rc.i:1843:3-1843:89)
+[Info][Imprecise] Invalidating expressions: & status (goblint-regression/04-mutex_35-trylock_rc.i:1821:5-1821:44)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/04-mutex_35-trylock_rc.i:1830:7-1830:16)
+[Info][Imprecise] Invalidating expressions: & tmp (goblint-regression/04-mutex_35-trylock_rc.i:1824:14-1824:123)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (goblint-regression/04-mutex_35-trylock_rc.i:1824:14-1824:123)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (goblint-regression/04-mutex_35-trylock_rc.i:1824:14-1824:123)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (goblint-regression/04-mutex_35-trylock_rc.i:1824:14-1824:123)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/04-mutex_35-trylock_rc.i:1824:14-1824:123)
+[Info][Imprecise] Invalidating expressions: & status (goblint-regression/04-mutex_35-trylock_rc.i:1826:7-1826:45)
+[Info][Imprecise] Invalidating expressions: & tmp___0 (goblint-regression/04-mutex_35-trylock_rc.i:1828:14-1828:122)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (goblint-regression/04-mutex_35-trylock_rc.i:1828:14-1828:122)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (goblint-regression/04-mutex_35-trylock_rc.i:1828:14-1828:122)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (goblint-regression/04-mutex_35-trylock_rc.i:1828:14-1828:122)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/04-mutex_35-trylock_rc.i:1828:14-1828:122)
+[Info][Imprecise] Invalidating expressions: (time_t *)((void *)0) (goblint-regression/04-mutex_35-trylock_rc.i:1819:10-1819:39)
+[Info][Imprecise] Invalidating expressions: & tmp___1 (goblint-regression/04-mutex_35-trylock_rc.i:1819:10-1819:39)
+[Info][Imprecise] Invalidating expressions: & tmp___1 (goblint-regression/04-mutex_35-trylock_rc.i:1845:10-1845:127)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (goblint-regression/04-mutex_35-trylock_rc.i:1845:10-1845:127)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (goblint-regression/04-mutex_35-trylock_rc.i:1845:10-1845:127)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (goblint-regression/04-mutex_35-trylock_rc.i:1845:10-1845:127)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/04-mutex_35-trylock_rc.i:1845:10-1845:127)
+[Info][Imprecise] Invalidating expressions: & status (goblint-regression/04-mutex_35-trylock_rc.i:1846:3-1846:57)
+[Info][Imprecise] Invalidating expressions: & tmp___2 (goblint-regression/04-mutex_35-trylock_rc.i:1848:10-1848:125)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (goblint-regression/04-mutex_35-trylock_rc.i:1848:10-1848:125)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (goblint-regression/04-mutex_35-trylock_rc.i:1848:10-1848:125)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (goblint-regression/04-mutex_35-trylock_rc.i:1848:10-1848:125)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/04-mutex_35-trylock_rc.i:1848:10-1848:125)
+[Info][Imprecise] Invalidating expressions: & status (goblint-regression/04-mutex_35-trylock_rc.i:1849:3-1849:57)
+[Info][Imprecise] Invalidating expressions: & tmp___3 (goblint-regression/04-mutex_35-trylock_rc.i:1851:10-1851:125)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (goblint-regression/04-mutex_35-trylock_rc.i:1851:10-1851:125)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (goblint-regression/04-mutex_35-trylock_rc.i:1851:10-1851:125)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (goblint-regression/04-mutex_35-trylock_rc.i:1851:10-1851:125)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/04-mutex_35-trylock_rc.i:1851:10-1851:125)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (goblint-regression/04-mutex_35-trylock_rc.i:62:1-66:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (goblint-regression/04-mutex_35-trylock_rc.i:67:1-71:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (goblint-regression/04-mutex_35-trylock_rc.i:72:1-76:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (goblint-regression/04-mutex_35-trylock_rc.i:77:1-81:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (goblint-regression/04-mutex_35-trylock_rc.i:82:1-86:1)
+[Warning][Deadcode] Function 'counter_thread' has dead code:
+  on line 1806 (goblint-regression/04-mutex_35-trylock_rc.i:1806-1806)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 41
+  dead: 6 (5 in uncalled functions)
+  total lines: 47
+[Warning][Race] Memory location counter (race with conf. 110): (goblint-regression/04-mutex_35-trylock_rc.i:1798:6-1798:13)
+  write with thread:[main, counter_thread@goblint-regression/04-mutex_35-trylock_rc.i:1840:3-1840:89], lock:{mutex}, region:{counter} (conf. 110)  (exp: & counter) (goblint-regression/04-mutex_35-trylock_rc.i:1808:7-1808:16)
+  write with thread:[main, monitor_thread@goblint-regression/04-mutex_35-trylock_rc.i:1843:3-1843:89], region:{counter} (conf. 110)  (exp: & counter) (goblint-regression/04-mutex_35-trylock_rc.i:1830:7-1830:16)
+  read with thread:[main, counter_thread@goblint-regression/04-mutex_35-trylock_rc.i:1840:3-1840:89], lock:{mutex}, region:{counter} (conf. 110)  (exp: & counter) (goblint-regression/04-mutex_35-trylock_rc.i:1808:7-1808:16)
+  read with thread:[main, monitor_thread@goblint-regression/04-mutex_35-trylock_rc.i:1843:3-1843:89], region:{counter} (conf. 110)  (exp: & counter) (goblint-regression/04-mutex_35-trylock_rc.i:1830:7-1830:16)
+[Warning][Deadcode][CWE-570] condition 'status != 0' is always false (goblint-regression/04-mutex_35-trylock_rc.i:1805:9-1805:20)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 27
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.422
+[Info] vars: 123, evals: 473
+
+[Info] |called|=0
+
+Memory statistics: total=312.88MB, max=11.29MB, minor=310.54MB, major=12.84MB, promoted=10.50MB
+    minor collections=150  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

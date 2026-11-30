@@ -1,0 +1,55 @@
+\section{Introduction}
+\label{sec:intro}
+
+Multiple threads competing for the same resource, which is usually the same memory location, without proper
+synchronisation, is a common source of bugs. When one of them is a write operation, it can lead to a data race,
+which can cause unpredictable behaviour in the program such as crashes, lost updates, or corrupted data.
+What makes these data races particularly challenging is that they happen only in certain execution orders,
+making them hard to reproduce and debug. Detecting these data races is crucial for ensuring the correctness
+and reliability of concurrent programs. However, traditional static analysis tools often face challenges in
+accurately identifying races due to the complexity of concurrent execution and the limitations of their abstract
+domains.
+
+In recent advances of Large Language Models (LLMs), there has been a growing interest in leveraging
+their capabilities for various tasks, including code analysis. LLMs read code differently from traditional
+tools. They do not rely on abstract domains or fixpoint computations, but instead recognize idioms and
+patterns in code. This ability allows them to provide explanations in terms that developers can understand.
+However, previous studies have shown that while LLMs can detect races in small benchmarks comparably to some
+tools, they often struggle to identify the correct racing pairs~\cite{chen2023drbml}. While those studies
+compare LLMs with one another, in this work we aim to compare an LLM-based detector with a sound analyser on
+the \emph{same} programs, under the \emph{same} scoring, and investigate what it takes to make the LLM's
+answers trustworthy enough to matter.
+
+In this work we present \sys{}, a neuro-symbolic race detector, around one division of labour. The symbolic
+components state only what can be read reliably off the syntax: which functions run in which thread,
+which lines read or write a shared variable by name, and where locks, joins and atomic operations
+occur. They never decide whether two accesses are \emph{ordered}, because that needs lockset, alias and
+path reasoning. With the information from the symbolic components, the LLM does that reasoning.
+Its answer is then reviewed before it is accepted: code checks refute race claims that the program text
+contradicts, and a second LLM call judges the first answer, naming a missed race as a counterexample when it
+disputes a race-free verdict.
+
+We evaluate Goblint and \sys{} on SV-COMP~2026's no-data-race tasks, which have known answers, and on five
+real programs with one known race each. We score Goblint
+twice: as a \emph{verifier}, the way it competes, and as a \emph{bug finder}, where a race warning counts as
+``racy'', which is the fairer comparison with an LLM that always commits to an answer. We study six research questions: how the two
+compare (\RQ{1}), where each succeeds and the other fails (\RQ{2}), what each component of \sys{} adds
+(\RQ{3}), what \sys{} costs and how stable it is (\RQ{4}), whether a hybrid that runs Goblint first
+and \sys{} only where Goblint is undecided beats both (\RQ{5}), and whether each finds a known race in real
+programs (\RQ{6}).
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item The design and implementation of \sys{}: label-leak removal, Clang-based syntactic race facts, a
+  grounded evidence-demanding prompt, and a two-layer review (code checks plus an adversarial judge whose
+  counterexamples are themselves code-checked)
+  (Section~\ref{sec:approach}).
+\item A head-to-head comparison with Goblint on SV-COMP no-data-race tasks under SV-COMP scoring, in
+  both the verifier and bug-finder roles, with a per-task analysis of where each approach fails
+  (Section~\ref{sec:results}), and a check on five real programs with a known race
+  (Section~\ref{sec:realworld}).
+\item An ablation of the prompt components, the facts (in the prompt, for the judge, for the code checks)
+  and each review component, with the noise floor
+  measured by repeated runs, and a hybrid that targets Goblint's undecided tasks
+  (Sections~\ref{sec:rq3} and~\ref{sec:hybrid}).
+\end{itemize}

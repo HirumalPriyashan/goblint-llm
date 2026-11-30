@@ -1,0 +1,34 @@
+docker run --rm --platform linux/amd64 --name gb_e014e9092a --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint goblint-regression/36-apron_22-traces-write-centered-vs-meet-mutex_true_no-overflow.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] g, h, i___0, count, tmp, count, i___0, j, i___1, j___0, k, size, r, expression, b, a, tmp, tmp___0, x, tmp, x, y, z, tmp, tmp___0, tmp___1, cond, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Error][Assert] Assertion "0" will fail. (goblint-regression/36-apron_22-traces-write-centered-vs-meet-mutex_true_no-overflow.c:10:22-10:41)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/36-apron_22-traces-write-centered-vs-meet-mutex_true_no-overflow.c:78:10-78:15)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 47
+  dead: 0
+  total lines: 47
+[Warning][Deadcode][CWE-571] condition '(long long )a >= (-0x7FFFFFFF-1) - (long long )b' (possibly inserted by CIL) is always true (goblint-regression/36-apron_22-traces-write-centered-vs-meet-mutex_true_no-overflow.c:76:3-76:54)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.477
+[Info] vars: 369, evals: 639
+
+[Info] |called|=0
+
+Memory statistics: total=387.43MB, max=10.39MB, minor=385.38MB, major=11.03MB, promoted=8.98MB
+    minor collections=186  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

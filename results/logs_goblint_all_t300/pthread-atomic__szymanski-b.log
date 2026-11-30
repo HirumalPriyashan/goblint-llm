@@ -1,0 +1,61 @@
+docker run --rm --platform linux/amd64 --name gb_657e87ae39 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-atomic/szymanski-b.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] flag1, flag2, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 35
+  dead: 0
+  total lines: 35
+[Warning][Race] Memory location flag1 (race with conf. 110): (pthread-atomic/szymanski-b.i:674:5-674:14)
+  write with thread:[main, thr1@pthread-atomic/szymanski-b.i:710:3-710:34], region:{flag1} (conf. 110)  (exp: & flag1) (pthread-atomic/szymanski-b.i:677:3-677:12)
+  write with thread:[main, thr1@pthread-atomic/szymanski-b.i:710:3-710:34], region:{flag1} (conf. 110)  (exp: & flag1) (pthread-atomic/szymanski-b.i:679:3-679:12)
+  write with thread:[main, thr1@pthread-atomic/szymanski-b.i:710:3-710:34], region:{flag1} (conf. 110)  (exp: & flag1) (pthread-atomic/szymanski-b.i:681:5-681:14)
+  write with thread:[main, thr1@pthread-atomic/szymanski-b.i:710:3-710:34], region:{flag1} (conf. 110)  (exp: & flag1) (pthread-atomic/szymanski-b.i:684:3-684:12)
+  write with thread:[main, thr1@pthread-atomic/szymanski-b.i:710:3-710:34], region:{flag1} (conf. 110)  (exp: & flag1) (pthread-atomic/szymanski-b.i:689:3-689:12)
+  read with thread:[main, thr2@pthread-atomic/szymanski-b.i:711:3-711:34], region:{flag1} (conf. 110)  (exp: & flag1) (pthread-atomic/szymanski-b.i:694:10-694:20)
+  read with thread:[main, thr2@pthread-atomic/szymanski-b.i:711:3-711:34], region:{flag1} (conf. 110)  (exp: & flag1) (pthread-atomic/szymanski-b.i:696:7-696:17)
+  read with thread:[main, thr2@pthread-atomic/szymanski-b.i:711:3-711:34], region:{flag1} (conf. 110)  (exp: & flag1) (pthread-atomic/szymanski-b.i:698:12-698:22)
+  read with thread:[main, thr2@pthread-atomic/szymanski-b.i:711:3-711:34], region:{flag1} (conf. 110)  (exp: & flag1) (pthread-atomic/szymanski-b.i:701:10-701:20)
+  read with thread:[main, thr2@pthread-atomic/szymanski-b.i:711:3-711:34], region:{flag1} (conf. 110)  (exp: & flag1) (pthread-atomic/szymanski-b.i:704:10-704:34)
+  read with thread:[main, thr2@pthread-atomic/szymanski-b.i:711:3-711:34], region:{flag1} (conf. 110)  (exp: & flag1) (pthread-atomic/szymanski-b.i:704:10-704:34)
+[Warning][Race] Memory location flag2 (race with conf. 110): (pthread-atomic/szymanski-b.i:674:16-674:25)
+  write with thread:[main, thr2@pthread-atomic/szymanski-b.i:711:3-711:34], region:{flag2} (conf. 110)  (exp: & flag2) (pthread-atomic/szymanski-b.i:693:3-693:12)
+  write with thread:[main, thr2@pthread-atomic/szymanski-b.i:711:3-711:34], region:{flag2} (conf. 110)  (exp: & flag2) (pthread-atomic/szymanski-b.i:695:3-695:12)
+  write with thread:[main, thr2@pthread-atomic/szymanski-b.i:711:3-711:34], region:{flag2} (conf. 110)  (exp: & flag2) (pthread-atomic/szymanski-b.i:697:5-697:14)
+  write with thread:[main, thr2@pthread-atomic/szymanski-b.i:711:3-711:34], region:{flag2} (conf. 110)  (exp: & flag2) (pthread-atomic/szymanski-b.i:700:3-700:12)
+  write with thread:[main, thr2@pthread-atomic/szymanski-b.i:711:3-711:34], region:{flag2} (conf. 110)  (exp: & flag2) (pthread-atomic/szymanski-b.i:705:3-705:12)
+  read with thread:[main, thr1@pthread-atomic/szymanski-b.i:710:3-710:34], region:{flag2} (conf. 110)  (exp: & flag2) (pthread-atomic/szymanski-b.i:678:10-678:20)
+  read with thread:[main, thr1@pthread-atomic/szymanski-b.i:710:3-710:34], region:{flag2} (conf. 110)  (exp: & flag2) (pthread-atomic/szymanski-b.i:680:7-680:17)
+  read with thread:[main, thr1@pthread-atomic/szymanski-b.i:710:3-710:34], region:{flag2} (conf. 110)  (exp: & flag2) (pthread-atomic/szymanski-b.i:682:12-682:22)
+  read with thread:[main, thr1@pthread-atomic/szymanski-b.i:710:3-710:34], region:{flag2} (conf. 110)  (exp: & flag2) (pthread-atomic/szymanski-b.i:685:10-685:20)
+  read with thread:[main, thr1@pthread-atomic/szymanski-b.i:710:3-710:34], region:{flag2} (conf. 110)  (exp: & flag2) (pthread-atomic/szymanski-b.i:688:10-688:34)
+  read with thread:[main, thr1@pthread-atomic/szymanski-b.i:710:3-710:34], region:{flag2} (conf. 110)  (exp: & flag2) (pthread-atomic/szymanski-b.i:688:10-688:34)
+[Warning][Race] Memory location x (race with conf. 110): (pthread-atomic/szymanski-b.i:675:5-675:6)
+  write with thread:[main, thr1@pthread-atomic/szymanski-b.i:710:3-710:34], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/szymanski-b.i:686:3-686:8)
+  write with thread:[main, thr2@pthread-atomic/szymanski-b.i:711:3-711:34], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/szymanski-b.i:702:3-702:8)
+  read with thread:[main, thr1@pthread-atomic/szymanski-b.i:710:3-710:34], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/szymanski-b.i:687:7-687:14)
+  read with thread:[main, thr2@pthread-atomic/szymanski-b.i:711:3-711:34], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/szymanski-b.i:703:7-703:14)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-atomic/szymanski-b.i:12:73-12:74)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 8
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.346
+[Info] vars: 93, evals: 218
+
+[Info] |called|=0
+
+Memory statistics: total=175.41MB, max=7.85MB, minor=173.34MB, major=9.00MB, promoted=6.93MB
+    minor collections=84  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

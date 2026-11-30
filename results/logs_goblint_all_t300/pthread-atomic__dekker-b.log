@@ -1,0 +1,59 @@
+docker run --rm --platform linux/amd64 --name gb_7edc3230d5 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-atomic/dekker-b.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] turn, x, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, tmp, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 35
+  dead: 0
+  total lines: 35
+[Warning][Race] Memory location flag1 (race with conf. 110): (pthread-atomic/dekker-b.i:689:5-689:14)
+  write with thread:[main, thr1@pthread-atomic/dekker-b.i:725:3-725:34], region:{flag1} (conf. 110)  (exp: & flag1) (pthread-atomic/dekker-b.i:693:3-693:12)
+  write with thread:[main, thr1@pthread-atomic/dekker-b.i:725:3-725:34], region:{flag1} (conf. 110)  (exp: & flag1) (pthread-atomic/dekker-b.i:696:7-696:16)
+  write with thread:[main, thr1@pthread-atomic/dekker-b.i:725:3-725:34], region:{flag1} (conf. 110)  (exp: & flag1) (pthread-atomic/dekker-b.i:698:7-698:16)
+  write with thread:[main, thr1@pthread-atomic/dekker-b.i:725:3-725:34], region:{flag1} (conf. 110)  (exp: & flag1) (pthread-atomic/dekker-b.i:704:3-704:12)
+  read with thread:[main, thr2@pthread-atomic/dekker-b.i:726:3-726:34], region:{flag1} (conf. 110)  (exp: & flag1) (pthread-atomic/dekker-b.i:709:10-709:20)
+[Warning][Race] Memory location turn (race with conf. 110): (pthread-atomic/dekker-b.i:690:5-690:9)
+  write with thread:[main, thr1@pthread-atomic/dekker-b.i:725:3-725:34], region:{turn} (conf. 110)  (exp: & turn) (pthread-atomic/dekker-b.i:703:3-703:11)
+  write with thread:[main, thr2@pthread-atomic/dekker-b.i:726:3-726:34], region:{turn} (conf. 110)  (exp: & turn) (pthread-atomic/dekker-b.i:718:3-718:11)
+  read with thread:[main, thr1@pthread-atomic/dekker-b.i:725:3-725:34], region:{turn} (conf. 110)  (exp: & turn) (pthread-atomic/dekker-b.i:695:9-695:18)
+  read with thread:[main, thr1@pthread-atomic/dekker-b.i:725:3-725:34], region:{turn} (conf. 110)  (exp: & turn) (pthread-atomic/dekker-b.i:697:14-697:23)
+  read with thread:[main, thr2@pthread-atomic/dekker-b.i:726:3-726:34], region:{turn} (conf. 110)  (exp: & turn) (pthread-atomic/dekker-b.i:710:9-710:18)
+  read with thread:[main, thr2@pthread-atomic/dekker-b.i:726:3-726:34], region:{turn} (conf. 110)  (exp: & turn) (pthread-atomic/dekker-b.i:712:14-712:23)
+[Warning][Deadcode][CWE-570] condition '! cond' is always false (pthread-atomic/dekker-b.i:3:6-3:11)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-atomic/dekker-b.i:16:73-16:74)
+[Warning][Race] Memory location flag2 (race with conf. 110): (pthread-atomic/dekker-b.i:689:16-689:25)
+  write with thread:[main, thr2@pthread-atomic/dekker-b.i:726:3-726:34], region:{flag2} (conf. 110)  (exp: & flag2) (pthread-atomic/dekker-b.i:708:3-708:12)
+  write with thread:[main, thr2@pthread-atomic/dekker-b.i:726:3-726:34], region:{flag2} (conf. 110)  (exp: & flag2) (pthread-atomic/dekker-b.i:711:7-711:16)
+  write with thread:[main, thr2@pthread-atomic/dekker-b.i:726:3-726:34], region:{flag2} (conf. 110)  (exp: & flag2) (pthread-atomic/dekker-b.i:713:7-713:16)
+  write with thread:[main, thr2@pthread-atomic/dekker-b.i:726:3-726:34], region:{flag2} (conf. 110)  (exp: & flag2) (pthread-atomic/dekker-b.i:719:3-719:12)
+  read with thread:[main, thr1@pthread-atomic/dekker-b.i:725:3-725:34], region:{flag2} (conf. 110)  (exp: & flag2) (pthread-atomic/dekker-b.i:694:10-694:20)
+[Warning][Deadcode][CWE-571] condition '0 <= turn' is always true (pthread-atomic/dekker-b.i:724:3-724:42)
+[Warning][Deadcode][CWE-571] condition 'turn <= 1' (possibly inserted by CIL) is always true (pthread-atomic/dekker-b.i:724:3-724:42)
+[Warning][Race] Memory location x (race with conf. 110): (pthread-atomic/dekker-b.i:691:5-691:6)
+  write with thread:[main, thr1@pthread-atomic/dekker-b.i:725:3-725:34], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/dekker-b.i:701:3-701:8)
+  write with thread:[main, thr2@pthread-atomic/dekker-b.i:726:3-726:34], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/dekker-b.i:716:3-716:8)
+  read with thread:[main, thr1@pthread-atomic/dekker-b.i:725:3-725:34], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/dekker-b.i:702:7-702:14)
+  read with thread:[main, thr2@pthread-atomic/dekker-b.i:726:3-726:34], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/dekker-b.i:717:7-717:14)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 4
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.355
+[Info] vars: 98, evals: 169
+
+[Info] |called|=0
+
+Memory statistics: total=126.01MB, max=7.85MB, minor=123.94MB, major=8.71MB, promoted=6.65MB
+    minor collections=61  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

@@ -1,0 +1,37 @@
+docker run --rm --platform linux/amd64 --name gb_229f3c9e7e --memory=8g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint goblint-regression/04-mutex_03-munge_rc.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] myglobal, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/04-mutex_03-munge_rc.c:17:3-17:22)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 13
+  dead: 0
+  total lines: 13
+[Warning][Race] Memory location myglobal (race with conf. 110): (goblint-regression/04-mutex_03-munge_rc.c:11:5-11:13)
+  write with thread:[main, t_fun@goblint-regression/04-mutex_03-munge_rc.c:29:3-29:40], lock:{mutex2}, region:{myglobal} (conf. 110)  (exp: & myglobal) (goblint-regression/04-mutex_03-munge_rc.c:17:3-17:22)
+  write with thread:[main], lock:{mutex1}, mhp:{created={[main, t_fun@goblint-regression/04-mutex_03-munge_rc.c:29:3-29:40]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (goblint-regression/04-mutex_03-munge_rc.c:17:3-17:22)
+  read with thread:[main, t_fun@goblint-regression/04-mutex_03-munge_rc.c:29:3-29:40], lock:{mutex2}, region:{myglobal} (conf. 110)  (exp: & myglobal) (goblint-regression/04-mutex_03-munge_rc.c:17:3-17:22)
+  read with thread:[main], lock:{mutex1}, mhp:{created={[main, t_fun@goblint-regression/04-mutex_03-munge_rc.c:29:3-29:40]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (goblint-regression/04-mutex_03-munge_rc.c:17:3-17:22)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.635
+[Info] vars: 46, evals: 84
+
+[Info] |called|=0
+
+Memory statistics: total=84.86MB, max=7.85MB, minor=82.72MB, major=8.79MB, promoted=6.66MB
+    minor collections=41  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

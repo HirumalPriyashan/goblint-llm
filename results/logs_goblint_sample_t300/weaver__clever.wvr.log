@@ -1,0 +1,41 @@
+docker run --rm --platform linux/amd64 --name gb_125779cdca --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint weaver/clever.wvr.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i1, i2, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, tmp, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-191] Unsigned integer underflow in arithmethic conversion (weaver/clever.wvr.c:72:3-72:69)
+[Warning][Integer > Overflow][CWE-191] Unsigned integer underflow in arithmethic conversion (weaver/clever.wvr.c:72:3-72:69)
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in + (weaver/clever.wvr.c:42:7-42:11)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/clever.wvr.c:41:24-41:30)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/clever.wvr.c:44:5-44:9)
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in + (weaver/clever.wvr.c:52:5-52:16)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/clever.wvr.c:53:5-53:9)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 83 (weaver/clever.wvr.c:83-83)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 33
+  dead: 1
+  total lines: 34
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 3
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.309
+[Info] vars: 135, evals: 178
+
+[Info] |called|=0
+
+Memory statistics: total=136.52MB, max=7.06MB, minor=134.55MB, major=7.96MB, promoted=5.98MB
+    minor collections=66  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

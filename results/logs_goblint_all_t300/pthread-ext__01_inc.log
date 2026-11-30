@@ -1,0 +1,52 @@
+docker run --rm --platform linux/amd64 --name gb_cff0a3590f --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-ext/01_inc.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] value, m, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, v, __x, __x, __x, __bsx, tmp, __bsx, tmp, __bsx, tmp, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in + (pthread-ext/01_inc.i:723:3-723:16)
+[Warning][Deadcode] Function '__bswap_16' is uncalled: 1 LLoC (pthread-ext/01_inc.i:82:1-86:1)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-ext/01_inc.i:87:1-91:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-ext/01_inc.i:92:15-96:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-ext/01_inc.i:97:1-101:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-ext/01_inc.i:102:1-106:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-ext/01_inc.i:107:1-111:1)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 734 (pthread-ext/01_inc.i:734-734)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 27
+  dead: 7 (6 in uncalled functions)
+  total lines: 34
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-ext/01_inc.i:16:73-16:74)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/01_inc.i:733:8-733:9)
+[Warning][Race] Memory location value (race with conf. 110): (pthread-ext/01_inc.i:704:19-704:24)
+  write with region:{value} (conf. 110)  (exp: & value) (pthread-ext/01_inc.i:723:3-723:16)
+  write with thread:[main, thr1@pthread-ext/01_inc.i:733:13-733:43], region:{value} (conf. 110)  (exp: & value) (pthread-ext/01_inc.i:723:3-723:16)
+  read with region:{value} (conf. 110)  (exp: & value) (pthread-ext/01_inc.i:718:5-718:18)
+  read with thread:[main, thr1@pthread-ext/01_inc.i:733:13-733:43], region:{value} (conf. 110)  (exp: & value) (pthread-ext/01_inc.i:718:5-718:18)
+  read with region:{value} (conf. 110)  (exp: & value) (pthread-ext/01_inc.i:722:3-722:12)
+  read with thread:[main, thr1@pthread-ext/01_inc.i:733:13-733:43], region:{value} (conf. 110)  (exp: & value) (pthread-ext/01_inc.i:722:3-722:12)
+  read with lock:{[__VERIFIER_atomic]}, region:{value} (conf. 110)  (exp: & value) (pthread-ext/01_inc.i:726:14-726:26)
+  read with thread:[main, thr1@pthread-ext/01_inc.i:733:13-733:43], lock:{[__VERIFIER_atomic]}, region:{value} (conf. 110)  (exp: & value) (pthread-ext/01_inc.i:726:14-726:26)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.481
+[Info] vars: 150, evals: 277
+
+[Info] |called|=0
+
+Memory statistics: total=224.28MB, max=9.03MB, minor=222.21MB, major=9.48MB, promoted=7.41MB
+    minor collections=107  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

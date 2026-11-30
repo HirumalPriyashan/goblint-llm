@@ -1,0 +1,77 @@
+docker run --rm --platform linux/amd64 --name gb_860f6c8df2 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-lit/qw2004_variant.i
+
+[0;34m[Info] unrolling loop at pthread-lit/qw2004_variant.i:744:5-746:5 with factor 10[0;0;00m
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] pendingIo, stoppingFlag, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, status, cond, cond, __x, __x, __x, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (pthread-lit/qw2004_variant.i:714:5-714:16)
+[Warning][Integer > Overflow][CWE-190][CWE-191] Unsigned integer overflow and underflow in internal cast (pthread-lit/qw2004_variant.i:687:1-687:1)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-lit/qw2004_variant.i:707:2-707:27)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-lit/qw2004_variant.i:55:1-59:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-lit/qw2004_variant.i:60:1-64:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-lit/qw2004_variant.i:65:1-69:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-lit/qw2004_variant.i:70:1-74:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-lit/qw2004_variant.i:75:1-79:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 44
+  dead: 5 (5 in uncalled functions)
+  total lines: 49
+[Warning][Race] Memory location stoppingFlag (race with conf. 110): (pthread-lit/qw2004_variant.i:697:14-697:26)
+  write with thread:[main, BCSP_PnpStop@pthread-lit/qw2004_variant.i:743:5-743:43], region:{stoppingFlag} (conf. 110)  (exp: & stoppingFlag) (pthread-lit/qw2004_variant.i:730:5-730:21)
+  read with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], lock:{[__VERIFIER_atomic]}, region:{stoppingFlag} (conf. 110)  (exp: & stoppingFlag) (pthread-lit/qw2004_variant.i:703:9-703:21)
+  read with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], lock:{[__VERIFIER_atomic]}, region:{stoppingFlag} (conf. 110)  (exp: & stoppingFlag) (pthread-lit/qw2004_variant.i:703:9-703:21)
+  read with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], lock:{[__VERIFIER_atomic]}, region:{stoppingFlag} (conf. 110)  (exp: & stoppingFlag) (pthread-lit/qw2004_variant.i:703:9-703:21)
+  read with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], lock:{[__VERIFIER_atomic]}, region:{stoppingFlag} (conf. 110)  (exp: & stoppingFlag) (pthread-lit/qw2004_variant.i:703:9-703:21)
+  read with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], lock:{[__VERIFIER_atomic]}, region:{stoppingFlag} (conf. 110)  (exp: & stoppingFlag) (pthread-lit/qw2004_variant.i:703:9-703:21)
+  read with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], lock:{[__VERIFIER_atomic]}, region:{stoppingFlag} (conf. 110)  (exp: & stoppingFlag) (pthread-lit/qw2004_variant.i:703:9-703:21)
+  read with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], lock:{[__VERIFIER_atomic]}, region:{stoppingFlag} (conf. 110)  (exp: & stoppingFlag) (pthread-lit/qw2004_variant.i:703:9-703:21)
+  read with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], lock:{[__VERIFIER_atomic]}, region:{stoppingFlag} (conf. 110)  (exp: & stoppingFlag) (pthread-lit/qw2004_variant.i:703:9-703:21)
+  read with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], lock:{[__VERIFIER_atomic]}, region:{stoppingFlag} (conf. 110)  (exp: & stoppingFlag) (pthread-lit/qw2004_variant.i:703:9-703:21)
+  read with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], lock:{[__VERIFIER_atomic]}, region:{stoppingFlag} (conf. 110)  (exp: & stoppingFlag) (pthread-lit/qw2004_variant.i:703:9-703:21)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-lit/qw2004_variant.i:683:73-683:74)
+[Warning][Race] Memory location stopped (race with conf. 110): (pthread-lit/qw2004_variant.i:700:14-700:21)
+  write with thread:[main, BCSP_PnpStop@pthread-lit/qw2004_variant.i:743:5-743:43], region:{stopped} (conf. 110)  (exp: & stopped) (pthread-lit/qw2004_variant.i:733:5-733:16)
+  read with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], region:{stopped} (conf. 110)  (exp: & stopped) (pthread-lit/qw2004_variant.i:724:2-724:29)
+  read with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], region:{stopped} (conf. 110)  (exp: & stopped) (pthread-lit/qw2004_variant.i:724:2-724:29)
+  read with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], region:{stopped} (conf. 110)  (exp: & stopped) (pthread-lit/qw2004_variant.i:724:2-724:29)
+  read with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], region:{stopped} (conf. 110)  (exp: & stopped) (pthread-lit/qw2004_variant.i:724:2-724:29)
+  read with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], region:{stopped} (conf. 110)  (exp: & stopped) (pthread-lit/qw2004_variant.i:724:2-724:29)
+  read with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], region:{stopped} (conf. 110)  (exp: & stopped) (pthread-lit/qw2004_variant.i:724:2-724:29)
+  read with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], region:{stopped} (conf. 110)  (exp: & stopped) (pthread-lit/qw2004_variant.i:724:2-724:29)
+  read with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], region:{stopped} (conf. 110)  (exp: & stopped) (pthread-lit/qw2004_variant.i:724:2-724:29)
+  read with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], region:{stopped} (conf. 110)  (exp: & stopped) (pthread-lit/qw2004_variant.i:724:2-724:29)
+  read with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], region:{stopped} (conf. 110)  (exp: & stopped) (pthread-lit/qw2004_variant.i:724:2-724:29)
+[Warning][Race] Memory location stoppingEvent (race with conf. 110): (pthread-lit/qw2004_variant.i:699:14-699:27)
+  write with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], lock:{[__VERIFIER_atomic]}, region:{stoppingEvent} (conf. 110)  (exp: & stoppingEvent) (pthread-lit/qw2004_variant.i:716:2-716:19)
+  write with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], lock:{[__VERIFIER_atomic]}, region:{stoppingEvent} (conf. 110)  (exp: & stoppingEvent) (pthread-lit/qw2004_variant.i:716:2-716:19)
+  write with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], lock:{[__VERIFIER_atomic]}, region:{stoppingEvent} (conf. 110)  (exp: & stoppingEvent) (pthread-lit/qw2004_variant.i:716:2-716:19)
+  write with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], lock:{[__VERIFIER_atomic]}, region:{stoppingEvent} (conf. 110)  (exp: & stoppingEvent) (pthread-lit/qw2004_variant.i:716:2-716:19)
+  write with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], lock:{[__VERIFIER_atomic]}, region:{stoppingEvent} (conf. 110)  (exp: & stoppingEvent) (pthread-lit/qw2004_variant.i:716:2-716:19)
+  write with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], lock:{[__VERIFIER_atomic]}, region:{stoppingEvent} (conf. 110)  (exp: & stoppingEvent) (pthread-lit/qw2004_variant.i:716:2-716:19)
+  write with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], lock:{[__VERIFIER_atomic]}, region:{stoppingEvent} (conf. 110)  (exp: & stoppingEvent) (pthread-lit/qw2004_variant.i:716:2-716:19)
+  write with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], lock:{[__VERIFIER_atomic]}, region:{stoppingEvent} (conf. 110)  (exp: & stoppingEvent) (pthread-lit/qw2004_variant.i:716:2-716:19)
+  write with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], lock:{[__VERIFIER_atomic]}, region:{stoppingEvent} (conf. 110)  (exp: & stoppingEvent) (pthread-lit/qw2004_variant.i:716:2-716:19)
+  write with thread:[main, BCSP_PnpAdd@pthread-lit/qw2004_variant.i:745:2-745:39], lock:{[__VERIFIER_atomic]}, region:{stoppingEvent} (conf. 110)  (exp: & stoppingEvent) (pthread-lit/qw2004_variant.i:716:2-716:19)
+  read with thread:[main, BCSP_PnpStop@pthread-lit/qw2004_variant.i:743:5-743:43], region:{stoppingEvent} (conf. 110)  (exp: & stoppingEvent) (pthread-lit/qw2004_variant.i:732:5-732:39)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 1
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.548
+[Info] vars: 520, evals: 1040
+
+[Info] |called|=0
+
+Memory statistics: total=692.10MB, max=11.95MB, minor=689.97MB, major=14.35MB, promoted=12.23MB
+    minor collections=332  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

@@ -1,0 +1,80 @@
+docker run --rm --platform linux/amd64 --name gb_bf4dcc2acc --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-ext/41_FreeBSD_abd_kbd_sliced.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] MTX, buf, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, tmp, tmp___0, wait, __x, __x, __x, __bsx, tmp, __bsx, tmp, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:72:1-76:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:77:1-81:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:82:1-86:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:87:1-91:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:92:1-96:1)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 744 (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:744-744)
+[Warning][Deadcode] Function 'thr1' has dead code:
+  on line 739 (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:739-739)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 47
+  dead: 7 (5 in uncalled functions)
+  total lines: 54
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:724:9-724:10)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:732:19-732:20)
+[Warning][Race] Memory location COND (race with conf. 110): (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:690:7-690:15)
+  write with region:{COND} (conf. 110)  (exp: & COND) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:705:2-705:10)
+  write with thread:[main, thr1@pthread-ext/41_FreeBSD_abd_kbd_sliced.i:743:12-743:42], region:{COND} (conf. 110)  (exp: & COND) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:705:2-705:10)
+  write with region:{COND} (conf. 110)  (exp: & COND) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:713:5-713:13)
+  write with thread:[main, thr1@pthread-ext/41_FreeBSD_abd_kbd_sliced.i:743:12-743:42], region:{COND} (conf. 110)  (exp: & COND) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:713:5-713:13)
+  read with region:{COND} (conf. 110)  (exp: & COND) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:713:44-713:69)
+  read with thread:[main, thr1@pthread-ext/41_FreeBSD_abd_kbd_sliced.i:743:12-743:42], region:{COND} (conf. 110)  (exp: & COND) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:713:44-713:69)
+  read with region:{COND} (conf. 110)  (exp: & COND) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:714:8-714:15)
+  read with thread:[main, thr1@pthread-ext/41_FreeBSD_abd_kbd_sliced.i:743:12-743:42], region:{COND} (conf. 110)  (exp: & COND) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:714:8-714:15)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:743:9-743:10)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:17:73-17:74)
+[Warning][Race] Memory location MTX (race with conf. 110): (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:689:16-689:24)
+  write with lock:{[__VERIFIER_atomic]}, region:{MTX} (conf. 110)  (exp: & MTX) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:695:2-695:9)
+  write with thread:[main, thr1@pthread-ext/41_FreeBSD_abd_kbd_sliced.i:743:12-743:42], lock:{[__VERIFIER_atomic]}, region:{MTX} (conf. 110)  (exp: & MTX) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:695:2-695:9)
+  write with lock:{[__VERIFIER_atomic]}, region:{MTX} (conf. 110)  (exp: & MTX) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:700:2-700:9)
+  write with thread:[main, thr1@pthread-ext/41_FreeBSD_abd_kbd_sliced.i:743:12-743:42], lock:{[__VERIFIER_atomic]}, region:{MTX} (conf. 110)  (exp: & MTX) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:700:2-700:9)
+  read with region:{MTX} (conf. 110)  (exp: & MTX) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:703:35-703:44)
+  read with thread:[main, thr1@pthread-ext/41_FreeBSD_abd_kbd_sliced.i:743:12-743:42], region:{MTX} (conf. 110)  (exp: & MTX) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:703:35-703:44)
+  read with region:{MTX} (conf. 110)  (exp: & MTX) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:708:35-708:44)
+  read with thread:[main, thr1@pthread-ext/41_FreeBSD_abd_kbd_sliced.i:743:12-743:42], region:{MTX} (conf. 110)  (exp: & MTX) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:708:35-708:44)
+  read with region:{MTX} (conf. 110)  (exp: & MTX) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:711:35-711:44)
+  read with thread:[main, thr1@pthread-ext/41_FreeBSD_abd_kbd_sliced.i:743:12-743:42], region:{MTX} (conf. 110)  (exp: & MTX) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:711:35-711:44)
+  read with region:{MTX} (conf. 110)  (exp: & MTX) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:720:35-720:44)
+  read with thread:[main, thr1@pthread-ext/41_FreeBSD_abd_kbd_sliced.i:743:12-743:42], region:{MTX} (conf. 110)  (exp: & MTX) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:720:35-720:44)
+  read with region:{MTX} (conf. 110)  (exp: & MTX) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:733:42-733:51)
+  read with thread:[main, thr1@pthread-ext/41_FreeBSD_abd_kbd_sliced.i:743:12-743:42], region:{MTX} (conf. 110)  (exp: & MTX) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:733:42-733:51)
+[Warning][Race] Memory location buf (race with conf. 110): (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:691:7-691:14)
+  write with region:{buf} (conf. 110)  (exp: & buf) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:721:2-721:9)
+  write with thread:[main, thr1@pthread-ext/41_FreeBSD_abd_kbd_sliced.i:743:12-743:42], region:{buf} (conf. 110)  (exp: & buf) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:721:2-721:9)
+  write with region:{buf} (conf. 110)  (exp: & buf) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:734:9-734:19)
+  write with thread:[main, thr1@pthread-ext/41_FreeBSD_abd_kbd_sliced.i:743:12-743:42], region:{buf} (conf. 110)  (exp: & buf) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:734:9-734:19)
+  read with region:{buf} (conf. 110)  (exp: & buf) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:712:6-712:18)
+  read with thread:[main, thr1@pthread-ext/41_FreeBSD_abd_kbd_sliced.i:743:12-743:42], region:{buf} (conf. 110)  (exp: & buf) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:712:6-712:18)
+  read with region:{buf} (conf. 110)  (exp: & buf) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:715:6-715:10)
+  read with thread:[main, thr1@pthread-ext/41_FreeBSD_abd_kbd_sliced.i:743:12-743:42], region:{buf} (conf. 110)  (exp: & buf) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:715:6-715:10)
+  read with region:{buf} (conf. 110)  (exp: & buf) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:734:9-734:19)
+  read with thread:[main, thr1@pthread-ext/41_FreeBSD_abd_kbd_sliced.i:743:12-743:42], region:{buf} (conf. 110)  (exp: & buf) (pthread-ext/41_FreeBSD_abd_kbd_sliced.i:734:9-734:19)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 2
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.550
+[Info] vars: 744, evals: 1047
+
+[Info] |called|=0
+
+Memory statistics: total=665.67MB, max=11.95MB, minor=663.54MB, major=14.12MB, promoted=11.99MB
+    minor collections=319  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

@@ -1,0 +1,44 @@
+docker run --rm --platform linux/amd64 --name gb_225299ed01 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint weaver/chl-nzb-file-subst.wvr.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] result_15, result_18, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, b, a, tmp, tmp___0, size, i, tmp, tmp, tmp___0, tmp___1, tmp___2, tmp___3, tmp___4, tmp___5, tmp___6, tmp, tmp___0, tmp___1, tmp___2, tmp___3, tmp___4, tmp___5, tmp___6, tmp, tmp___0, tmp___1, tmp___2, tmp___3, tmp___4, tmp___5, tmp___6, cond[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in + (weaver/chl-nzb-file-subst.wvr.c:58:7-58:95)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/chl-nzb-file-subst.wvr.c:60:7-60:87)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/chl-nzb-file-subst.wvr.c:62:7-62:13)
+[Warning][Integer > Overflow][CWE-190][CWE-191] Signed integer overflow and underflow in binary - (weaver/chl-nzb-file-subst.wvr.c:183:10-183:15)
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in + (weaver/chl-nzb-file-subst.wvr.c:85:7-85:95)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/chl-nzb-file-subst.wvr.c:87:7-87:88)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/chl-nzb-file-subst.wvr.c:89:7-89:13)
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in + (weaver/chl-nzb-file-subst.wvr.c:112:7-112:95)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/chl-nzb-file-subst.wvr.c:114:7-114:88)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/chl-nzb-file-subst.wvr.c:116:7-116:13)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 166 (weaver/chl-nzb-file-subst.wvr.c:166-166)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 104
+  dead: 1
+  total lines: 105
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 31
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.941
+[Info] vars: 842, evals: 1685
+
+[Info] |called|=0
+
+Memory statistics: total=1698.09MB, max=14.21MB, minor=1696.01MB, major=20.33MB, promoted=18.24MB
+    minor collections=812  major collections=7 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

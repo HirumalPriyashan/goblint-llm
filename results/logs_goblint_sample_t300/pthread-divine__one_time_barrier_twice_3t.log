@@ -1,0 +1,168 @@
+docker run --rm --platform linux/amd64 --name gb_4c63adcbd2 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-divine/one_time_barrier_twice_3t.i
+
+[0;34m[Info] unrolling loop at pthread-divine/one_time_barrier_twice_3t.i:739:5-742:5 with factor 3[0;0;00m
+[0;34m[Info] unrolling loop at pthread-divine/one_time_barrier_twice_3t.i:745:5-748:5 with factor 3[0;0;00m
+[0;34m[Info] unrolling loop at pthread-divine/one_time_barrier_twice_3t.i:756:5-760:5 with factor 3[0;0;00m
+[0;34m[Info] unrolling loop at pthread-divine/one_time_barrier_twice_3t.i:763:5-765:5 with factor 3[0;0;00m
+[0;34m[Info] unrolling loop at pthread-divine/one_time_barrier_twice_3t.i:772:5-776:5 with factor 3[0;0;00m
+[0;34m[Info] unrolling loop at pthread-divine/one_time_barrier_twice_3t.i:780:5-781:73 with factor 2[0;0;00m
+[0;34m[Info] unrolling loop at pthread-divine/one_time_barrier_twice_3t.i:783:5-784:49 with factor 2[0;0;00m
+[0;34m[Info] unrolling loop at pthread-divine/one_time_barrier_twice_3t.i:786:5-789:5 with factor 3[0;0;00m
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, i___2, i___0, i___1, sig, sig, i, i___0, i___1, i___2, tid, thread_count, __x, __x, __x, __bsx, tmp, __bsx, tmp, __bsx, tmp[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Imprecise] Invalidating expressions: (pthread_cond_t * __restrict  )(& b->sig) (pthread-divine/one_time_barrier_twice_3t.i:708:5-708:46)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-divine/one_time_barrier_twice_3t.i:717:5-717:14)
+[Warning][Deadcode] Function '__bswap_16' is uncalled: 1 LLoC (pthread-divine/one_time_barrier_twice_3t.i:63:1-67:1)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-divine/one_time_barrier_twice_3t.i:68:1-72:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-divine/one_time_barrier_twice_3t.i:73:15-77:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-divine/one_time_barrier_twice_3t.i:78:1-82:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-divine/one_time_barrier_twice_3t.i:83:1-87:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-divine/one_time_barrier_twice_3t.i:88:1-92:1)
+[Warning][Deadcode] Function 'barrier_destroy' is uncalled: 3 LLoC (pthread-divine/one_time_barrier_twice_3t.i:710:1-713:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 67
+  dead: 9 (9 in uncalled functions)
+  total lines: 76
+[Warning][Race] Memory location sig1[?] (race with conf. 110): (pthread-divine/one_time_barrier_twice_3t.i:734:15-734:24)
+  write with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig1[?]} (conf. 110)  (exp: & sig1[tid]) (pthread-divine/one_time_barrier_twice_3t.i:743:5-743:40)
+  write with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig1[?]} (conf. 110)  (exp: & sig1[tid]) (pthread-divine/one_time_barrier_twice_3t.i:743:5-743:40)
+  write with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{sig1[?]} (conf. 110)  (exp: & sig1[tid]) (pthread-divine/one_time_barrier_twice_3t.i:743:5-743:40)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig1[?]} (conf. 110)  (exp: & sig1[i___0]) (pthread-divine/one_time_barrier_twice_3t.i:747:9-747:25)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig1[?]} (conf. 110)  (exp: & sig1[i___0]) (pthread-divine/one_time_barrier_twice_3t.i:747:9-747:25)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{sig1[?]} (conf. 110)  (exp: & sig1[i___0]) (pthread-divine/one_time_barrier_twice_3t.i:747:9-747:25)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig1[?]} (conf. 110)  (exp: & sig1[i___0]) (pthread-divine/one_time_barrier_twice_3t.i:747:9-747:25)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig1[?]} (conf. 110)  (exp: & sig1[i___0]) (pthread-divine/one_time_barrier_twice_3t.i:747:9-747:25)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{sig1[?]} (conf. 110)  (exp: & sig1[i___0]) (pthread-divine/one_time_barrier_twice_3t.i:747:9-747:25)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig1[?]} (conf. 110)  (exp: & sig1[i___0]) (pthread-divine/one_time_barrier_twice_3t.i:747:9-747:25)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig1[?]} (conf. 110)  (exp: & sig1[i___0]) (pthread-divine/one_time_barrier_twice_3t.i:747:9-747:25)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{sig1[?]} (conf. 110)  (exp: & sig1[i___0]) (pthread-divine/one_time_barrier_twice_3t.i:747:9-747:25)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig1[?]} (conf. 110)  (exp: & sig1[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:759:9-759:25)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig1[?]} (conf. 110)  (exp: & sig1[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:759:9-759:25)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{sig1[?]} (conf. 110)  (exp: & sig1[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:759:9-759:25)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig1[?]} (conf. 110)  (exp: & sig1[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:759:9-759:25)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig1[?]} (conf. 110)  (exp: & sig1[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:759:9-759:25)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{sig1[?]} (conf. 110)  (exp: & sig1[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:759:9-759:25)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig1[?]} (conf. 110)  (exp: & sig1[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:759:9-759:25)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig1[?]} (conf. 110)  (exp: & sig1[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:759:9-759:25)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{sig1[?]} (conf. 110)  (exp: & sig1[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:759:9-759:25)
+[Warning][Race] Memory location b2.seen (race with conf. 110): (pthread-divine/one_time_barrier_twice_3t.i:770:17-770:19)
+  write with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], lock:{b2.lock}, symblock:{p-lock:*.lock} (conf. 110)  (exp: & b->seen) (pthread-divine/one_time_barrier_twice_3t.i:717:5-717:14)
+  write with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], lock:{b2.lock}, symblock:{p-lock:*.lock} (conf. 110)  (exp: & b->seen) (pthread-divine/one_time_barrier_twice_3t.i:717:5-717:14)
+  write with thread:[main], lock:{b2.lock}, mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, symblock:{p-lock:*.lock} (conf. 110)  (exp: & b->seen) (pthread-divine/one_time_barrier_twice_3t.i:717:5-717:14)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73] (conf. 110)  (exp: & b->seen) (pthread-divine/one_time_barrier_twice_3t.i:715:6-715:61)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73] (conf. 110)  (exp: & b->seen) (pthread-divine/one_time_barrier_twice_3t.i:715:6-715:61)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}} (conf. 110)  (exp: & b->seen) (pthread-divine/one_time_barrier_twice_3t.i:715:6-715:61)
+[Warning][Race] Memory location post[?] (race with conf. 110): (pthread-divine/one_time_barrier_twice_3t.i:733:35-733:44)
+  write with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{post[?]} (conf. 110)  (exp: & post[tid]) (pthread-divine/one_time_barrier_twice_3t.i:754:5-754:20)
+  write with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{post[?]} (conf. 110)  (exp: & post[tid]) (pthread-divine/one_time_barrier_twice_3t.i:754:5-754:20)
+  write with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{post[?]} (conf. 110)  (exp: & post[tid]) (pthread-divine/one_time_barrier_twice_3t.i:754:5-754:20)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{post[?]} (conf. 110)  (exp: & post[i]) (pthread-divine/one_time_barrier_twice_3t.i:741:10-741:50)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{post[?]} (conf. 110)  (exp: & post[i]) (pthread-divine/one_time_barrier_twice_3t.i:741:10-741:50)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{post[?]} (conf. 110)  (exp: & post[i]) (pthread-divine/one_time_barrier_twice_3t.i:741:10-741:50)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{post[?]} (conf. 110)  (exp: & post[i]) (pthread-divine/one_time_barrier_twice_3t.i:741:10-741:50)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{post[?]} (conf. 110)  (exp: & post[i]) (pthread-divine/one_time_barrier_twice_3t.i:741:10-741:50)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{post[?]} (conf. 110)  (exp: & post[i]) (pthread-divine/one_time_barrier_twice_3t.i:741:10-741:50)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{post[?]} (conf. 110)  (exp: & post[i]) (pthread-divine/one_time_barrier_twice_3t.i:741:10-741:50)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{post[?]} (conf. 110)  (exp: & post[i]) (pthread-divine/one_time_barrier_twice_3t.i:741:10-741:50)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{post[?]} (conf. 110)  (exp: & post[i]) (pthread-divine/one_time_barrier_twice_3t.i:741:10-741:50)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{post[?]} (conf. 110)  (exp: & post[tid]) (pthread-divine/one_time_barrier_twice_3t.i:753:6-753:48)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{post[?]} (conf. 110)  (exp: & post[tid]) (pthread-divine/one_time_barrier_twice_3t.i:753:6-753:48)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{post[?]} (conf. 110)  (exp: & post[tid]) (pthread-divine/one_time_barrier_twice_3t.i:753:6-753:48)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{post[?]} (conf. 110)  (exp: & post[i___2]) (pthread-divine/one_time_barrier_twice_3t.i:787:10-787:49)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{post[?]} (conf. 110)  (exp: & post[i___2]) (pthread-divine/one_time_barrier_twice_3t.i:787:10-787:49)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{post[?]} (conf. 110)  (exp: & post[i___2]) (pthread-divine/one_time_barrier_twice_3t.i:787:10-787:49)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-divine/one_time_barrier_twice_3t.i:696:73-696:74)
+[Warning][Race] Memory location sig2[?] (race with conf. 110): (pthread-divine/one_time_barrier_twice_3t.i:734:26-734:35)
+  write with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig2[?]} (conf. 110)  (exp: & sig2[tid]) (pthread-divine/one_time_barrier_twice_3t.i:752:5-752:40)
+  write with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig2[?]} (conf. 110)  (exp: & sig2[tid]) (pthread-divine/one_time_barrier_twice_3t.i:752:5-752:40)
+  write with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{sig2[?]} (conf. 110)  (exp: & sig2[tid]) (pthread-divine/one_time_barrier_twice_3t.i:752:5-752:40)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig2[?]} (conf. 110)  (exp: & sig2[i___2]) (pthread-divine/one_time_barrier_twice_3t.i:764:9-764:25)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig2[?]} (conf. 110)  (exp: & sig2[i___2]) (pthread-divine/one_time_barrier_twice_3t.i:764:9-764:25)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{sig2[?]} (conf. 110)  (exp: & sig2[i___2]) (pthread-divine/one_time_barrier_twice_3t.i:764:9-764:25)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig2[?]} (conf. 110)  (exp: & sig2[i___2]) (pthread-divine/one_time_barrier_twice_3t.i:764:9-764:25)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig2[?]} (conf. 110)  (exp: & sig2[i___2]) (pthread-divine/one_time_barrier_twice_3t.i:764:9-764:25)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{sig2[?]} (conf. 110)  (exp: & sig2[i___2]) (pthread-divine/one_time_barrier_twice_3t.i:764:9-764:25)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig2[?]} (conf. 110)  (exp: & sig2[i___2]) (pthread-divine/one_time_barrier_twice_3t.i:764:9-764:25)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{sig2[?]} (conf. 110)  (exp: & sig2[i___2]) (pthread-divine/one_time_barrier_twice_3t.i:764:9-764:25)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{sig2[?]} (conf. 110)  (exp: & sig2[i___2]) (pthread-divine/one_time_barrier_twice_3t.i:764:9-764:25)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{sig2[?]} (conf. 110)  (exp: & sig2[i___2]) (pthread-divine/one_time_barrier_twice_3t.i:788:9-788:25)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{sig2[?]} (conf. 110)  (exp: & sig2[i___2]) (pthread-divine/one_time_barrier_twice_3t.i:788:9-788:25)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{sig2[?]} (conf. 110)  (exp: & sig2[i___2]) (pthread-divine/one_time_barrier_twice_3t.i:788:9-788:25)
+[Warning][Deadcode][CWE-570] condition '! (thread_count > 1)' is always false (pthread-divine/one_time_barrier_twice_3t.i:704:6-704:52)
+[Warning][Race] Memory location pre[?] (race with conf. 110): (pthread-divine/one_time_barrier_twice_3t.i:733:16-733:24)
+  write with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{pre[?]} (conf. 110)  (exp: & pre[tid]) (pthread-divine/one_time_barrier_twice_3t.i:738:5-738:19)
+  write with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{pre[?]} (conf. 110)  (exp: & pre[tid]) (pthread-divine/one_time_barrier_twice_3t.i:738:5-738:19)
+  write with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{pre[?]} (conf. 110)  (exp: & pre[tid]) (pthread-divine/one_time_barrier_twice_3t.i:738:5-738:19)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{pre[?]} (conf. 110)  (exp: & pre[i___0]) (pthread-divine/one_time_barrier_twice_3t.i:746:10-746:48)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{pre[?]} (conf. 110)  (exp: & pre[i___0]) (pthread-divine/one_time_barrier_twice_3t.i:746:10-746:48)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{pre[?]} (conf. 110)  (exp: & pre[i___0]) (pthread-divine/one_time_barrier_twice_3t.i:746:10-746:48)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{pre[?]} (conf. 110)  (exp: & pre[i___0]) (pthread-divine/one_time_barrier_twice_3t.i:746:10-746:48)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{pre[?]} (conf. 110)  (exp: & pre[i___0]) (pthread-divine/one_time_barrier_twice_3t.i:746:10-746:48)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{pre[?]} (conf. 110)  (exp: & pre[i___0]) (pthread-divine/one_time_barrier_twice_3t.i:746:10-746:48)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{pre[?]} (conf. 110)  (exp: & pre[i___0]) (pthread-divine/one_time_barrier_twice_3t.i:746:10-746:48)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{pre[?]} (conf. 110)  (exp: & pre[i___0]) (pthread-divine/one_time_barrier_twice_3t.i:746:10-746:48)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{pre[?]} (conf. 110)  (exp: & pre[i___0]) (pthread-divine/one_time_barrier_twice_3t.i:746:10-746:48)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{pre[?]} (conf. 110)  (exp: & pre[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:757:10-757:48)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{pre[?]} (conf. 110)  (exp: & pre[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:757:10-757:48)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{pre[?]} (conf. 110)  (exp: & pre[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:757:10-757:48)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{pre[?]} (conf. 110)  (exp: & pre[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:757:10-757:48)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{pre[?]} (conf. 110)  (exp: & pre[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:757:10-757:48)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{pre[?]} (conf. 110)  (exp: & pre[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:757:10-757:48)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{pre[?]} (conf. 110)  (exp: & pre[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:757:10-757:48)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{pre[?]} (conf. 110)  (exp: & pre[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:757:10-757:48)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{pre[?]} (conf. 110)  (exp: & pre[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:757:10-757:48)
+[Warning][Race] Memory location in[?] (race with conf. 110): (pthread-divine/one_time_barrier_twice_3t.i:733:26-733:33)
+  write with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{in[?]} (conf. 110)  (exp: & in[tid]) (pthread-divine/one_time_barrier_twice_3t.i:751:5-751:18)
+  write with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{in[?]} (conf. 110)  (exp: & in[tid]) (pthread-divine/one_time_barrier_twice_3t.i:751:5-751:18)
+  write with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{in[?]} (conf. 110)  (exp: & in[tid]) (pthread-divine/one_time_barrier_twice_3t.i:751:5-751:18)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{in[?]} (conf. 110)  (exp: & in[i]) (pthread-divine/one_time_barrier_twice_3t.i:740:10-740:48)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{in[?]} (conf. 110)  (exp: & in[i]) (pthread-divine/one_time_barrier_twice_3t.i:740:10-740:48)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{in[?]} (conf. 110)  (exp: & in[i]) (pthread-divine/one_time_barrier_twice_3t.i:740:10-740:48)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{in[?]} (conf. 110)  (exp: & in[i]) (pthread-divine/one_time_barrier_twice_3t.i:740:10-740:48)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{in[?]} (conf. 110)  (exp: & in[i]) (pthread-divine/one_time_barrier_twice_3t.i:740:10-740:48)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{in[?]} (conf. 110)  (exp: & in[i]) (pthread-divine/one_time_barrier_twice_3t.i:740:10-740:48)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{in[?]} (conf. 110)  (exp: & in[i]) (pthread-divine/one_time_barrier_twice_3t.i:740:10-740:48)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{in[?]} (conf. 110)  (exp: & in[i]) (pthread-divine/one_time_barrier_twice_3t.i:740:10-740:48)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{in[?]} (conf. 110)  (exp: & in[i]) (pthread-divine/one_time_barrier_twice_3t.i:740:10-740:48)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{in[?]} (conf. 110)  (exp: & in[tid]) (pthread-divine/one_time_barrier_twice_3t.i:750:6-750:46)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{in[?]} (conf. 110)  (exp: & in[tid]) (pthread-divine/one_time_barrier_twice_3t.i:750:6-750:46)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{in[?]} (conf. 110)  (exp: & in[tid]) (pthread-divine/one_time_barrier_twice_3t.i:750:6-750:46)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{in[?]} (conf. 110)  (exp: & in[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:758:10-758:47)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{in[?]} (conf. 110)  (exp: & in[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:758:10-758:47)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{in[?]} (conf. 110)  (exp: & in[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:758:10-758:47)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{in[?]} (conf. 110)  (exp: & in[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:758:10-758:47)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{in[?]} (conf. 110)  (exp: & in[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:758:10-758:47)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{in[?]} (conf. 110)  (exp: & in[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:758:10-758:47)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{in[?]} (conf. 110)  (exp: & in[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:758:10-758:47)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], region:{in[?]} (conf. 110)  (exp: & in[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:758:10-758:47)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, region:{in[?]} (conf. 110)  (exp: & in[i___1]) (pthread-divine/one_time_barrier_twice_3t.i:758:10-758:47)
+[Warning][Race] Memory location b1.seen (race with conf. 110): (pthread-divine/one_time_barrier_twice_3t.i:770:13-770:15)
+  write with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], lock:{b1.lock}, symblock:{p-lock:*.lock} (conf. 110)  (exp: & b->seen) (pthread-divine/one_time_barrier_twice_3t.i:717:5-717:14)
+  write with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], lock:{b1.lock}, symblock:{p-lock:*.lock} (conf. 110)  (exp: & b->seen) (pthread-divine/one_time_barrier_twice_3t.i:717:5-717:14)
+  write with thread:[main], lock:{b1.lock}, mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}}, symblock:{p-lock:*.lock} (conf. 110)  (exp: & b->seen) (pthread-divine/one_time_barrier_twice_3t.i:717:5-717:14)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73] (conf. 110)  (exp: & b->seen) (pthread-divine/one_time_barrier_twice_3t.i:715:6-715:61)
+  read with thread:[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73] (conf. 110)  (exp: & b->seen) (pthread-divine/one_time_barrier_twice_3t.i:715:6-715:61)
+  read with thread:[main], mhp:{created={[main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73], [main, worker_fn@pthread-divine/one_time_barrier_twice_3t.i:781:9-781:73]}} (conf. 110)  (exp: & b->seen) (pthread-divine/one_time_barrier_twice_3t.i:715:6-715:61)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 18
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:01.216
+[Info] vars: 873, evals: 1925
+
+[Info] |called|=0
+
+Memory statistics: total=2142.26MB, max=15.81MB, minor=2140.11MB, major=23.38MB, promoted=21.23MB
+    minor collections=1024  major collections=8 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

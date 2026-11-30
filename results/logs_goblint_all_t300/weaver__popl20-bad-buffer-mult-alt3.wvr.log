@@ -1,0 +1,40 @@
+docker run --rm --platform linux/amd64 --name gb_cfaadae46a --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint weaver/popl20-bad-buffer-mult-alt3.wvr.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] q1_front, q1_back, i___0, count, tmp, count, i___0, j___0, i___1, j___1, k, size, r, expression, b, a, tmp, tmp___0, size, i___0, tmp, cond, tmp___0, cond, tmp___0, cond, tmp, cond, tmp, cond[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-bad-buffer-mult-alt3.wvr.c:54:5-54:8)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-bad-buffer-mult-alt3.wvr.c:57:5-57:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-bad-buffer-mult-alt3.wvr.c:74:5-74:8)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-bad-buffer-mult-alt3.wvr.c:77:5-77:14)
+[Warning][Integer > Overflow][CWE-190][CWE-191] Signed integer overflow and underflow in + (weaver/popl20-bad-buffer-mult-alt3.wvr.c:173:10-173:15)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/popl20-bad-buffer-mult-alt3.wvr.c:113:5-113:15)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 156 (weaver/popl20-bad-buffer-mult-alt3.wvr.c:156-156)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 100
+  dead: 1
+  total lines: 101
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 29
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.645
+[Info] vars: 518, evals: 1118
+
+[Info] |called|=0
+
+Memory statistics: total=827.11MB, max=14.21MB, minor=825.04MB, major=14.89MB, promoted=12.82MB
+    minor collections=396  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

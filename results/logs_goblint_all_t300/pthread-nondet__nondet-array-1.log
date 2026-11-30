@@ -1,0 +1,49 @@
+docker run --rm --platform linux/amd64 --name gb_413ebfc649 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-nondet/nondet-array-1.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] x, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, n, i, sum, tmp___0, t, cond, cond, __x, __x, __x, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in implicit conversion (pthread-nondet/nondet-array-1.i:700:7-700:35)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-nondet/nondet-array-1.i:695:3-695:12)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-nondet/nondet-array-1.i:710:5-710:16)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-nondet/nondet-array-1.i:55:1-59:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-nondet/nondet-array-1.i:60:1-64:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-nondet/nondet-array-1.i:65:1-69:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-nondet/nondet-array-1.i:70:1-74:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-nondet/nondet-array-1.i:75:1-79:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 23
+  dead: 5 (5 in uncalled functions)
+  total lines: 28
+[Warning][Race] Memory location a[?] (race with conf. 110): (pthread-nondet/nondet-array-1.i:690:5-690:15)
+  write with region:{a[?]} (conf. 110)  (exp: & a[t]) (pthread-nondet/nondet-array-1.i:694:3-694:11)
+  write with thread:[main, thr@pthread-nondet/nondet-array-1.i:703:5-703:37], region:{a[?]} (conf. 110)  (exp: & a[t]) (pthread-nondet/nondet-array-1.i:694:3-694:11)
+  read with thread:[main], mhp:{created={[main, thr@pthread-nondet/nondet-array-1.i:703:5-703:37], [main, {thr@pthread-nondet/nondet-array-1.i:703:5-703:37}]}}, region:{a[?]} (conf. 110)  (exp: & a[i]) (pthread-nondet/nondet-array-1.i:710:5-710:16)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-nondet/nondet-array-1.i:683:73-683:74)
+[Warning][Race] Memory location x (race with conf. 110): (pthread-nondet/nondet-array-1.i:691:5-691:10)
+  write with region:{x} (conf. 110)  (exp: & x) (pthread-nondet/nondet-array-1.i:695:3-695:12)
+  write with thread:[main, thr@pthread-nondet/nondet-array-1.i:703:5-703:37], region:{x} (conf. 110)  (exp: & x) (pthread-nondet/nondet-array-1.i:695:3-695:12)
+  read with region:{x} (conf. 110)  (exp: & x) (pthread-nondet/nondet-array-1.i:693:7-693:12)
+  read with thread:[main, thr@pthread-nondet/nondet-array-1.i:703:5-703:37], region:{x} (conf. 110)  (exp: & x) (pthread-nondet/nondet-array-1.i:693:7-693:12)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 8
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.525
+[Info] vars: 101, evals: 376
+
+[Info] |called|=0
+
+Memory statistics: total=552.64MB, max=11.95MB, minor=550.55MB, major=12.01MB, promoted=9.91MB
+    minor collections=265  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

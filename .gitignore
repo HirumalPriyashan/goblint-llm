@@ -1,5 +1,10 @@
 .env
+.venv/
 __pycache__/
 *.pyc
+.DS_Store
+# downloaded by scripts/fetch_tasks.sh and scripts/realworld_setup.py
 benchmarks/sv-benchmarks/
-results/
+benchmarks/goblint-bench/
+# LLM logs are committed as results/llm/<manifest>/logs_<run>.tar.xz; `bash scripts/logs.sh unpack` extracts them here
+results/llm/*/logs_*/

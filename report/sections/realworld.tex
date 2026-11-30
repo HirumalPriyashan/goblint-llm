@@ -1,0 +1,87 @@
+\section{Real-World Programs}
+\label{sec:realworld}
+
+To see whether the findings carry over to real code (\RQ{6}), we use the five pthreads programs of Goblint's benchmark
+collection\footnote{\url{https://github.com/goblint/bench}, directory \cmd{race-synthetic}, commit
+\cmd{10961f6}.} that come with one known race and a patch that removes it: pfscan (a parallel file
+scanner), ctrace (a tracing library), aget (a download accelerator), knot (a web server) and smtprc (an
+SMTP relay scanner). Each is a single merged C file of 1.3k to 5.7k non-blank lines. In pfscan, ctrace and
+knot the race was injected by commenting out a lock pair of the original program; in aget and smtprc it
+is in the shipped code. Each program gives two tasks: the \emph{racy} version and the \emph{fixed}
+version, in which the collection's patch locks the race's lines.
+
+\paragraph{Metrics and configurations.}
+A whole-program verdict means little here: a real program may have other races, and the fixed version
+has no label. We ask whether a tool reports the known race in the racy version, that is, a report that
+names the known variable at an access within the known lines (one line of slack), and whether it still
+does after the fix. A Goblint report is a race warning, which names a memory location and lists all its
+accesses; cited LLM lines are mapped back to the source (all mapped). Other reports are not labelled%
+Goblint runs as in Section~\ref{sec:setup} with a 900\,s limit and 6\,GB; the LLM side runs
+the two plain prompts, \sys{} (a \emph{record} run, scored with the \emph{unknown} policy) and its
+no-facts variant, once each.
+
+\begin{table}[t]
+\caption{Real-world programs. Per program: is the known race reported in the racy version
+($\checkmark$ yes, -- no, u: the review withdrew the answer, t/o: 900\,s limit in both versions), and how
+many races are reported in the racy\,/\,fixed version after the review. $^\dagger$The known race is still
+reported in the fixed version; $^b$by other, still unlocked accesses to the variable (see text). $^a$Only
+a report on another variable at the line next to the race. Lines: non-blank lines of the racy version.}
+\label{tab:realworld}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrl|c|cccc@{}}
+\toprule
+& & & & \multicolumn{2}{c}{one call} & \multicolumn{2}{c}{\sys{}} \\
+Program & Lines & Race & Goblint & \cmd{zero\_shot} & \cmd{s-b-s} & facts & no facts \\
+\midrule
+pfscan & 1269 & injected & $\checkmark$ 4/3 & -- 0/0 & -- 0/0 & u 0/0 & u 0/0 \\
+ctrace & 1372 & injected & $\checkmark$ 25/24 & -- 1/0 & -- 0/4 & -- 0/1 & -- 1/0 \\
+aget   & 1261 & shipped  & $\checkmark$ 56/56$^{\dagger b}$ & $\checkmark$ 3/3 & $\checkmark$ 2/2 & -- 1/1 & $\checkmark$ 4/3 \\
+knot   & 2195 & injected & t/o & $\checkmark$ 7/5 & --$^a$ 5/5 & $\checkmark$ 7/6 & $\checkmark$ 7/7$^\dagger$ \\
+smtprc & 5723 & shipped  & $\checkmark$ 207/206 & -- 1/2 & -- 1/2 & -- 1/1 & -- 4/2 \\
+\midrule
+\multicolumn{3}{@{}l|}{known race found}           & 4 & 2 & 1 & 1 & 2 \\
+\multicolumn{3}{@{}l|}{still reported after fix}   & 1$^b$ & 0 & 0 & 0 & 1 \\
+\multicolumn{3}{@{}l|}{no\_race on a racy version} & 0 & 1 & 2 & 1 & 0 \\
+\multicolumn{3}{@{}l|}{median time per task (s)}   & 3.0 & 15.6 & 10.8 & 31.3 & 49.8 \\
+\multicolumn{3}{@{}l|}{median prompt tokens per task} & -- & 17k & 18k & 54k & 36k \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Goblint.}
+Read as a bug finder, Goblint reports four of the five known races (Table~\ref{tab:realworld}), each time
+listing the access at the known lines with no lock held; after the fix that warning disappears in pfscan,
+ctrace and smtprc. In aget it rightly persists: the patch locks the signal handler's read, but the
+download loop reads \cmd{bwritten} just after unlocking (line 1172), racing with the other download
+threads' locked writes. Goblint pays with volume, 3 to 207 warnings per version, and answers
+\cmd{unknown} on every task it finishes, so as a verifier it proves no fixed version race-free. It takes
+2 to 41\,s per program but times out on both versions of knot.
+
+\paragraph{Goblint's timeouts.}
+Goblint prints race warnings only after the fixpoint, so a timeout leaves none. Its log shows a fixpoint
+that had not converged, not a lack of memory: on knot the solver's unknowns (one per program point and
+calling context, plus globals) grew steadily to about 250k, still adding 225 per second at the end, with
+a 5\,GB heap under the 6\,GB cap; the other programs converge with 1.9k to 32k unknowns and at most
+175\,MB, smtprc at 2.6 times knot's size included. knot has the most functions (53), about 18 calls
+through function pointers, and threads that spawn a detached thread per connection in a loop.
+\cmd{svcomp25.json} analyses a function anew in every distinct calling context, without bound, which the
+second step of Goblint's 2026 sequence bounds (context gas). We did not isolate the cause or try a longer
+limit.
+
+\paragraph{The LLM methods.}
+No LLM configuration reports more than two known races. \sys{} reports only knot's, the one Goblint
+misses: \cmd{main}'s statistics loop resets two cache counters without the lock. Three configurations
+report aget's race, \sys{} claims another variable there, and none reports pfscan's, ctrace's or
+smtprc's (the facts list the pthreads calls, so ``none found'' does not arise). The LLMs report 8 to 16 races over the five racy versions, against Goblint's 292, and about as many after
+the fix; only the no-facts variant then still reports a known race, in knot, where both accesses now hold
+\cmd{g\_cache\_mutex} and the judge upholds the claim. We did not label the 625 distinct reports away
+from the known races, 574 of them Goblint's alone.
+
+\paragraph{The review.}
+The code checks refute nothing here, and the judge upholds 16 of the 20 reviewed answers. In pfscan's
+racy version it refutes \sys{}'s claim on a counter \cmd{main} reads after its wait loop, because
+\cmd{main} ``waits on \cmd{aworker\_cv} while holding \cmd{aworker\_lock}'', the very lock the injection
+removed; in the fixed version it refutes a no\_race answer with a race between \cmd{fprintf} calls,
+although POSIX stdio locks the stream. Without facts, the judge cites exactly pfscan's known race against
+a no\_race answer, but the \emph{unknown} policy only withdraws that answer.

@@ -1,0 +1,72 @@
+docker run --rm --platform linux/amd64 --name gb_1aed8758f8 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-ext/27_Boop_simple_vf.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] usecount, locked, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, count, __x, __x, __x, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-191] Unsigned integer underflow in cast (pthread-ext/27_Boop_simple_vf.i:729:7-729:44)
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (pthread-ext/27_Boop_simple_vf.i:702:3-702:26)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-ext/27_Boop_simple_vf.i:693:3-693:26)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-ext/27_Boop_simple_vf.i:68:1-72:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-ext/27_Boop_simple_vf.i:73:1-77:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-ext/27_Boop_simple_vf.i:78:1-82:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-ext/27_Boop_simple_vf.i:83:1-87:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-ext/27_Boop_simple_vf.i:88:1-92:1)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 747 (pthread-ext/27_Boop_simple_vf.i:747-747)
+[Warning][Deadcode] Function 'unregister_chrdev' has dead code:
+  on line 714 (pthread-ext/27_Boop_simple_vf.i:714-714)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 36
+  dead: 7 (5 in uncalled functions)
+  total lines: 43
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/27_Boop_simple_vf.i:746:8-746:9)
+[Warning][Race] Memory location locked (race with conf. 110): (pthread-ext/27_Boop_simple_vf.i:686:5-686:11)
+  write with region:{locked} (conf. 110)  (exp: & locked) (pthread-ext/27_Boop_simple_vf.i:696:3-696:13)
+  write with thread:[main, thr2@pthread-ext/27_Boop_simple_vf.i:746:13-746:43], region:{locked} (conf. 110)  (exp: & locked) (pthread-ext/27_Boop_simple_vf.i:696:3-696:13)
+  write with thread:[main, thr1@pthread-ext/27_Boop_simple_vf.i:745:2-745:32], region:{locked} (conf. 110)  (exp: & locked) (pthread-ext/27_Boop_simple_vf.i:703:3-703:13)
+  write with thread:[main, thr1@pthread-ext/27_Boop_simple_vf.i:745:2-745:32], region:{locked} (conf. 110)  (exp: & locked) (pthread-ext/27_Boop_simple_vf.i:720:3-720:13)
+  read with region:{locked} (conf. 110)  (exp: & locked) (pthread-ext/27_Boop_simple_vf.i:694:7-694:13)
+  read with thread:[main, thr2@pthread-ext/27_Boop_simple_vf.i:746:13-746:43], region:{locked} (conf. 110)  (exp: & locked) (pthread-ext/27_Boop_simple_vf.i:694:7-694:13)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-ext/27_Boop_simple_vf.i:13:73-13:74)
+[Warning][Race] Memory location flag1 (race with conf. 110): (pthread-ext/27_Boop_simple_vf.i:687:5-687:14)
+  write with region:{flag1} (conf. 110)  (exp: & flag1) (pthread-ext/27_Boop_simple_vf.i:697:3-697:12)
+  write with thread:[main, thr2@pthread-ext/27_Boop_simple_vf.i:746:13-746:43], region:{flag1} (conf. 110)  (exp: & flag1) (pthread-ext/27_Boop_simple_vf.i:697:3-697:12)
+  read with thread:[main, thr1@pthread-ext/27_Boop_simple_vf.i:745:2-745:32], region:{flag1} (conf. 110)  (exp: & flag1) (pthread-ext/27_Boop_simple_vf.i:724:8-724:13)
+[Warning][Deadcode][CWE-571] condition '1' is always true (pthread-ext/27_Boop_simple_vf.i:710:10-710:14)
+[Warning][Race] Memory location release_thr1 (race with conf. 110): (pthread-ext/27_Boop_simple_vf.i:689:5-689:21)
+  write with thread:[main, thr1@pthread-ext/27_Boop_simple_vf.i:745:2-745:32], region:{release_thr1} (conf. 110)  (exp: & release_thr1) (pthread-ext/27_Boop_simple_vf.i:721:3-721:19)
+  read with region:{release_thr1} (conf. 110)  (exp: & release_thr1) (pthread-ext/27_Boop_simple_vf.i:692:9-692:22)
+  read with thread:[main, thr2@pthread-ext/27_Boop_simple_vf.i:746:13-746:43], region:{release_thr1} (conf. 110)  (exp: & release_thr1) (pthread-ext/27_Boop_simple_vf.i:692:9-692:22)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/27_Boop_simple_vf.i:722:9-722:10)
+[Warning][Race] Memory location usecount (race with conf. 110): (pthread-ext/27_Boop_simple_vf.i:685:5-685:13)
+  write with region:{usecount} (conf. 110)  (exp: & usecount) (pthread-ext/27_Boop_simple_vf.i:693:3-693:26)
+  write with thread:[main, thr2@pthread-ext/27_Boop_simple_vf.i:746:13-746:43], region:{usecount} (conf. 110)  (exp: & usecount) (pthread-ext/27_Boop_simple_vf.i:693:3-693:26)
+  write with thread:[main, thr1@pthread-ext/27_Boop_simple_vf.i:745:2-745:32], region:{usecount} (conf. 110)  (exp: & usecount) (pthread-ext/27_Boop_simple_vf.i:702:3-702:26)
+  write with thread:[main, thr1@pthread-ext/27_Boop_simple_vf.i:745:2-745:32], region:{usecount} (conf. 110)  (exp: & usecount) (pthread-ext/27_Boop_simple_vf.i:719:3-719:15)
+  read with region:{usecount} (conf. 110)  (exp: & usecount) (pthread-ext/27_Boop_simple_vf.i:693:3-693:26)
+  read with thread:[main, thr2@pthread-ext/27_Boop_simple_vf.i:746:13-746:43], region:{usecount} (conf. 110)  (exp: & usecount) (pthread-ext/27_Boop_simple_vf.i:693:3-693:26)
+  read with thread:[main, thr1@pthread-ext/27_Boop_simple_vf.i:745:2-745:32], region:{usecount} (conf. 110)  (exp: & usecount) (pthread-ext/27_Boop_simple_vf.i:702:3-702:26)
+  read with thread:[main, thr1@pthread-ext/27_Boop_simple_vf.i:745:2-745:32], region:{usecount} (conf. 110)  (exp: & usecount) (pthread-ext/27_Boop_simple_vf.i:708:7-708:20)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 4
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.316
+[Info] vars: 120, evals: 183
+
+[Info] |called|=0
+
+Memory statistics: total=127.98MB, max=7.85MB, minor=125.91MB, major=8.84MB, promoted=6.77MB
+    minor collections=62  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

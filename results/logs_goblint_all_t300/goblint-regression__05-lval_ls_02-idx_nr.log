@@ -1,0 +1,34 @@
+docker run --rm --platform linux/amd64 --name gb_d96e874198 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint goblint-regression/05-lval_ls_02-idx_nr.c
+
+[0;34m[Info] unrolling loop at goblint-regression/05-lval_ls_02-idx_nr.c:21:3-22:35 with factor 10[0;0;00m
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] data, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/05-lval_ls_02-idx_nr.c:15:3-15:9)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/05-lval_ls_02-idx_nr.c:27:3-27:9)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 13
+  dead: 0
+  total lines: 13
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 2
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.306
+[Info] vars: 64, evals: 98
+
+[Info] |called|=0
+
+Memory statistics: total=90.58MB, max=7.85MB, minor=88.50MB, major=8.39MB, promoted=6.32MB
+    minor collections=44  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

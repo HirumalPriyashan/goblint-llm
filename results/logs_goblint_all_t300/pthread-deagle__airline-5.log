@@ -1,0 +1,62 @@
+docker run --rm --platform linux/amd64 --name gb_50b4f8a055 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-deagle/airline-5.i
+
+[0;34m[Info] unrolling loop at pthread-deagle/airline-5.i:746:3-748:3 with factor 5[0;0;00m
+[0;34m[Info] unrolling loop at pthread-deagle/airline-5.i:749:3-751:3 with factor 5[0;0;00m
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] numberOfSeatsSold, stopSales, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, i___0, _numberOfSeatsSold, tmp, _numberOfSeatsSold, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Deadcode] Function 'reach_error' is uncalled: 1 LLoC (pthread-deagle/airline-5.i:23:1-23:151)
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 755 (pthread-deagle/airline-5.i:755-755)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 28
+  dead: 2 (1 in uncalled functions)
+  total lines: 30
+[Warning][Race] Memory location numberOfSeatsSold (race with conf. 110): (pthread-deagle/airline-5.i:717:5-717:22)
+  write with thread:[main, salethread@pthread-deagle/airline-5.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-5.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-5.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-5.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-5.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-5.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-5.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-5.i:729:7-729:49)
+  write with thread:[main, salethread@pthread-deagle/airline-5.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-5.i:729:7-729:49)
+  read with thread:[main, salethread@pthread-deagle/airline-5.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-5.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-5.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-5.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-5.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-5.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-5.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-5.i:722:9-722:47)
+  read with thread:[main, salethread@pthread-deagle/airline-5.i:747:5-747:64], region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-5.i:722:9-722:47)
+  read with thread:[main], mhp:{created={[main, salethread@pthread-deagle/airline-5.i:747:5-747:64], [main, salethread@pthread-deagle/airline-5.i:747:5-747:64], [main, salethread@pthread-deagle/airline-5.i:747:5-747:64], [main, salethread@pthread-deagle/airline-5.i:747:5-747:64], [main, salethread@pthread-deagle/airline-5.i:747:5-747:64]}}, region:{numberOfSeatsSold} (conf. 110)  (exp: & numberOfSeatsSold) (pthread-deagle/airline-5.i:752:7-752:45)
+[Warning][Deadcode][CWE-571] condition '1' is always true (pthread-deagle/airline-5.i:754:6-754:66)
+[Warning][Deadcode][CWE-571] condition '_numberOfSeatsSold <= 5 - tmp' is always true (pthread-deagle/airline-5.i:754:6-754:66)
+[Warning][Deadcode][CWE-571] condition '1' is always true (pthread-deagle/airline-5.i:723:9-723:69)
+[Warning][Race] Memory location stopSales (race with conf. 110): (pthread-deagle/airline-5.i:718:5-718:14)
+  write with thread:[main, salethread@pthread-deagle/airline-5.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-5.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-5.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-5.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-5.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-5.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-5.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-5.i:725:7-725:20)
+  write with thread:[main, salethread@pthread-deagle/airline-5.i:747:5-747:64], lock:{[__VERIFIER_atomic]}, region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-5.i:725:7-725:20)
+  read with thread:[main, salethread@pthread-deagle/airline-5.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-5.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-5.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-5.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-5.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-5.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-5.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-5.i:721:7-721:17)
+  read with thread:[main, salethread@pthread-deagle/airline-5.i:747:5-747:64], region:{stopSales} (conf. 110)  (exp: & stopSales) (pthread-deagle/airline-5.i:721:7-721:17)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.431
+[Info] vars: 172, evals: 416
+
+[Info] |called|=0
+
+Memory statistics: total=332.71MB, max=9.03MB, minor=330.64MB, major=10.23MB, promoted=8.16MB
+    minor collections=160  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

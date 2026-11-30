@@ -1,8 +1,8 @@
 """Named source transforms. Register a new one with @cleaner("name"); runs pick them by name.
 
 Two jobs: cut the prompt down (preprocessed .i files are mostly libc header declarations), and
-remove label leaks. SV-COMP sources often say the answer in comments ("// RACE!", "NORACE"),
-so comments are stripped by default. File names are never sent to the model either.
+remove label leaks. Benchmark sources often state the answer in comments ("// RACE!") or in file
+names, so comments are stripped and file names masked by default.
 """
 
 from __future__ import annotations
@@ -75,7 +75,7 @@ def _libc_name(name: str) -> bool:
 
 def _is_libc_decl(chunk: str) -> bool:
     s = chunk.strip()
-    if not s or "__VERIFIER" in s or s.startswith("#"):
+    if not s or s.startswith("#"):
         return False
     s = re.sub(r"^__extension__\s+", "", s)
     if s.startswith("extern"):

@@ -3,6 +3,7 @@
     models   list the endpoint's chat models (context, price, reasoning efforts)
     list     list methods, prompts and cleaners
     ask      analyse one C file or one benchmark task and print the verdict and explanation
+    facts    print the facts the clang-based extractor finds in one C file or task (no API call)
     run      run one model over a task manifest -> results/llm/<manifest>/<run>.jsonl
     sweep    run the same experiment for many models
     report   score and compare result files (LLM and Goblint)
@@ -15,7 +16,7 @@ import json
 import sys
 from pathlib import Path
 
-from racellm import methods, prompts, report, source
+from racellm import facts, methods, prompts, report, source
 from racellm.config import BENCH_DIR, RESULTS_DIR, manifests, resolve_tasks
 from racellm.experiment import RunConfig
 from racellm.llm import models as catalogue
@@ -24,7 +25,7 @@ from racellm.llm.errors import LLMError
 from racellm.llm.settings import default_model
 from racellm.runner import RunAborted, run
 from racellm.sweep import sweep
-from racellm.tasks import adhoc_task, load_manifest
+from racellm.tasks import adhoc_task, load_manifest, read_source, source_file
 
 # ------------------------------------------------------------------ shared options
 
@@ -127,7 +128,7 @@ def cmd_list(a) -> int:
         print(f"  {name:14} {cls.description}" + (f"  options: {cls.defaults}" if cls.defaults else ""))
     print("prompts:")
     for name in prompts.available():
-        print(f"  {name}")
+        print(f"  {name}" + ("   (the verified method's judge)" if name.startswith("judge_") else ""))
     print("cleaners (default: " + ",".join(source.DEFAULT_CLEANERS) + "):")
     for name, doc in source.available().items():
         print(f"  {name:18} {doc}")
@@ -163,6 +164,22 @@ def cmd_ask(a) -> int:
         acc = "; ".join(f"line {x['line']} {x['kind']} in {x['function']}" for x in race["accesses"])
         print(f"race on:   {race['variable']}: {acc}")
     print(f"\n{ans.get('explanation') or r['error']}\n\nfull log: {Path(a.log_dir) / r['log']}")
+    return 0
+
+
+def cmd_facts(a) -> int:
+    task = _find_task(a.target)
+    cleaners = () if a.cleaners.strip() in ("", "none") else tuple(c.strip() for c in a.cleaners.split(","))
+    bench = Path(a.bench)
+    original = read_source(task, bench)
+    shown = source.apply(original, cleaners)
+    if a.program:
+        print(source.number_lines(shown) + "\n")
+    try:
+        print(facts.describe(source_file(task, bench), original, shown, task.arch))
+    except facts.FactsError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
     return 0
 
 
@@ -228,6 +245,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--log-dir", default=str(RESULTS_DIR / "ask"))
     _add_experiment_args(p)
     p.set_defaults(fn=cmd_ask)
+
+    p = sub.add_parser("facts", help="print the extracted facts for one C file or task (no API call)")
+    p.add_argument("target", help="a .c/.i file, or a task's yml path as listed in a tasks_*.tsv manifest")
+    p.add_argument("--program", action="store_true", help="also print the numbered program the facts refer to")
+    p.add_argument("--cleaners", default=",".join(source.DEFAULT_CLEANERS), help="as for ask")
+    p.add_argument("--bench", default=str(BENCH_DIR))
+    p.set_defaults(fn=cmd_facts)
 
     def add_batch(p):
         p.add_argument("--tasks", default="tasks_llm_smoke.tsv",

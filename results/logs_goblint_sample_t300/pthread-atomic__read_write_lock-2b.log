@@ -1,0 +1,71 @@
+docker run --rm --platform linux/amd64 --name gb_2cf354ec83 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-atomic/read_write_lock-2b.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] w, r, i, count, tmp, count, i, j, i___0, j___0, k, size, r___0, expression, l, tmp, __x, __x, __x, __bsx, tmp, __bsx, tmp, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-atomic/read_write_lock-2b.i:695:3-695:10)
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (pthread-atomic/read_write_lock-2b.i:709:3-709:10)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-atomic/read_write_lock-2b.i:71:1-75:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-atomic/read_write_lock-2b.i:76:1-80:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-atomic/read_write_lock-2b.i:81:1-85:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-atomic/read_write_lock-2b.i:86:1-90:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-atomic/read_write_lock-2b.i:91:1-95:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 35
+  dead: 5 (5 in uncalled functions)
+  total lines: 40
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-atomic/read_write_lock-2b.i:16:73-16:74)
+[Warning][Race] Memory location x (race with conf. 110): (pthread-atomic/read_write_lock-2b.i:688:15-688:16)
+  write with thread:[main, writer@pthread-atomic/read_write_lock-2b.i:715:3-715:36], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/read_write_lock-2b.i:699:3-699:8)
+  write with thread:[main, writer@pthread-atomic/read_write_lock-2b.i:717:3-717:36], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/read_write_lock-2b.i:699:3-699:8)
+  read with thread:[main, reader@pthread-atomic/read_write_lock-2b.i:716:3-716:36], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/read_write_lock-2b.i:706:3-706:8)
+  read with thread:[main, reader@pthread-atomic/read_write_lock-2b.i:718:3-718:36], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/read_write_lock-2b.i:706:3-706:8)
+  read with thread:[main, reader@pthread-atomic/read_write_lock-2b.i:716:3-716:36], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/read_write_lock-2b.i:708:7-708:16)
+  read with thread:[main, reader@pthread-atomic/read_write_lock-2b.i:718:3-718:36], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/read_write_lock-2b.i:708:7-708:16)
+[Warning][Race] Memory location y (race with conf. 110): (pthread-atomic/read_write_lock-2b.i:688:18-688:19)
+  write with thread:[main, reader@pthread-atomic/read_write_lock-2b.i:716:3-716:36], region:{y} (conf. 110)  (exp: & y) (pthread-atomic/read_write_lock-2b.i:707:3-707:8)
+  write with thread:[main, reader@pthread-atomic/read_write_lock-2b.i:718:3-718:36], region:{y} (conf. 110)  (exp: & y) (pthread-atomic/read_write_lock-2b.i:707:3-707:8)
+  read with thread:[main, reader@pthread-atomic/read_write_lock-2b.i:716:3-716:36], region:{y} (conf. 110)  (exp: & y) (pthread-atomic/read_write_lock-2b.i:708:7-708:16)
+  read with thread:[main, reader@pthread-atomic/read_write_lock-2b.i:718:3-718:36], region:{y} (conf. 110)  (exp: & y) (pthread-atomic/read_write_lock-2b.i:708:7-708:16)
+[Warning][Race] Memory location r (race with conf. 110): (pthread-atomic/read_write_lock-2b.i:688:10-688:13)
+  write with thread:[main, reader@pthread-atomic/read_write_lock-2b.i:716:3-716:36], lock:{[__VERIFIER_atomic]}, region:{r} (conf. 110)  (exp: & r) (pthread-atomic/read_write_lock-2b.i:695:3-695:10)
+  write with thread:[main, reader@pthread-atomic/read_write_lock-2b.i:718:3-718:36], lock:{[__VERIFIER_atomic]}, region:{r} (conf. 110)  (exp: & r) (pthread-atomic/read_write_lock-2b.i:695:3-695:10)
+  write with thread:[main, reader@pthread-atomic/read_write_lock-2b.i:716:3-716:36], region:{r} (conf. 110)  (exp: & r) (pthread-atomic/read_write_lock-2b.i:710:3-710:8)
+  write with thread:[main, reader@pthread-atomic/read_write_lock-2b.i:718:3-718:36], region:{r} (conf. 110)  (exp: & r) (pthread-atomic/read_write_lock-2b.i:710:3-710:8)
+  read with thread:[main, writer@pthread-atomic/read_write_lock-2b.i:715:3-715:36], lock:{[__VERIFIER_atomic]}, region:{r} (conf. 110)  (exp: & r) (pthread-atomic/read_write_lock-2b.i:690:3-690:36)
+  read with thread:[main, writer@pthread-atomic/read_write_lock-2b.i:717:3-717:36], lock:{[__VERIFIER_atomic]}, region:{r} (conf. 110)  (exp: & r) (pthread-atomic/read_write_lock-2b.i:690:3-690:36)
+  read with thread:[main, reader@pthread-atomic/read_write_lock-2b.i:716:3-716:36], lock:{[__VERIFIER_atomic]}, region:{r} (conf. 110)  (exp: & r) (pthread-atomic/read_write_lock-2b.i:695:3-695:10)
+  read with thread:[main, reader@pthread-atomic/read_write_lock-2b.i:718:3-718:36], lock:{[__VERIFIER_atomic]}, region:{r} (conf. 110)  (exp: & r) (pthread-atomic/read_write_lock-2b.i:695:3-695:10)
+  read with thread:[main, reader@pthread-atomic/read_write_lock-2b.i:716:3-716:36], region:{r} (conf. 110)  (exp: & r) (pthread-atomic/read_write_lock-2b.i:709:3-709:10)
+  read with thread:[main, reader@pthread-atomic/read_write_lock-2b.i:718:3-718:36], region:{r} (conf. 110)  (exp: & r) (pthread-atomic/read_write_lock-2b.i:709:3-709:10)
+[Warning][Race] Memory location w (race with conf. 110): (pthread-atomic/read_write_lock-2b.i:688:5-688:8)
+  write with thread:[main, writer@pthread-atomic/read_write_lock-2b.i:715:3-715:36], lock:{[__VERIFIER_atomic]}, region:{w} (conf. 110)  (exp: & w) (pthread-atomic/read_write_lock-2b.i:691:3-691:8)
+  write with thread:[main, writer@pthread-atomic/read_write_lock-2b.i:717:3-717:36], lock:{[__VERIFIER_atomic]}, region:{w} (conf. 110)  (exp: & w) (pthread-atomic/read_write_lock-2b.i:691:3-691:8)
+  write with thread:[main, writer@pthread-atomic/read_write_lock-2b.i:715:3-715:36], region:{w} (conf. 110)  (exp: & w) (pthread-atomic/read_write_lock-2b.i:700:3-700:8)
+  write with thread:[main, writer@pthread-atomic/read_write_lock-2b.i:717:3-717:36], region:{w} (conf. 110)  (exp: & w) (pthread-atomic/read_write_lock-2b.i:700:3-700:8)
+  read with thread:[main, writer@pthread-atomic/read_write_lock-2b.i:715:3-715:36], lock:{[__VERIFIER_atomic]}, region:{w} (conf. 110)  (exp: & w) (pthread-atomic/read_write_lock-2b.i:690:3-690:36)
+  read with thread:[main, writer@pthread-atomic/read_write_lock-2b.i:717:3-717:36], lock:{[__VERIFIER_atomic]}, region:{w} (conf. 110)  (exp: & w) (pthread-atomic/read_write_lock-2b.i:690:3-690:36)
+  read with thread:[main, reader@pthread-atomic/read_write_lock-2b.i:716:3-716:36], lock:{[__VERIFIER_atomic]}, region:{w} (conf. 110)  (exp: & w) (pthread-atomic/read_write_lock-2b.i:694:3-694:28)
+  read with thread:[main, reader@pthread-atomic/read_write_lock-2b.i:718:3-718:36], lock:{[__VERIFIER_atomic]}, region:{w} (conf. 110)  (exp: & w) (pthread-atomic/read_write_lock-2b.i:694:3-694:28)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.407
+[Info] vars: 213, evals: 438
+
+[Info] |called|=0
+
+Memory statistics: total=281.88MB, max=9.03MB, minor=279.84MB, major=10.19MB, promoted=8.15MB
+    minor collections=135  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

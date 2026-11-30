@@ -1,0 +1,108 @@
+docker run --rm --platform linux/amd64 --name gb_b7ec4b55b9 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint goblint-regression/09-regions_21-arrayloop2_nr.c
+
+[0;34m[Info] unrolling loop at goblint-regression/09-regions_21-arrayloop2_nr.c:61:3-74:3 with factor 10[0;0;00m
+[0;34m[Info] unrolling loop at goblint-regression/09-regions_21-arrayloop2_nr.c:80:3-84:3 with factor 10[0;0;00m
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] malloc wrapper: new[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Unknown] lval (& p)->list points to a non-local variable. Invalid pointer dereference may occur (goblint-regression/09-regions_21-arrayloop2_nr.c:35:3-35:20)
+[Warning][Unknown] lval (& p)->list points to a non-local variable. Invalid pointer dereference may occur (goblint-regression/09-regions_21-arrayloop2_nr.c:36:3-36:20)
+[Warning][Unknown] lval (& p)->list points to a non-local variable. Invalid pointer dereference may occur (goblint-regression/09-regions_21-arrayloop2_nr.c:37:1-37:1)
+[Warning][Unknown] lval (& tmp)->list points to a non-local variable. Invalid pointer dereference may occur (goblint-regression/09-regions_21-arrayloop2_nr.c:47:20-47:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:48:3-48:19)
+[Warning][Unknown] lval (& tmp)->list points to a non-local variable. Invalid pointer dereference may occur (goblint-regression/09-regions_21-arrayloop2_nr.c:49:3-49:19)
+[Warning][Unknown] lval (& tmp)->list points to a non-local variable. Invalid pointer dereference may occur (goblint-regression/09-regions_21-arrayloop2_nr.c:50:3-50:19)
+[Warning][Unknown] lval (& tmp)->list points to a non-local variable. Invalid pointer dereference may occur (goblint-regression/09-regions_21-arrayloop2_nr.c:51:3-51:19)
+[Warning][Unknown] lval (& tmp)->list points to a non-local variable. Invalid pointer dereference may occur (goblint-regression/09-regions_21-arrayloop2_nr.c:52:1-52:1)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:66:12-66:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:68:7-68:25)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_21-arrayloop2_nr.c:68:7-68:25)
+[Warning][Unknown] unlocking mutex (c.slots_mutex[def_exc:Unknown int([0,31]); intervals:[0,9]; enums:not {} ([0,31])]) which may not be held (goblint-regression/09-regions_21-arrayloop2_nr.c:72:5-72:44)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:66:12-66:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:68:7-68:25)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_21-arrayloop2_nr.c:68:7-68:25)
+[Warning][Unknown] unlocking mutex (c.slots_mutex[def_exc:Unknown int([-31,31]); intervals:[1,9]; enums:not {} ([-31,31])]) which may not be held (goblint-regression/09-regions_21-arrayloop2_nr.c:72:5-72:44)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:66:12-66:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:68:7-68:25)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_21-arrayloop2_nr.c:68:7-68:25)
+[Warning][Unknown] unlocking mutex (c.slots_mutex[def_exc:Unknown int([-31,31]); intervals:[2,9]; enums:not {} ([-31,31])]) which may not be held (goblint-regression/09-regions_21-arrayloop2_nr.c:72:5-72:44)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:66:12-66:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:68:7-68:25)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_21-arrayloop2_nr.c:68:7-68:25)
+[Warning][Unknown] unlocking mutex (c.slots_mutex[def_exc:Unknown int([-31,31]); intervals:[3,9]; enums:not {} ([-31,31])]) which may not be held (goblint-regression/09-regions_21-arrayloop2_nr.c:72:5-72:44)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:66:12-66:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:68:7-68:25)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_21-arrayloop2_nr.c:68:7-68:25)
+[Warning][Unknown] unlocking mutex (c.slots_mutex[def_exc:Unknown int([-31,31]); intervals:[4,9]; enums:not {} ([-31,31])]) which may not be held (goblint-regression/09-regions_21-arrayloop2_nr.c:72:5-72:44)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:66:12-66:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:68:7-68:25)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_21-arrayloop2_nr.c:68:7-68:25)
+[Warning][Unknown] unlocking mutex (c.slots_mutex[def_exc:Unknown int([-31,31]); intervals:[5,9]; enums:not {} ([-31,31])]) which may not be held (goblint-regression/09-regions_21-arrayloop2_nr.c:72:5-72:44)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:66:12-66:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:68:7-68:25)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_21-arrayloop2_nr.c:68:7-68:25)
+[Warning][Unknown] unlocking mutex (c.slots_mutex[def_exc:Unknown int([-31,31]); intervals:[6,9]; enums:not {} ([-31,31])]) which may not be held (goblint-regression/09-regions_21-arrayloop2_nr.c:72:5-72:44)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:66:12-66:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:68:7-68:25)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_21-arrayloop2_nr.c:68:7-68:25)
+[Warning][Unknown] unlocking mutex (c.slots_mutex[def_exc:Unknown int([-31,31]); intervals:[7,9]; enums:not {} ([-31,31])]) which may not be held (goblint-regression/09-regions_21-arrayloop2_nr.c:72:5-72:44)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:66:12-66:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:68:7-68:25)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_21-arrayloop2_nr.c:68:7-68:25)
+[Warning][Unknown] unlocking mutex (c.slots_mutex[def_exc:Unknown int([-31,31]); intervals:[8,9]; enums:not {} ([-31,31])]) which may not be held (goblint-regression/09-regions_21-arrayloop2_nr.c:72:5-72:44)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:66:12-66:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_21-arrayloop2_nr.c:67:7-67:19)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (goblint-regression/09-regions_21-arrayloop2_nr.c:68:7-68:25)
+[Info][Unsound] Write to unknown address: privatization is unsound. (goblint-regression/09-regions_21-arrayloop2_nr.c:68:7-68:25)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 42
+  dead: 0
+  total lines: 42
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 8
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.874
+[Info] vars: 1209, evals: 2022
+
+[Info] |called|=0
+
+Memory statistics: total=2019.80MB, max=20.28MB, minor=2017.42MB, major=32.18MB, promoted=29.80MB
+    minor collections=966  major collections=8 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

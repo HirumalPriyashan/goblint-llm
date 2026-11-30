@@ -1,0 +1,52 @@
+docker run --rm --platform linux/amd64 --name gb_49009ed130 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-race-challenges/thread-local-value-dynamic.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, threads_total, i, i___0, tmp, n, i, i___0, tmp, cond, cond, __x, __x, __x, __bsx, tmp, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (pthread-race-challenges/thread-local-value-dynamic.i:1068:5-1068:36)
+[Info][Unsound] Write to unknown address: privatization is unsound. (pthread-race-challenges/thread-local-value-dynamic.i:1068:5-1068:36)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (pthread-race-challenges/thread-local-value-dynamic.i:1071:5-1071:16)
+[Info][Unsound] Write to unknown address: privatization is unsound. (pthread-race-challenges/thread-local-value-dynamic.i:1071:5-1071:16)
+[Warning][Deadcode] Function '__bswap_16' is uncalled: 1 LLoC (pthread-race-challenges/thread-local-value-dynamic.i:170:1-174:1)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-race-challenges/thread-local-value-dynamic.i:175:1-179:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-race-challenges/thread-local-value-dynamic.i:180:15-184:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-race-challenges/thread-local-value-dynamic.i:185:1-189:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-race-challenges/thread-local-value-dynamic.i:190:1-194:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-race-challenges/thread-local-value-dynamic.i:195:1-199:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 30
+  dead: 6 (6 in uncalled functions)
+  total lines: 36
+[Warning][Race] Memory location (alloc@sid:29@tid:[main, thread@pthread-race-challenges/thread-local-value-dynamic.i:1082:5-1082:64])[?] (race with conf. 100): (pthread-race-challenges/thread-local-value-dynamic.i:1066:3-1066:32)
+  write with region:{data} (conf. 100)  (exp: & *(data + i___0)) (pthread-race-challenges/thread-local-value-dynamic.i:1071:5-1071:16)
+  write with thread:[main, thread@pthread-race-challenges/thread-local-value-dynamic.i:1082:5-1082:64], region:{data} (conf. 100)  (exp: & *(data + i___0)) (pthread-race-challenges/thread-local-value-dynamic.i:1071:5-1071:16)
+  read with region:{data} (conf. 100)  (exp: & *(data + i)) (pthread-race-challenges/thread-local-value-dynamic.i:1068:5-1068:36)
+  read with thread:[main, thread@pthread-race-challenges/thread-local-value-dynamic.i:1082:5-1082:64], region:{data} (conf. 100)  (exp: & *(data + i)) (pthread-race-challenges/thread-local-value-dynamic.i:1068:5-1068:36)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-race-challenges/thread-local-value-dynamic.i:1054:73-1054:74)
+[Warning][Race] Memory location (alloc@sid:29@tid:[main, {thread@pthread-race-challenges/thread-local-value-dynamic.i:1082:5-1082:64}])[?] (race with conf. 100): (pthread-race-challenges/thread-local-value-dynamic.i:1066:3-1066:32)
+  write with region:{data} (conf. 100)  (exp: & *(data + i___0)) (pthread-race-challenges/thread-local-value-dynamic.i:1071:5-1071:16)
+  write with thread:[main, thread@pthread-race-challenges/thread-local-value-dynamic.i:1082:5-1082:64], region:{data} (conf. 100)  (exp: & *(data + i___0)) (pthread-race-challenges/thread-local-value-dynamic.i:1071:5-1071:16)
+  read with region:{data} (conf. 100)  (exp: & *(data + i)) (pthread-race-challenges/thread-local-value-dynamic.i:1068:5-1068:36)
+  read with thread:[main, thread@pthread-race-challenges/thread-local-value-dynamic.i:1082:5-1082:64], region:{data} (conf. 100)  (exp: & *(data + i)) (pthread-race-challenges/thread-local-value-dynamic.i:1068:5-1068:36)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 7
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.522
+[Info] vars: 160, evals: 449
+
+[Info] |called|=0
+
+Memory statistics: total=521.63MB, max=11.95MB, minor=519.40MB, major=12.62MB, promoted=10.40MB
+    minor collections=250  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

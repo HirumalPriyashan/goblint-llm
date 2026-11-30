@@ -1,0 +1,97 @@
+docker run --rm --platform linux/amd64 --name gb_f9187df1a2 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread/twostage_3-race.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] iTThreads, iRThreads, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, err, err, err, i, argc, t1, t2, __x, __x, __x, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (pthread/twostage_3-race.i:1277:13-1277:62)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (pthread/twostage_3-race.i:1277:13-1277:62)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (pthread/twostage_3-race.i:1277:13-1277:62)
+[Info][Imprecise] Invalidating expressions: & iTThreads (pthread/twostage_3-race.i:1280:13-1280:46)
+[Info][Imprecise] Invalidating expressions: & iRThreads (pthread/twostage_3-race.i:1281:13-1281:46)
+[Info][Imprecise] Invalidating expressions: & err (pthread/twostage_3-race.i:1289:9-1289:64)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (pthread/twostage_3-race.i:1290:9-1290:63)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (pthread/twostage_3-race.i:1290:9-1290:63)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (pthread/twostage_3-race.i:1290:9-1290:63)
+[Info][Imprecise] Invalidating expressions: & err (pthread/twostage_3-race.i:1293:9-1293:64)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (pthread/twostage_3-race.i:1294:9-1294:63)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (pthread/twostage_3-race.i:1294:9-1294:63)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (pthread/twostage_3-race.i:1294:9-1294:63)
+[Warning][Integer > Overflow][CWE-191] Unsigned integer underflow in internal cast (pthread/twostage_3-race.i:1297:5-1297:31)
+[Warning][Integer > Overflow][CWE-191] Unsigned integer underflow in internal cast (pthread/twostage_3-race.i:1298:5-1298:31)
+[Info][Imprecise] Invalidating expressions: & err (pthread/twostage_3-race.i:1300:13-1300:85)
+[Warning][Unknown] unlocking mutex (((alloc@sid:56@tid:[main]), pthread/twostage_3-race.i:1287:5-1287:68)) which may not be held (pthread/twostage_3-race.i:1247:5-1247:36)
+[Warning][Unknown] unlocking mutex (((alloc@sid:58@tid:[main]), pthread/twostage_3-race.i:1288:5-1288:68)) which may not be held (pthread/twostage_3-race.i:1250:5-1250:36)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (pthread/twostage_3-race.i:1301:13-1301:79)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (pthread/twostage_3-race.i:1301:13-1301:79)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (pthread/twostage_3-race.i:1301:13-1301:79)
+[Info][Unsound] Write to unknown address: privatization is unsound. (pthread/twostage_3-race.i:1301:13-1301:79)
+[Info][Imprecise] Invalidating expressions: & err (pthread/twostage_3-race.i:1306:13-1306:85)
+[Warning][Unknown] unlocking mutex (((alloc@sid:56@tid:[main]), pthread/twostage_3-race.i:1287:5-1287:68)) which may not be held (pthread/twostage_3-race.i:1258:9-1258:40)
+[Warning][Unknown] unlocking mutex (((alloc@sid:56@tid:[main]), pthread/twostage_3-race.i:1287:5-1287:68)) which may not be held (pthread/twostage_3-race.i:1262:5-1262:36)
+[Warning][Unknown] unlocking mutex (((alloc@sid:58@tid:[main]), pthread/twostage_3-race.i:1288:5-1288:68)) which may not be held (pthread/twostage_3-race.i:1265:5-1265:36)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (pthread/twostage_3-race.i:1267:9-1267:40)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (pthread/twostage_3-race.i:1267:9-1267:40)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (pthread/twostage_3-race.i:1267:9-1267:40)
+[Info][Unsound] Write to unknown address: privatization is unsound. (pthread/twostage_3-race.i:1267:9-1267:40)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (pthread/twostage_3-race.i:1307:13-1307:77)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (pthread/twostage_3-race.i:1307:13-1307:77)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (pthread/twostage_3-race.i:1307:13-1307:77)
+[Info][Unsound] Write to unknown address: privatization is unsound. (pthread/twostage_3-race.i:1307:13-1307:77)
+[Info][Imprecise] Invalidating expressions: & err (pthread/twostage_3-race.i:1312:13-1312:61)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (pthread/twostage_3-race.i:1313:13-1313:61)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (pthread/twostage_3-race.i:1313:13-1313:61)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (pthread/twostage_3-race.i:1313:13-1313:61)
+[Info][Unsound] Write to unknown address: privatization is unsound. (pthread/twostage_3-race.i:1313:13-1313:61)
+[Info][Imprecise] Invalidating expressions: & err (pthread/twostage_3-race.i:1318:13-1318:61)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (pthread/twostage_3-race.i:1319:13-1319:61)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (pthread/twostage_3-race.i:1319:13-1319:61)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (pthread/twostage_3-race.i:1319:13-1319:61)
+[Info][Unsound] Write to unknown address: privatization is unsound. (pthread/twostage_3-race.i:1319:13-1319:61)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread/twostage_3-race.i:415:1-419:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread/twostage_3-race.i:420:1-424:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread/twostage_3-race.i:425:1-429:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread/twostage_3-race.i:430:1-434:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread/twostage_3-race.i:435:1-439:1)
+[Warning][Deadcode] Function 'lock' is uncalled: 4 LLoC (pthread/twostage_3-race.i:1325:1-1331:1)
+[Warning][Deadcode] Function 'unlock' is uncalled: 4 LLoC (pthread/twostage_3-race.i:1332:1-1338:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 61
+  dead: 13 (13 in uncalled functions)
+  total lines: 74
+[Warning][Race] Memory location data2Value (race with conf. 110): (pthread/twostage_3-race.i:1239:12-1239:26)
+  write with region:{data2Value} (conf. 110)  (exp: & data2Value) (pthread/twostage_3-race.i:1249:5-1249:32)
+  write with thread:[main, funcA@pthread/twostage_3-race.i:1300:13-1300:85], region:{data2Value} (conf. 110)  (exp: & data2Value) (pthread/twostage_3-race.i:1249:5-1249:32)
+  read with region:{data2Value} (conf. 110)  (exp: & data2Value) (pthread/twostage_3-race.i:1264:5-1264:20)
+  read with thread:[main, funcB@pthread/twostage_3-race.i:1306:13-1306:85], region:{data2Value} (conf. 110)  (exp: & data2Value) (pthread/twostage_3-race.i:1264:5-1264:20)
+[Warning][Race] Memory location data1Value (race with conf. 110): (pthread/twostage_3-race.i:1238:12-1238:26)
+  write with region:{data1Value} (conf. 110)  (exp: & data1Value) (pthread/twostage_3-race.i:1246:5-1246:19)
+  write with thread:[main, funcA@pthread/twostage_3-race.i:1300:13-1300:85], region:{data1Value} (conf. 110)  (exp: & data1Value) (pthread/twostage_3-race.i:1246:5-1246:19)
+  read with region:{data1Value} (conf. 110)  (exp: & data1Value) (pthread/twostage_3-race.i:1249:5-1249:32)
+  read with thread:[main, funcA@pthread/twostage_3-race.i:1300:13-1300:85], region:{data1Value} (conf. 110)  (exp: & data1Value) (pthread/twostage_3-race.i:1249:5-1249:32)
+  read with region:{data1Value} (conf. 110)  (exp: & data1Value) (pthread/twostage_3-race.i:1257:9-1257:24)
+  read with thread:[main, funcB@pthread/twostage_3-race.i:1306:13-1306:85], region:{data1Value} (conf. 110)  (exp: & data1Value) (pthread/twostage_3-race.i:1257:9-1257:24)
+  read with region:{data1Value} (conf. 110)  (exp: & data1Value) (pthread/twostage_3-race.i:1261:5-1261:20)
+  read with thread:[main, funcB@pthread/twostage_3-race.i:1306:13-1306:85], region:{data1Value} (conf. 110)  (exp: & data1Value) (pthread/twostage_3-race.i:1261:5-1261:20)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread/twostage_3-race.i:20:73-20:74)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 34
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.803
+[Info] vars: 196, evals: 867
+
+[Info] |called|=0
+
+Memory statistics: total=1214.24MB, max=15.34MB, minor=1211.96MB, major=19.58MB, promoted=17.29MB
+    minor collections=581  major collections=7 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

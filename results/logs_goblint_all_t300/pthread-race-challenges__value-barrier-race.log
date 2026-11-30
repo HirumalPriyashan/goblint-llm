@@ -1,0 +1,45 @@
+docker run --rm --platform linux/amd64 --name gb_5787a3160f --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-race-challenges/value-barrier-race.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] ready, data, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, threads_total, i, i___0, tmp, cond, __x, __x, __x, __bsx, tmp, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Deadcode] Function '__bswap_16' is uncalled: 1 LLoC (pthread-race-challenges/value-barrier-race.i:170:1-174:1)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-race-challenges/value-barrier-race.i:175:1-179:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-race-challenges/value-barrier-race.i:180:15-184:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-race-challenges/value-barrier-race.i:185:1-189:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-race-challenges/value-barrier-race.i:190:1-194:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-race-challenges/value-barrier-race.i:195:1-199:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 21
+  dead: 6 (6 in uncalled functions)
+  total lines: 27
+[Warning][Race] Memory location data (race with conf. 110): (pthread-race-challenges/value-barrier-race.i:1046:5-1046:13)
+  write with thread:[main], mhp:{created={[main, thread@pthread-race-challenges/value-barrier-race.i:1058:5-1058:64], [main, {thread@pthread-race-challenges/value-barrier-race.i:1058:5-1058:64}]}}, region:{data} (conf. 110)  (exp: & data) (pthread-race-challenges/value-barrier-race.i:1060:3-1060:33)
+  read with region:{data} (conf. 110)  (exp: & data) (pthread-race-challenges/value-barrier-race.i:1049:7-1049:15)
+  read with thread:[main, thread@pthread-race-challenges/value-barrier-race.i:1058:5-1058:64], region:{data} (conf. 110)  (exp: & data) (pthread-race-challenges/value-barrier-race.i:1049:7-1049:15)
+[Warning][Race] Memory location ready (race with conf. 110): (pthread-race-challenges/value-barrier-race.i:1045:7-1045:16)
+  write with thread:[main], mhp:{created={[main, thread@pthread-race-challenges/value-barrier-race.i:1058:5-1058:64], [main, {thread@pthread-race-challenges/value-barrier-race.i:1058:5-1058:64}]}}, region:{ready} (conf. 110)  (exp: & ready) (pthread-race-challenges/value-barrier-race.i:1061:3-1061:12)
+  read with region:{ready} (conf. 110)  (exp: & ready) (pthread-race-challenges/value-barrier-race.i:1048:10-1048:16)
+  read with thread:[main, thread@pthread-race-challenges/value-barrier-race.i:1058:5-1058:64], region:{ready} (conf. 110)  (exp: & ready) (pthread-race-challenges/value-barrier-race.i:1048:10-1048:16)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 4
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.434
+[Info] vars: 76, evals: 176
+
+[Info] |called|=0
+
+Memory statistics: total=332.93MB, max=9.03MB, minor=330.71MB, major=10.80MB, promoted=8.58MB
+    minor collections=160  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

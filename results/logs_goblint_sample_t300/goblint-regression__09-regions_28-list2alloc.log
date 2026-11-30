@@ -1,0 +1,37 @@
+docker run --rm --platform linux/amd64 --name gb_78fca2abdb --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint goblint-regression/09-regions_28-list2alloc.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, x, __x, __x, __x, __bsx, tmp, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/09-regions_28-list2alloc.c:29:3-29:13)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/09-regions_28-list2alloc.c:33:3-33:13)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 22
+  dead: 0
+  total lines: 22
+[Warning][Race] Memory location (alloc@sid:13@tid:[main]).datum (race with conf. 110): (goblint-regression/09-regions_28-list2alloc.c:18:12-18:41)
+  write with thread:[main, t_fun@goblint-regression/09-regions_28-list2alloc.c:44:3-44:40], lock:{A_mutex}, region:{A.datum} (conf. 110)  (exp: & A->datum) (goblint-regression/09-regions_28-list2alloc.c:29:3-29:13)
+  write with thread:[main], mhp:{created={[main, t_fun@goblint-regression/09-regions_28-list2alloc.c:44:3-44:40]}}, region:{A.datum} (conf. 110)  (exp: & *data) (goblint-regression/09-regions_28-list2alloc.c:50:3-50:13)
+  read with thread:[main, t_fun@goblint-regression/09-regions_28-list2alloc.c:44:3-44:40], lock:{A_mutex}, region:{A.datum} (conf. 110)  (exp: & A->datum) (goblint-regression/09-regions_28-list2alloc.c:29:3-29:13)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.303
+[Info] vars: 59, evals: 93
+
+[Info] |called|=0
+
+Memory statistics: total=93.01MB, max=8.77MB, minor=90.86MB, major=9.38MB, promoted=7.24MB
+    minor collections=45  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

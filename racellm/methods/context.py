@@ -19,11 +19,15 @@ class Context:
     prompt: Prompt
     client: ChatClient
     sampling: Sampling
+    variables: dict = field(default_factory=dict)    # more per-task template variables, e.g. facts
+    facts_error: str = ""                            # why the facts could not be extracted, if they could not
+    shown: str = ""                                  # the program as shown, without line numbers
+    view: object = None                              # racellm.facts.ShownFacts, when facts were extracted
     calls: list = field(default_factory=list)        # one log entry per chat() call
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
     def messages(self, **variables) -> list:
-        return self.prompt.messages(self.program, **variables)
+        return self.prompt.messages(self.program, **{**self.variables, **variables})
 
     def chat(self, messages: list, **overrides) -> Completion:
         sampling = self.sampling.with_(**overrides) if overrides else self.sampling

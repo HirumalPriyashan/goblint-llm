@@ -1,0 +1,50 @@
+docker run --rm --platform linux/amd64 --name gb_b582b981a8 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-lit/qw2004-1.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] pendingIo, stoppingFlag, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, status, pending, tmp, cond, cond, __x, __x, __x, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (pthread-lit/qw2004-1.i:714:5-714:16)
+[Warning][Integer > Overflow][CWE-190][CWE-191] Unsigned integer overflow and underflow in internal cast (pthread-lit/qw2004-1.i:687:1-687:1)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-lit/qw2004-1.i:707:2-707:27)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-lit/qw2004-1.i:55:1-59:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-lit/qw2004-1.i:60:1-64:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-lit/qw2004-1.i:65:1-69:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-lit/qw2004-1.i:70:1-74:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-lit/qw2004-1.i:75:1-79:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 47
+  dead: 5 (5 in uncalled functions)
+  total lines: 52
+[Warning][Race] Memory location stoppingFlag (race with conf. 110): (pthread-lit/qw2004-1.i:697:14-697:26)
+  write with thread:[main, BCSP_PnpStop@pthread-lit/qw2004-1.i:748:5-748:43], region:{stoppingFlag} (conf. 110)  (exp: & stoppingFlag) (pthread-lit/qw2004-1.i:736:5-736:21)
+  read with thread:[main], lock:{[__VERIFIER_atomic]}, mhp:{created={[main, BCSP_PnpStop@pthread-lit/qw2004-1.i:748:5-748:43]}}, region:{stoppingFlag} (conf. 110)  (exp: & stoppingFlag) (pthread-lit/qw2004-1.i:703:9-703:21)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-lit/qw2004-1.i:683:73-683:74)
+[Warning][Race] Memory location stopped (race with conf. 110): (pthread-lit/qw2004-1.i:700:14-700:21)
+  write with thread:[main, BCSP_PnpStop@pthread-lit/qw2004-1.i:748:5-748:43], region:{stopped} (conf. 110)  (exp: & stopped) (pthread-lit/qw2004-1.i:739:5-739:16)
+  read with thread:[main], mhp:{created={[main, BCSP_PnpStop@pthread-lit/qw2004-1.i:748:5-748:43]}}, region:{stopped} (conf. 110)  (exp: & stopped) (pthread-lit/qw2004-1.i:730:2-730:29)
+[Warning][Race] Memory location stoppingEvent (race with conf. 110): (pthread-lit/qw2004-1.i:699:14-699:27)
+  write with thread:[main, BCSP_PnpStop@pthread-lit/qw2004-1.i:748:5-748:43], region:{stoppingEvent} (conf. 110)  (exp: & stoppingEvent) (pthread-lit/qw2004-1.i:723:2-723:19)
+  write with thread:[main], mhp:{created={[main, BCSP_PnpStop@pthread-lit/qw2004-1.i:748:5-748:43]}}, region:{stoppingEvent} (conf. 110)  (exp: & stoppingEvent) (pthread-lit/qw2004-1.i:723:2-723:19)
+  read with thread:[main, BCSP_PnpStop@pthread-lit/qw2004-1.i:748:5-748:43], region:{stoppingEvent} (conf. 110)  (exp: & stoppingEvent) (pthread-lit/qw2004-1.i:738:5-738:39)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.330
+[Info] vars: 119, evals: 212
+
+[Info] |called|=0
+
+Memory statistics: total=157.18MB, max=7.85MB, minor=155.14MB, major=8.92MB, promoted=6.88MB
+    minor collections=75  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

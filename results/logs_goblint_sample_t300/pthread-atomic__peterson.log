@@ -1,0 +1,37 @@
+docker run --rm --platform linux/amd64 --name gb_f60e59f8ae --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-atomic/peterson.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] turn, x, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 23
+  dead: 0
+  total lines: 23
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-atomic/peterson.i:12:73-12:74)
+[Warning][Race] Memory location x (race with conf. 110): (pthread-atomic/peterson.i:733:5-733:6)
+  write with thread:[main, thr1@pthread-atomic/peterson.i:754:3-754:34], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/peterson.i:738:3-738:8)
+  write with thread:[main, thr2@pthread-atomic/peterson.i:755:3-755:34], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/peterson.i:747:3-747:8)
+  read with thread:[main, thr1@pthread-atomic/peterson.i:754:3-754:34], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/peterson.i:739:7-739:14)
+  read with thread:[main, thr2@pthread-atomic/peterson.i:755:3-755:34], region:{x} (conf. 110)  (exp: & x) (pthread-atomic/peterson.i:748:7-748:14)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 2
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.316
+[Info] vars: 76, evals: 113
+
+[Info] |called|=0
+
+Memory statistics: total=100.25MB, max=7.85MB, minor=98.18MB, major=8.44MB, promoted=6.37MB
+    minor collections=48  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

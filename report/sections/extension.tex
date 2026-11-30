@@ -1,0 +1,29 @@
+\section{Extension: Goblint First, \sys{} Where It Is Unsure}
+\label{sec:hybrid}
+
+Goblint's verifier view made no error in our runs, and its \cmd{unknown} answers mark exactly the tasks
+it cannot decide. The hybrid (\RQ{5}) keeps every Goblint \cmd{true} and gives each \cmd{unknown} task to
+\sys{}; it is computed from the saved results of both tools, with no new runs. This follows the
+analyser-first pattern of LLift~\cite{li2024llift}.
+
+\paragraph{What the LLM must do.}
+Goblint's 714 proofs stay, and the 316 undecided tasks hold all 236 racy tasks and 80 race-free ones, so
+every race found, miss and false alarm of the hybrid comes from the LLM. The undecided set is 75\% racy,
+which favours answering ``race'', but answering ``race'' everywhere would raise 80 false alarms: the LLM
+must be precise on the 80 race-free tasks that defeated Goblint, and must not miss races. Abstaining
+costs nothing against Goblint, whose answer there is \cmd{unknown} too.
+
+\paragraph{Result.}
+On the undecided tasks \sys{} finds 186--190 of the 236 races, misses 22--23, raises 20--22 false alarms,
+proves 43--45 tasks race-free and abstains on 39--42 (Table~\ref{tab:main}). There it is much more precise
+than on the whole benchmark (precision 0.90, since Goblint proves every \cmd{pthread-wmm} task and all but
+two \cmd{weaver} tasks). Against Goblint's bug-finder view, the hybrid raises 20--22 false alarms instead
+of 77 and proves 43--45 more race-free tasks, but finds 42--46 fewer races and misses 22--23 that the bug
+finder reports. No configuration avoids the misses: on the undecided tasks the one-call prompts miss 35
+(\cmd{grounded\_facts}) to 66 (\cmd{zero\_shot}) races, \emph{refine} 26, the review on \cmd{grounded} 24
+and \sys{} without facts for the LLM 22, with 16 to 29 false alarms. The review is what keeps the reviewed
+hybrids' misses lowest: it trades recall for fewer misses. In points every hybrid stays below Goblint's
+1428 (\sys{} 632--648, at best 733 without facts for the LLM). The hybrid costs about two LLM calls on each of
+the 316 tasks (633 in run~1) on top of Goblint's run. A variant would give \sys{} Goblint's race warnings
+as the pairs to judge, so that the LLM adjudicates warnings instead of searching from scratch; we leave
+it to future work.

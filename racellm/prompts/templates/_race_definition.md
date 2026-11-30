@@ -1,4 +1,4 @@
-Definition used by SV-COMP's no-data-race property (the ground truth you are judged against):
+Definition of a data race:
 
 - A data race is two memory accesses to the same location, made by different threads, at least
   one of them a write, that can happen concurrently in some reachable execution, i.e. no

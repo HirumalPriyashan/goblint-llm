@@ -1,0 +1,22 @@
+\section*{AI Usage Statement}
+\label{sec:ai}
+
+I used Claude Code (Anthropic) as a programming and writing assistant throughout the project.
+
+\paragraph{Where AI was used.}
+\emph{Ideation and planning:} Claude proposed candidate baselines and analysis tasks, and drafted the
+project plan and the ablation plan from my outline. \emph{Implementation:} Claude wrote code and scripts to my
+specifications, and I reviewed the code. \emph{Literature:} Claude searched for and summarised related work
+and drafted BibTeX entries. \emph{Analysis and writing:} Claude computed the label-free extraction statistics and,
+after all runs had finished, every result statistic in this report from the saved result files (offline,
+without LLM calls). Claude also helped draft the text of this report and checked it against the course handout.
+\paragraph{My decisions and interventions.}
+I chose the problem (data races in C) and chose Goblint as the baseline. I ran
+Goblint and, after an early pilot, every LLM experiment myself. When I found that the first fact extractor had been debugged on
+evaluation tasks, I had it removed, and set the rules that no component may be tuned on benchmark tasks
+or labels and that the assistant makes no LLM calls. I decided that the
+facts should come from Clang and stay generic, with nothing specific to SV-COMP, and I proposed reviewing
+each answer with a second LLM call, which became the judge. I asked for the answer parser to be cut back
+to schema-checked JSON when its fallback could invent verdicts. I chose the model, the policies evaluated
+and the case studies, decided to report all 1030 tasks, and checked
+numbers and claims in the final report against the result files.

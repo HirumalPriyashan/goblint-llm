@@ -52,5 +52,6 @@ def build(task: Task, cfg: RunConfig, status: str, answer: Optional[Answer], ctx
         "cost_usd": round(model.cost_usd(usage), 6) if model.input_price or model.output_price else None,
         "truncated": any(c["finish_reason"] == "length" for c in completions),
         "program_chars": len(ctx.program),
+        "facts_error": ctx.facts_error,
         "notes": notes or {}, "error": error[:500],
     }

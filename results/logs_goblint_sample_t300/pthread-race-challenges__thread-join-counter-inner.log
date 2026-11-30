@@ -1,0 +1,37 @@
+docker run --rm --platform linux/amd64 --name gb_c7fa3f16f1 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-race-challenges/thread-join-counter-inner.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] threads_alive, keep_alive, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, threads_total, i, tmp, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-race-challenges/thread-join-counter-inner.i:694:3-694:18)
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (pthread-race-challenges/thread-join-counter-inner.i:707:3-707:18)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 40
+  dead: 0
+  total lines: 40
+[Warning][Race] Memory location data (race with conf. 110): (pthread-race-challenges/thread-join-counter-inner.i:690:5-690:13)
+  write with lock:{data_mutex}, region:{data} (conf. 110)  (exp: & data) (pthread-race-challenges/thread-join-counter-inner.i:701:5-701:35)
+  write with thread:[main, thread@pthread-race-challenges/thread-join-counter-inner.i:717:5-717:60], lock:{data_mutex}, region:{data} (conf. 110)  (exp: & data) (pthread-race-challenges/thread-join-counter-inner.i:701:5-701:35)
+  read with thread:[main], mhp:{created={[main, thread@pthread-race-challenges/thread-join-counter-inner.i:717:5-717:60], [main, {thread@pthread-race-challenges/thread-join-counter-inner.i:717:5-717:60}]}}, region:{data} (conf. 110)  (exp: & data) (pthread-race-challenges/thread-join-counter-inner.i:731:10-731:14)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 7
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.468
+[Info] vars: 127, evals: 661
+
+[Info] |called|=0
+
+Memory statistics: total=434.67MB, max=10.39MB, minor=432.57MB, major=11.16MB, promoted=9.06MB
+    minor collections=208  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

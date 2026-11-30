@@ -1,0 +1,71 @@
+docker run --rm --platform linux/amd64 --name gb_2d912b81d8 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-divine/tls_basic.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, val, r, tmp, val, r, tmp___0, __x, __x, __x, __bsx, tmp, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Imprecise] Invalidating expressions: & key (pthread-divine/tls_basic.i:709:9-709:52)
+[Info][Imprecise] Invalidating expressions: & tmp (pthread-divine/tls_basic.i:709:9-709:52)
+[Info][Imprecise] INVALIDATING ALL GLOBALS! (pthread-divine/tls_basic.i:712:10-712:48)
+[Info][Imprecise] Invalidating expressions: & tmp___0 (pthread-divine/tls_basic.i:712:10-712:48)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in cast (pthread-divine/tls_basic.i:712:10-712:48)
+[Info][Imprecise] INVALIDATING ALL GLOBALS! (pthread-divine/tls_basic.i:699:10-699:49)
+[Info][Imprecise] Invalidating expressions: & tmp (pthread-divine/tls_basic.i:699:10-699:49)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in cast (pthread-divine/tls_basic.i:699:10-699:49)
+[Info][Imprecise] INVALIDATING ALL GLOBALS! (pthread-divine/tls_basic.i:701:9-701:52)
+[Info][Imprecise] Invalidating expressions: (void const   *)((void *)42) (pthread-divine/tls_basic.i:701:9-701:52)
+[Info][Imprecise] Invalidating expressions: & tmp___0 (pthread-divine/tls_basic.i:701:9-701:52)
+[Info][Unsound] Write to unknown address: privatization is unsound. (pthread-divine/tls_basic.i:701:9-701:52)
+[Info][Unsound] Access to unknown address could be global (pthread-divine/tls_basic.i:701:9-701:52)
+[Info][Imprecise] INVALIDATING ALL GLOBALS! (pthread-divine/tls_basic.i:703:5-703:44)
+[Info][Imprecise] Invalidating expressions: & tmp___1 (pthread-divine/tls_basic.i:703:5-703:44)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in cast (pthread-divine/tls_basic.i:703:5-703:44)
+[Info][Imprecise] INVALIDATING ALL GLOBALS! (pthread-divine/tls_basic.i:715:5-715:43)
+[Info][Imprecise] Invalidating expressions: & tmp___1 (pthread-divine/tls_basic.i:715:5-715:43)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in cast (pthread-divine/tls_basic.i:715:5-715:43)
+[Info][Imprecise] INVALIDATING ALL GLOBALS! (pthread-divine/tls_basic.i:717:5-717:47)
+[Info][Imprecise] Invalidating expressions: (void const   *)((void *)16) (pthread-divine/tls_basic.i:717:5-717:47)
+[Info][Imprecise] Invalidating expressions: & r (pthread-divine/tls_basic.i:717:5-717:47)
+[Info][Unsound] Write to unknown address: privatization is unsound. (pthread-divine/tls_basic.i:717:5-717:47)
+[Info][Unsound] Access to unknown address could be global (pthread-divine/tls_basic.i:717:5-717:47)
+[Info][Imprecise] INVALIDATING ALL GLOBALS! (pthread-divine/tls_basic.i:719:5-719:43)
+[Info][Imprecise] Invalidating expressions: & tmp___2 (pthread-divine/tls_basic.i:719:5-719:43)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in cast (pthread-divine/tls_basic.i:719:5-719:43)
+[Info][Imprecise] INVALIDATING ALL GLOBALS! (pthread-divine/tls_basic.i:722:5-722:43)
+[Info][Imprecise] Invalidating expressions: & tmp___3 (pthread-divine/tls_basic.i:722:5-722:43)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in cast (pthread-divine/tls_basic.i:722:5-722:43)
+[Warning][Deadcode] Function '__bswap_16' is uncalled: 1 LLoC (pthread-divine/tls_basic.i:63:1-67:1)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-divine/tls_basic.i:68:1-72:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-divine/tls_basic.i:73:15-77:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-divine/tls_basic.i:78:1-82:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-divine/tls_basic.i:83:1-87:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-divine/tls_basic.i:88:1-92:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 26
+  dead: 6 (6 in uncalled functions)
+  total lines: 32
+[Warning][Race] Memory location (void const   ) (race with conf. 90):
+  write with thread:[main, worker@pthread-divine/tls_basic.i:714:5-714:54] (conf. 90)  (exp: (void const   *)((void *)42)) (pthread-divine/tls_basic.i:701:9-701:52)
+  write with thread:[main], mhp:{created={[main, worker@pthread-divine/tls_basic.i:714:5-714:54]}} (conf. 90)  (exp: (void const   *)((void *)16)) (pthread-divine/tls_basic.i:717:5-717:47)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-divine/tls_basic.i:696:73-696:74)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.350
+[Info] vars: 137, evals: 144
+
+[Info] |called|=0
+
+Memory statistics: total=108.00MB, max=7.85MB, minor=105.96MB, major=8.60MB, promoted=6.56MB
+    minor collections=52  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

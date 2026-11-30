@@ -1,0 +1,59 @@
+docker run --rm --platform linux/amd64 --name gb_7874fed408 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-ext/48_ticket_lock_low_contention_vs-b.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] t, s, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, tmp, l, __x, __x, __x, __bsx, tmp, __bsx, tmp, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-191] Unsigned integer underflow in arithmethic conversion (pthread-ext/48_ticket_lock_low_contention_vs-b.i:693:3-693:31)
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in + (pthread-ext/48_ticket_lock_low_contention_vs-b.i:703:5-703:8)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-ext/48_ticket_lock_low_contention_vs-b.i:72:1-76:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-ext/48_ticket_lock_low_contention_vs-b.i:77:1-81:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-ext/48_ticket_lock_low_contention_vs-b.i:82:1-86:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-ext/48_ticket_lock_low_contention_vs-b.i:87:1-91:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-ext/48_ticket_lock_low_contention_vs-b.i:92:1-96:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 19
+  dead: 5 (5 in uncalled functions)
+  total lines: 24
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-ext/48_ticket_lock_low_contention_vs-b.i:17:73-17:74)
+[Warning][Race] Memory location s (race with conf. 110): (pthread-ext/48_ticket_lock_low_contention_vs-b.i:689:19-689:24)
+  write with region:{s} (conf. 110)  (exp: & s) (pthread-ext/48_ticket_lock_low_contention_vs-b.i:703:5-703:8)
+  write with thread:[main, thr1@pthread-ext/48_ticket_lock_low_contention_vs-b.i:709:34-709:64], region:{s} (conf. 110)  (exp: & s) (pthread-ext/48_ticket_lock_low_contention_vs-b.i:703:5-703:8)
+  write with thread:[main], mhp:{created={[main, thr1@pthread-ext/48_ticket_lock_low_contention_vs-b.i:709:34-709:64], [main, {thr1@pthread-ext/48_ticket_lock_low_contention_vs-b.i:709:34-709:64}]}}, region:{s} (conf. 110)  (exp: & s) (pthread-ext/48_ticket_lock_low_contention_vs-b.i:703:5-703:8)
+  read with region:{s} (conf. 110)  (exp: & s) (pthread-ext/48_ticket_lock_low_contention_vs-b.i:701:49-701:55)
+  read with thread:[main, thr1@pthread-ext/48_ticket_lock_low_contention_vs-b.i:709:34-709:64], region:{s} (conf. 110)  (exp: & s) (pthread-ext/48_ticket_lock_low_contention_vs-b.i:701:49-701:55)
+  read with thread:[main], mhp:{created={[main, thr1@pthread-ext/48_ticket_lock_low_contention_vs-b.i:709:34-709:64], [main, {thr1@pthread-ext/48_ticket_lock_low_contention_vs-b.i:709:34-709:64}]}}, region:{s} (conf. 110)  (exp: & s) (pthread-ext/48_ticket_lock_low_contention_vs-b.i:701:49-701:55)
+  read with region:{s} (conf. 110)  (exp: & s) (pthread-ext/48_ticket_lock_low_contention_vs-b.i:703:5-703:8)
+  read with thread:[main, thr1@pthread-ext/48_ticket_lock_low_contention_vs-b.i:709:34-709:64], region:{s} (conf. 110)  (exp: & s) (pthread-ext/48_ticket_lock_low_contention_vs-b.i:703:5-703:8)
+  read with thread:[main], mhp:{created={[main, thr1@pthread-ext/48_ticket_lock_low_contention_vs-b.i:709:34-709:64], [main, {thr1@pthread-ext/48_ticket_lock_low_contention_vs-b.i:709:34-709:64}]}}, region:{s} (conf. 110)  (exp: & s) (pthread-ext/48_ticket_lock_low_contention_vs-b.i:703:5-703:8)
+[Warning][Race] Memory location c (race with conf. 110): (pthread-ext/48_ticket_lock_low_contention_vs-b.i:697:10-697:15)
+  write with region:{c} (conf. 110)  (exp: & c) (pthread-ext/48_ticket_lock_low_contention_vs-b.i:702:3-702:8)
+  write with thread:[main, thr1@pthread-ext/48_ticket_lock_low_contention_vs-b.i:709:34-709:64], region:{c} (conf. 110)  (exp: & c) (pthread-ext/48_ticket_lock_low_contention_vs-b.i:702:3-702:8)
+  write with thread:[main], mhp:{created={[main, thr1@pthread-ext/48_ticket_lock_low_contention_vs-b.i:709:34-709:64], [main, {thr1@pthread-ext/48_ticket_lock_low_contention_vs-b.i:709:34-709:64}]}}, region:{c} (conf. 110)  (exp: & c) (pthread-ext/48_ticket_lock_low_contention_vs-b.i:702:3-702:8)
+  write with region:{c} (conf. 110)  (exp: & c) (pthread-ext/48_ticket_lock_low_contention_vs-b.i:702:73-702:78)
+  write with thread:[main, thr1@pthread-ext/48_ticket_lock_low_contention_vs-b.i:709:34-709:64], region:{c} (conf. 110)  (exp: & c) (pthread-ext/48_ticket_lock_low_contention_vs-b.i:702:73-702:78)
+  write with thread:[main], mhp:{created={[main, thr1@pthread-ext/48_ticket_lock_low_contention_vs-b.i:709:34-709:64], [main, {thr1@pthread-ext/48_ticket_lock_low_contention_vs-b.i:709:34-709:64}]}}, region:{c} (conf. 110)  (exp: & c) (pthread-ext/48_ticket_lock_low_contention_vs-b.i:702:73-702:78)
+  read with region:{c} (conf. 110)  (exp: & c) (pthread-ext/48_ticket_lock_low_contention_vs-b.i:702:15-702:24)
+  read with thread:[main, thr1@pthread-ext/48_ticket_lock_low_contention_vs-b.i:709:34-709:64], region:{c} (conf. 110)  (exp: & c) (pthread-ext/48_ticket_lock_low_contention_vs-b.i:702:15-702:24)
+  read with thread:[main], mhp:{created={[main, thr1@pthread-ext/48_ticket_lock_low_contention_vs-b.i:709:34-709:64], [main, {thr1@pthread-ext/48_ticket_lock_low_contention_vs-b.i:709:34-709:64}]}}, region:{c} (conf. 110)  (exp: & c) (pthread-ext/48_ticket_lock_low_contention_vs-b.i:702:15-702:24)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 2
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.460
+[Info] vars: 247, evals: 459
+
+[Info] |called|=0
+
+Memory statistics: total=378.28MB, max=10.39MB, minor=376.20MB, major=10.96MB, promoted=8.89MB
+    minor collections=181  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

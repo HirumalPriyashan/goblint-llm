@@ -1,0 +1,38 @@
+docker run --rm --platform linux/amd64 --name gb_ed6ebc9b5a --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint goblint-regression/04-mutex_45-escape_rc.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/04-mutex_45-escape_rc.c:17:4-17:9)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/04-mutex_45-escape_rc.c:27:3-27:6)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 13
+  dead: 0
+  total lines: 13
+[Warning][Race] Memory location i (race with conf. 110): (goblint-regression/04-mutex_45-escape_rc.c:24:7-24:8)
+  write with thread:[main, t_fun@goblint-regression/04-mutex_45-escape_rc.c:25:3-25:47], lock:{mutex1} (conf. 110)  (exp: & *p) (goblint-regression/04-mutex_45-escape_rc.c:17:4-17:9)
+  write with thread:[main], lock:{mutex2}, mhp:{created={[main, t_fun@goblint-regression/04-mutex_45-escape_rc.c:25:3-25:47]}} (conf. 110)  (exp: & i) (goblint-regression/04-mutex_45-escape_rc.c:27:3-27:6)
+  read with thread:[main, t_fun@goblint-regression/04-mutex_45-escape_rc.c:25:3-25:47], lock:{mutex1} (conf. 110)  (exp: & *p) (goblint-regression/04-mutex_45-escape_rc.c:17:4-17:9)
+  read with thread:[main], lock:{mutex2}, mhp:{created={[main, t_fun@goblint-regression/04-mutex_45-escape_rc.c:25:3-25:47]}} (conf. 110)  (exp: & i) (goblint-regression/04-mutex_45-escape_rc.c:27:3-27:6)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.278
+[Info] vars: 42, evals: 48
+
+[Info] |called|=0
+
+Memory statistics: total=63.15MB, max=7.85MB, minor=61.00MB, major=8.63MB, promoted=6.49MB
+    minor collections=31  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

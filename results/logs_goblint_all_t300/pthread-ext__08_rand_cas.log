@@ -1,0 +1,73 @@
+docker run --rm --platform linux/amd64 --name gb_93eea40cf9 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-ext/08_rand_cas.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] function PseudoRandomUsingAtomic_nextInt uses mod, enable congruence domain recursively for:[0;0;00m
+[0;34m[Info]   "down":[0;0;00m
+[0;34m[Info]     reach_error[0;0;00m
+[0;34m[Info]     __VERIFIER_atomic_CAS[0;0;00m
+[0;34m[Info]     calculateNext[0;0;00m
+[0;34m[Info]     __VERIFIER_nondet_int[0;0;00m
+[0;34m[Info]   "up":[0;0;00m
+[0;34m[Info]     PseudoRandomUsingAtomic__threadmain[0;0;00m
+[0;34m[Info]     thr1[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] m, state, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, myrand, cond, read, nexts, casret, nextInt_return, e, calculateNext_return, s2, __x, __x, __x, __bsx, tmp, __bsx, tmp, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-ext/08_rand_cas.i:74:1-78:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-ext/08_rand_cas.i:79:1-83:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-ext/08_rand_cas.i:84:1-88:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-ext/08_rand_cas.i:89:1-93:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-ext/08_rand_cas.i:94:1-98:1)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'PseudoRandomUsingAtomic_monitor' has dead code:
+  on line 752 (pthread-ext/08_rand_cas.i:752-752)
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 786 (pthread-ext/08_rand_cas.i:786-786)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 59
+  dead: 7 (5 in uncalled functions)
+  total lines: 66
+[Warning][Deadcode][CWE-570] condition '! (myrand <= 10)' is always false (pthread-ext/08_rand_cas.i:761:7-761:22)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/08_rand_cas.i:785:8-785:9)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-ext/08_rand_cas.i:17:73-17:74)
+[Warning][Race] Memory location seed (race with conf. 110): (pthread-ext/08_rand_cas.i:700:14-700:18)
+  write with lock:{[__VERIFIER_atomic]}, region:{seed} (conf. 110)  (exp: & *v) (pthread-ext/08_rand_cas.i:719:3-719:17)
+  write with thread:[main, thr1@pthread-ext/08_rand_cas.i:785:13-785:43], lock:{[__VERIFIER_atomic]}, region:{seed} (conf. 110)  (exp: & *v) (pthread-ext/08_rand_cas.i:719:3-719:17)
+  write with region:{seed} (conf. 110)  (exp: & seed) (pthread-ext/08_rand_cas.i:755:2-755:13)
+  write with thread:[main, thr1@pthread-ext/08_rand_cas.i:785:13-785:43], region:{seed} (conf. 110)  (exp: & seed) (pthread-ext/08_rand_cas.i:755:2-755:13)
+  read with lock:{[__VERIFIER_atomic]}, region:{seed} (conf. 110)  (exp: & *v) (pthread-ext/08_rand_cas.i:717:5-717:12)
+  read with thread:[main, thr1@pthread-ext/08_rand_cas.i:785:13-785:43], lock:{[__VERIFIER_atomic]}, region:{seed} (conf. 110)  (exp: & *v) (pthread-ext/08_rand_cas.i:717:5-717:12)
+  read with lock:{[__VERIFIER_atomic]}, region:{seed} (conf. 110)  (exp: & seed) (pthread-ext/08_rand_cas.i:731:3-731:14)
+  read with thread:[main, thr1@pthread-ext/08_rand_cas.i:785:13-785:43], lock:{[__VERIFIER_atomic]}, region:{seed} (conf. 110)  (exp: & seed) (pthread-ext/08_rand_cas.i:731:3-731:14)
+  read with lock:{[__VERIFIER_atomic]}, region:{seed} (conf. 110)  (exp: & seed) (pthread-ext/08_rand_cas.i:748:7-748:23)
+  read with thread:[main, thr1@pthread-ext/08_rand_cas.i:785:13-785:43], lock:{[__VERIFIER_atomic]}, region:{seed} (conf. 110)  (exp: & seed) (pthread-ext/08_rand_cas.i:748:7-748:23)
+[Warning][Race] Memory location state (race with conf. 110): (pthread-ext/08_rand_cas.i:763:14-763:23)
+  write with region:{state} (conf. 110)  (exp: & state) (pthread-ext/08_rand_cas.i:771:3-771:12)
+  write with thread:[main, thr1@pthread-ext/08_rand_cas.i:785:13-785:43], region:{state} (conf. 110)  (exp: & state) (pthread-ext/08_rand_cas.i:771:3-771:12)
+  read with region:{state} (conf. 110)  (exp: & state) (pthread-ext/08_rand_cas.i:769:2-769:8)
+  read with thread:[main, thr1@pthread-ext/08_rand_cas.i:785:13-785:43], region:{state} (conf. 110)  (exp: & state) (pthread-ext/08_rand_cas.i:769:2-769:8)
+  read with region:{state} (conf. 110)  (exp: & state) (pthread-ext/08_rand_cas.i:775:2-775:8)
+  read with thread:[main, thr1@pthread-ext/08_rand_cas.i:785:13-785:43], region:{state} (conf. 110)  (exp: & state) (pthread-ext/08_rand_cas.i:775:2-775:8)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/08_rand_cas.i:729:8-729:9)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/08_rand_cas.i:745:8-745:9)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 29
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.726
+[Info] vars: 303, evals: 640
+
+[Info] |called|=0
+
+Memory statistics: total=397.47MB, max=10.39MB, minor=395.38MB, major=11.26MB, promoted=9.16MB
+    minor collections=191  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

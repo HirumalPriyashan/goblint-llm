@@ -16,7 +16,6 @@ ROOT = PACKAGE_DIR.parent
 # Project layout (goblint-llm/):
 #   scripts/                  Goblint side: fetch_tasks.sh, select_tasks.py, run_goblint.py, score.py
 #   baseline/                 Goblint task manifests (tasks_all/sample/smoke.tsv), goblint.image/.version
-#   tasks_llm_smoke.tsv       balanced 21-task manifest for quick model checks
 #   benchmarks/sv-benchmarks/ sparse SV-COMP checkout; task paths are relative to its c/ folder
 #   results/                  Goblint results; results/llm/ holds the LLM runs
 #   racellm/                  this package

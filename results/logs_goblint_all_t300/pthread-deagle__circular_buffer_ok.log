@@ -1,0 +1,44 @@
+docker run --rm --platform linux/amd64 --name gb_b3ec124925 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-deagle/circular_buffer_ok.i
+
+[0;34m[Info] unrolling loop at pthread-deagle/circular_buffer_ok.i:725:3-737:3 with factor 7[0;0;00m
+[0;34m[Info] unrolling loop at pthread-deagle/circular_buffer_ok.i:743:3-754:3 with factor 7[0;0;00m
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] function insertLogElement uses mod, enable congruence domain recursively for:[0;0;00m
+[0;34m[Info]   "down":[0;0;00m
+[0;34m[Info]     reach_error[0;0;00m
+[0;34m[Info]   "up":[0;0;00m
+[0;34m[Info]     t1[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] value, buffer_size, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, tmp, i, tmp, b, max[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in internal cast (pthread-deagle/circular_buffer_ok.i:718:12-718:14)
+[Warning][Deadcode] Function 'insertLogElement' has dead code:
+  on line 714 (pthread-deagle/circular_buffer_ok.i:714-714)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 48
+  dead: 1
+  total lines: 49
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-deagle/circular_buffer_ok.i:681:73-681:74)
+[Warning][Deadcode][CWE-571] condition 'buffer_size > 0' is always true (pthread-deagle/circular_buffer_ok.i:708:7-708:44)
+[Warning][Deadcode][CWE-571] condition 'next < (unsigned int )buffer_size' is always true (pthread-deagle/circular_buffer_ok.i:713:5-713:21)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 4
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.889
+[Info] vars: 856, evals: 2205
+
+[Info] |called|=0
+
+Memory statistics: total=1377.37MB, max=15.81MB, minor=1375.22MB, major=21.54MB, promoted=19.40MB
+    minor collections=659  major collections=7 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

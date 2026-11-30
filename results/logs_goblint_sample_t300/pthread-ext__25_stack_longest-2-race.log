@@ -1,0 +1,78 @@
+docker run --rm --platform linux/amd64 --name gb_73b9465bde --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-ext/25_stack_longest-2-race.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] state, top, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, r, arg, tmp, r, tmp, newTop, d, oldTop, curr_alloc_idx, __x, __x, __x, __bsx, tmp, __bsx, tmp, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-ext/25_stack_longest-2-race.i:706:5-706:35)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-ext/25_stack_longest-2-race.i:711:3-711:22)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-ext/25_stack_longest-2-race.i:734:3-734:28)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-ext/25_stack_longest-2-race.i:72:1-76:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-ext/25_stack_longest-2-race.i:77:1-81:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-ext/25_stack_longest-2-race.i:82:1-86:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-ext/25_stack_longest-2-race.i:87:1-91:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-ext/25_stack_longest-2-race.i:92:1-96:1)
+[Warning][Deadcode] Function 'init' is uncalled: 2 LLoC (pthread-ext/25_stack_longest-2-race.i:740:1-742:1)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 776 (pthread-ext/25_stack_longest-2-race.i:776-776)
+[Warning][Deadcode] Function 'push_loop' has dead code:
+  on line 754 (pthread-ext/25_stack_longest-2-race.i:754-754)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 62
+  dead: 9 (7 in uncalled functions)
+  total lines: 71
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/25_stack_longest-2-race.i:750:8-750:9)
+[Warning][Race] Memory location top (race with conf. 110): (pthread-ext/25_stack_longest-2-race.i:702:5-702:8)
+  write with region:{top} (conf. 110)  (exp: & top) (pthread-ext/25_stack_longest-2-race.i:717:2-717:9)
+  write with thread:[main, thr1@pthread-ext/25_stack_longest-2-race.i:775:13-775:43], region:{top} (conf. 110)  (exp: & top) (pthread-ext/25_stack_longest-2-race.i:717:2-717:9)
+  write with region:{top} (conf. 110)  (exp: & top) (pthread-ext/25_stack_longest-2-race.i:735:3-735:15)
+  write with thread:[main, thr1@pthread-ext/25_stack_longest-2-race.i:775:13-775:43], region:{top} (conf. 110)  (exp: & top) (pthread-ext/25_stack_longest-2-race.i:735:3-735:15)
+  read with lock:{[__VERIFIER_atomic]}, region:{top} (conf. 110)  (exp: & top) (pthread-ext/25_stack_longest-2-race.i:720:5-720:13)
+  read with thread:[main, thr1@pthread-ext/25_stack_longest-2-race.i:775:13-775:43], lock:{[__VERIFIER_atomic]}, region:{top} (conf. 110)  (exp: & top) (pthread-ext/25_stack_longest-2-race.i:720:5-720:13)
+  read with region:{top} (conf. 110)  (exp: & top) (pthread-ext/25_stack_longest-2-race.i:733:3-733:15)
+  read with thread:[main, thr1@pthread-ext/25_stack_longest-2-race.i:775:13-775:43], region:{top} (conf. 110)  (exp: & top) (pthread-ext/25_stack_longest-2-race.i:733:3-733:15)
+[Warning][Race] Memory location state (race with conf. 110): (pthread-ext/25_stack_longest-2-race.i:756:5-756:14)
+  write with region:{state} (conf. 110)  (exp: & state) (pthread-ext/25_stack_longest-2-race.i:764:3-764:12)
+  write with thread:[main, thr1@pthread-ext/25_stack_longest-2-race.i:775:13-775:43], region:{state} (conf. 110)  (exp: & state) (pthread-ext/25_stack_longest-2-race.i:764:3-764:12)
+  read with region:{state} (conf. 110)  (exp: & state) (pthread-ext/25_stack_longest-2-race.i:762:2-762:8)
+  read with thread:[main, thr1@pthread-ext/25_stack_longest-2-race.i:775:13-775:43], region:{state} (conf. 110)  (exp: & state) (pthread-ext/25_stack_longest-2-race.i:762:2-762:8)
+  read with region:{state} (conf. 110)  (exp: & state) (pthread-ext/25_stack_longest-2-race.i:765:2-765:8)
+  read with thread:[main, thr1@pthread-ext/25_stack_longest-2-race.i:775:13-775:43], region:{state} (conf. 110)  (exp: & state) (pthread-ext/25_stack_longest-2-race.i:765:2-765:8)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/25_stack_longest-2-race.i:775:8-775:9)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-ext/25_stack_longest-2-race.i:17:73-17:74)
+[Warning][Race] Memory location next_alloc_idx (race with conf. 110): (pthread-ext/25_stack_longest-2-race.i:700:5-700:23)
+  write with region:{next_alloc_idx} (conf. 110)  (exp: & next_alloc_idx) (pthread-ext/25_stack_longest-2-race.i:711:3-711:22)
+  write with thread:[main, thr1@pthread-ext/25_stack_longest-2-race.i:775:13-775:43], region:{next_alloc_idx} (conf. 110)  (exp: & next_alloc_idx) (pthread-ext/25_stack_longest-2-race.i:711:3-711:22)
+  read with region:{next_alloc_idx} (conf. 110)  (exp: & next_alloc_idx) (pthread-ext/25_stack_longest-2-race.i:706:5-706:35)
+  read with thread:[main, thr1@pthread-ext/25_stack_longest-2-race.i:775:13-775:43], region:{next_alloc_idx} (conf. 110)  (exp: & next_alloc_idx) (pthread-ext/25_stack_longest-2-race.i:706:5-706:35)
+  read with region:{next_alloc_idx} (conf. 110)  (exp: & next_alloc_idx) (pthread-ext/25_stack_longest-2-race.i:710:3-710:34)
+  read with thread:[main, thr1@pthread-ext/25_stack_longest-2-race.i:775:13-775:43], region:{next_alloc_idx} (conf. 110)  (exp: & next_alloc_idx) (pthread-ext/25_stack_longest-2-race.i:710:3-710:34)
+  read with region:{next_alloc_idx} (conf. 110)  (exp: & next_alloc_idx) (pthread-ext/25_stack_longest-2-race.i:711:3-711:22)
+  read with thread:[main, thr1@pthread-ext/25_stack_longest-2-race.i:775:13-775:43], region:{next_alloc_idx} (conf. 110)  (exp: & next_alloc_idx) (pthread-ext/25_stack_longest-2-race.i:711:3-711:22)
+[Warning][Race] Memory location memory[?] (race with conf. 110): (pthread-ext/25_stack_longest-2-race.i:699:5-699:22)
+  write with region:{memory[?]} (conf. 110)  (exp: & memory[newTop]) (pthread-ext/25_stack_longest-2-race.i:731:3-731:23)
+  write with thread:[main, thr1@pthread-ext/25_stack_longest-2-race.i:775:13-775:43], region:{memory[?]} (conf. 110)  (exp: & memory[newTop]) (pthread-ext/25_stack_longest-2-race.i:731:3-731:23)
+  write with region:{memory[?]} (conf. 110)  (exp: & memory[newTop + 1]) (pthread-ext/25_stack_longest-2-race.i:734:3-734:28)
+  write with thread:[main, thr1@pthread-ext/25_stack_longest-2-race.i:775:13-775:43], region:{memory[?]} (conf. 110)  (exp: & memory[newTop + 1]) (pthread-ext/25_stack_longest-2-race.i:734:3-734:28)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 5
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.535
+[Info] vars: 578, evals: 864
+
+[Info] |called|=0
+
+Memory statistics: total=617.91MB, max=11.95MB, minor=615.77MB, major=13.72MB, promoted=11.59MB
+    minor collections=296  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

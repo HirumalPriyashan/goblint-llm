@@ -1,0 +1,67 @@
+docker run --rm --platform linux/amd64 --name gb_8c84bfa7d0 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-wmm/safe007_power.oepc-thin001_power.oepc.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] z$w_buff0_used, z$r_buff0_thd1, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, tmp, tmp___0, tmp, tmp, tmp___0, tmp___1, tmp___2, tmp___3, tmp___4, tmp___5, tmp___6, __x, __x, __x, __bsx, tmp, __bsx, tmp, expression, cond[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:787:3-787:42)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:802:3-802:42)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:822:3-822:42)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:856:3-856:159)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:86:1-90:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:91:1-95:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:96:1-100:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:101:1-105:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:106:1-110:1)
+[Warning][Deadcode] Function 'fence' is uncalled: 1 LLoC (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:826:1-828:1)
+[Warning][Deadcode] Function 'isync' is uncalled: 1 LLoC (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:829:1-831:1)
+[Warning][Deadcode] Function 'lwfence' is uncalled: 1 LLoC (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:832:1-834:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 88
+  dead: 8 (8 in uncalled functions)
+  total lines: 96
+[Warning][Deadcode][CWE-570] condition 'z$w_buff0_used' is always false (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:850:3-850:116)
+[Warning][Deadcode][CWE-570] condition 'z$w_buff1_used' (possibly inserted by CIL) is always false (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:850:3-850:116)
+[Warning][Deadcode][CWE-571] condition '! z$w_buff0_used' (possibly inserted by CIL) is always true (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:772:3-772:322)
+[Warning][Deadcode][CWE-571] condition '! z$w_buff0_used' (possibly inserted by CIL) is always true (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:769:3-769:306)
+[Warning][Deadcode][CWE-570] condition 'z$w_buff0_used' is always false (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:851:3-851:80)
+[Warning][Deadcode][CWE-570] condition 'z$w_buff0_used' is always false (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:852:3-852:116)
+[Warning][Deadcode][CWE-570] condition 'z$w_buff1_used' (possibly inserted by CIL) is always false (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:852:3-852:116)
+[Warning][Deadcode][CWE-570] condition 'z$w_buff0_used' is always false (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:815:3-815:104)
+[Warning][Deadcode][CWE-570] condition 'z$w_buff1_used' (possibly inserted by CIL) is always false (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:815:3-815:104)
+[Warning][Deadcode][CWE-571] condition '! z$w_buff0_used' (possibly inserted by CIL) is always true (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:773:3-773:323)
+[Warning][Deadcode][CWE-571] condition '! z$w_buff0_used' (possibly inserted by CIL) is always true (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:770:3-770:306)
+[Warning][Deadcode][CWE-570] condition 'z$w_buff0_used' is always false (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:816:3-816:80)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:18:73-18:74)
+[Warning][Deadcode][CWE-570] condition 'z$w_buff0_used' is always false (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:817:3-817:116)
+[Warning][Deadcode][CWE-570] condition 'z$w_buff1_used' (possibly inserted by CIL) is always false (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:817:3-817:116)
+[Warning][Deadcode][CWE-570] condition 'z$w_buff0_used' is always false (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:818:3-818:80)
+[Warning][Deadcode][CWE-570] condition 'z$w_buff0_used' is always false (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:819:3-819:116)
+[Warning][Deadcode][CWE-571] condition '! z$w_buff0_used' is always true (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:768:3-768:364)
+[Warning][Deadcode][CWE-570] condition 'z$w_buff1_used' (possibly inserted by CIL) is always false (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:819:3-819:116)
+[Warning][Deadcode][CWE-571] condition '! z$w_buff0_used' (possibly inserted by CIL) is always true (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:774:3-774:352)
+[Warning][Deadcode][CWE-571] condition '! z$w_buff0_used' (possibly inserted by CIL) is always true (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:771:3-771:350)
+[Warning][Deadcode][CWE-570] condition 'z$w_buff0_used' is always false (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:848:3-848:104)
+[Warning][Deadcode][CWE-570] condition 'z$w_buff1_used' (possibly inserted by CIL) is always false (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:848:3-848:104)
+[Warning][Deadcode][CWE-570] condition 'z$w_buff0_used' is always false (pthread-wmm/safe007_power.oepc-thin001_power.oepc.i:849:3-849:80)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.559
+[Info] vars: 523, evals: 1960
+
+[Info] |called|=0
+
+Memory statistics: total=609.76MB, max=11.95MB, minor=607.61MB, major=14.73MB, promoted=12.58MB
+    minor collections=292  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

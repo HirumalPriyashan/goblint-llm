@@ -1,0 +1,241 @@
+\section{\sys{}: Neuro-symbolic Race Detection}
+\label{sec:approach}
+
+In this section \sys{}'s design is described in detail. Section~\ref{sec:prepare} explains how programs
+are prepared for the model, Section~\ref{sec:facts} how the facts are extracted, Section~\ref{sec:prompt}
+how the prompt is constructed, and Section~\ref{sec:verify} how the answer is reviewed. Additionally,
+Figure~\ref{fig:pipeline} shows the pipeline of \sys{} and how the different components interact with each other.
+Four principles shaped the design:
+\textbf{P1, symbolic where syntax is reliable.} The tools state only what the syntax shows and never
+decide whether two accesses are ordered; that judgement belongs to the LLM.
+\textbf{P2, every claim cites a line}, so that claims can be checked through mechanical means.
+\textbf{P3, nothing benchmark-specific.} Prompts and extractor know C, POSIX and C11 threads and the
+GCC/Clang atomic builtins, and nothing about SV-COMP: no template, extractor rule or check mentions the
+benchmark or its helper functions. No component was tuned by inspecting evaluation tasks or their
+labels.
+\textbf{P4, scepticism on both sides.} Race claims and race-freedom claims are both reviewed, each by the
+check that fits it. When the claim is unknown, the review is skipped.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=1.8mm,
+  box/.style={draw, rounded corners=2pt, align=left, text width=0.78\columnwidth, inner sep=2.5pt,
+              font=\scriptsize},
+  sym/.style={box, fill=blue!7},
+  neu/.style={box, fill=orange!18},
+  io/.style={box, fill=gray!10, align=center, text width=0.55\columnwidth},
+  arr/.style={-{Latex[length=1.5mm]}, semithick}]
+\node[io] (in) {C program (\cmd{.c} or preprocessed \cmd{.i})};
+\node[sym, below=of in] (prep) {\textbf{1 Prepare} (\S\ref{sec:prepare}): strip comments, \cmd{\#line}
+  markers and libc declarations; mask file names; number the lines.};
+\node[sym, below=of prep] (facts) {\textbf{2 Facts} (\S\ref{sec:facts}): Clang AST $\to$ threads, where
+  they start and are joined, functions each thread runs, shared variables with every line that reads or
+  writes them by name, lock/wait/atomic calls. \emph{No ordering claims.}};
+\node[neu, below=of facts] (ask) {\textbf{3 Ask} (\S\ref{sec:prompt}): grounded prompt (definition,
+  C/pthreads semantics, evidence rules, six steps) $\to$ JSON \{explanation, racing pairs with lines,
+  verdict\}; one repair turn if the JSON is rejected.};
+\node[sym, below=of ask] (check) {\textbf{4 Code checks} (\S\ref{sec:verify}): each claimed pair is
+  \emph{refuted}, \emph{grounded} or \emph{can't tell}. All pairs refuted $\Rightarrow$ answer refuted,
+  judge skipped.};
+\node[neu, below=of check] (judge) {\textbf{5 Judge} (\S\ref{sec:verify}): sees the claim, not the
+  explanation. For \emph{race}: what orders each pair? For \emph{no\_race}: list a missed race, which
+  step~4 must not refute.};
+\node[sym, below=of judge] (policy) {\textbf{6 Policy}: \emph{record} the review, turn a refuted answer
+  into \emph{unknown}, or \emph{refine} (feed the findings back once).};
+\node[io, below=of policy] (out) {verdict (race / no\_race / unknown) with evidence};
+\foreach \a/\b in {in/prep, prep/facts, facts/ask, ask/check, check/judge, judge/policy, policy/out}
+  \draw[arr] (\a) -- (\b);
+\draw[arr, dashed] (facts.east) -- ++(3.2mm,0) |- (check.east);
+\draw[arr, dashed] (facts.east) -- ++(3.2mm,0) |- (judge.east);
+\end{tikzpicture}
+\caption{The \sys{} pipeline. Blue: symbolic, no LLM. Orange: one LLM call. Dashed: the facts also feed
+the code checks and the judge's prompt.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Program preparation}
+\label{sec:prepare}
+
+Benchmark programs often state their answer in comments (``\cmd{// RACE!}'') or in file names that
+appear in \cmd{assert} messages, and preprocessed \cmd{.i} files consist mostly of libc declarations.
+Before the model sees a program, \sys{} strips comments, removes preprocessor line markers and system
+header declarations (extern prototypes, libc typedefs, reserved structs), replaces file-name string
+literals with \cmd{"program.c"}, squeezes runs of blank lines into one and numbers the lines. This step ensures that the
+model cannot read the answer from the program text.
+
+\subsection{Syntactic race facts}
+\label{sec:facts}
+
+Clang~\cite{lattner2004llvm} parses the original file (\cmd{-fsyntax-only}, JSON AST; \cmd{.i} files
+are parsed for a Linux target of the task's data model). One walk over every function defined in the
+file records:
+\begin{itemize}
+\item \emph{Threads.} Each \cmd{pthread\_create} or \cmd{thrd\_create}, its start function, and
+  whether it sits in a loop or occurs at several sites. The
+  direct call graph gives the functions each thread can run, with \cmd{main} as the initial thread.
+\item \emph{Joins.} Each \cmd{pthread\_join} or \cmd{thrd\_join}, with its line and whether it is in a
+  loop.
+\item \emph{Shared variables.} Globals, static locals and locals whose address is taken, each with the
+  lines that read or write it \emph{by name}, grouped by function and by the threads that run that
+  function. The access kind comes from the AST role: an lvalue-to-rvalue conversion reads, the left side
+  of \cmd{=} writes, \cmd{++} and compound assignment do both. \cmd{\_Atomic} and thread-local
+  variables are marked.
+\item \emph{Synchronisation.} Calls to mutex, read--write lock, spin lock, condition variable, barrier,
+  semaphore and once functions (POSIX and C11), and atomic operations (\cmd{atomic\_*},
+  \cmd{\_\_atomic\_*}, \cmd{\_\_sync\_*}), each with the code as written, also through macros.
+\item \emph{Calls through function pointers}, which the walk does not follow.
+\end{itemize}
+Source lines are mapped to the numbered lines of the prepared program.
+Figure~\ref{fig:example} shows the rendered facts for a small program.
+
+What the facts leave out is a deliberate choice (P1). There are no locksets, no happens-before relation,
+no candidate pairs and no points-to sets: the lock calls are listed, but nothing says which accesses they
+protect, and the joins are listed, but nothing says which accesses follow them. The prompt introduces the facts
+as covering only accesses by name and direct calls, and says that where they disagree with the code, the
+code is right.
+
+\begin{figure*}[t]
+\begin{minipage}[t]{0.40\textwidth}
+\begin{lstlisting}[style=c]
+#include <pthread.h>
+int count = 0, last = 0;
+pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+void *worker(void *arg) {
+  int id = *(int *)arg;
+  pthread_mutex_lock(&m);
+  count = count + 1;
+  pthread_mutex_unlock(&m);
+  last = id;
+  return 0;
+}
+int main(void) {
+  pthread_t t[2]; int ids[2] = {1, 2};
+  for (int i = 0; i < 2; i++)
+    pthread_create(&t[i], 0, worker, &ids[i]);
+  for (int i = 0; i < 2; i++)
+    pthread_join(t[i], 0);
+  return count + last;
+}
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.58\textwidth}
+\begin{lstlisting}[style=plain]
+Threads:
+- main, the initial thread, runs: main
+- worker, started at line 15 in main (inside a loop), runs: worker.
+  More than one worker thread may run at once.
+Joins:
+- line 17 in main (inside a loop): pthread_join(t[i], 0)
+Shared variables (globals, static locals, and locals whose address
+is taken), with each line that reads or writes them by name:
+- count (int, global, line 2)
+    in worker (run by: worker): read+write 7
+    in main (run by: main): read 18
+- last (int, global, line 2)
+    in worker (run by: worker): write 9
+    in main (run by: main): read 18
+- ids (int[2], local of main, line 13)
+    address taken: line 15 in main
+Synchronization and atomic operations:
+- line 6 in worker: pthread_mutex_lock(&m)
+- line 8 in worker: pthread_mutex_unlock(&m)
+\end{lstlisting}
+\end{minipage}
+\caption{A program written for illustration (left) and the facts \sys{} gives the model, verbatim
+(right). The facts list the lock calls but do not say that line~7 is protected, and list the join but do
+not say that line~18 follows it. Deciding those is the LLM's job; the correct answer is a race on
+\cmd{last} at line~9 between the two \cmd{worker} instances.}
+\label{fig:example}
+\end{figure*}
+
+\subsection{Grounded prompting}
+\label{sec:prompt}
+
+The system prompt tells the model to answer only from the program text and to cite a line for every
+claim, then gives three blocks. The \emph{definition} states what a race is and lists the usual ways
+accesses are ordered (Section~\ref{sec:problem}). The \emph{semantics} block spells out C and pthreads
+behaviour that models often get wrong: threads created in a loop race with each other; two read locks of
+a read--write lock do not exclude each other; \cmd{trylock} holds the lock only where it returned~0;
+sleeping, creation order and busy-waiting on a plain flag do not order accesses; a local is shared only if
+its address reaches another thread, heap memory only if a pointer to it does, and
+\cmd{\_Thread\_local} variables are per thread; atomic operations (\cmd{\_Atomic} objects,
+\cmd{atomic\_*}, \cmd{\_\_atomic\_*}, \cmd{\_\_sync\_*}) do not race with each other. The \emph{evidence rules} say what counts as proof: ``race'' needs one
+concrete unordered pair with both lines; ``no\_race'' needs, for every shared location that some thread
+writes, the reason its conflicting accesses are ordered; threads and globals alone are not evidence of a
+race, and locks alone are not evidence of its absence.
+
+The user prompt holds the numbered program, the facts and six short steps: list the threads, the shared
+locations, an access table (line, code copied from that line, function, read or write, locks held,
+atomic?), the conflicting pairs with what orders each, then re-read every cited line and drop claims
+that do not hold, and decide: ``race'' if some pair has nothing ordering it, ``no\_race'' if every pair is
+ordered, otherwise ``unknown''. The reply ends with a JSON object whose keys come in a fixed order,
+explanation first and verdict last, so the model reasons before it commits;
+a race answer must list at least one racing pair with lines, functions
+and access kinds. The parser accepts only a JSON object that matches this schema. If the reply has none,
+the model is told why and asked once more.
+
+\subsection{Reviewing the answer}
+\label{sec:verify}
+
+\paragraph{Code checks.}
+For a race answer, each claimed pair is tested against the facts and the program text and comes out
+\emph{refuted}, \emph{grounded} (both accesses are where the claim says) or \emph{can't tell}
+(Table~\ref{tab:checks}). The checks refute only what C and thread semantics rule out, and only where the
+tool can see it: an access through a pointer or a call through a function pointer gives ``can't tell'',
+never a refutation. They correct claimed access kinds from the AST (a line that writes a variable is
+treated as a write even if the claim says read). They do not check locks or create/join order. If every
+claimed pair is refuted, the answer is refuted without asking the judge.
+
+\begin{table}[t]
+\caption{Code-check rules for a claimed racing pair, with claims about Figure~\ref{fig:example} and the
+result the implementation gives.}
+\label{tab:checks}
+\footnotesize
+\begin{tabular}{@{}L{0.55\columnwidth}L{0.40\columnwidth}@{}}
+\toprule
+A pair is refuted if & Example claim $\to$ result \\
+\midrule
+a cited line is not a non-empty program line & \cmd{last} at 30, 18 $\to$ refuted \\ \addlinespace[2pt]
+a line is outside the claimed function, or no such function is defined & -- \\ \addlinespace[2pt]
+a line does not access the variable, and cannot through a pointer or call & \cmd{count} at 7, 9 $\to$
+refuted (line 9) \\ \addlinespace[2pt]
+both accesses only read (kinds taken from the AST) & \cmd{ids} at 15, 5 $\to$ refuted \\ \addlinespace[2pt]
+the two lines name different variables & -- \\ \addlinespace[2pt]
+the variable is thread-local, or a local or parameter whose address is never taken & \cmd{id} at 5, 5
+$\to$ refuted \\ \addlinespace[2pt]
+both accesses are atomic & -- \\ \addlinespace[2pt]
+both lines run only in the main thread & -- \\
+\midrule
+\multicolumn{2}{@{}L{0.97\columnwidth}@{}}{Not refuted: \cmd{last} at 9, 9 and \cmd{count} at 7, 18
+$\to$ grounded, since ordering is not checked.}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Judge.}
+Unless the code checks have refuted it, every race or no\_race answer goes to a second LLM call with one
+of two prompts. Both tell the judge to look for the first analysis's mistakes, assuming it neither right
+nor wrong, and include the program, the facts, the definition and the semantics block. For a \emph{race}
+claim the judge checks each listed pair: do both lines access the same location with at least one write,
+can the two threads run at the same time, and does anything (a common lock, creation or join, a barrier,
+a condition variable or semaphore, atomicity) order them? The claim is refuted only if no listed pair can
+race. For a \emph{no\_race} claim the judge searches for a missed race and must list it; its refutation
+counts only if at least one pair it lists survives the code checks. The judge sees the claim (the
+verdict and racing pairs) but not the first answer's explanation, so that a fluent explanation cannot
+talk it into agreeing. The review ends as \emph{refuted}, \emph{upheld}, \emph{unsure}, or \emph{not
+reviewed} (for ``unknown'' answers).
+
+\paragraph{Policies.}
+The \emph{record} policy keeps the answer and stores the review, which lets most review variants in
+Section~\ref{sec:rq3} be computed from one run. The \emph{unknown} policy turns a refuted answer into
+``unknown''; it is the configuration we evaluate as \sys{}. The \emph{refine} policy sends the review's
+findings back to the model and lets it answer once more, and gives ``unknown'' if the new answer is
+refuted too.
+
+\paragraph{Why abstaining pays.}
+Under SV-COMP scoring, turning a wrong race answer into ``unknown'' gains 16 points and turning a right
+one into ``unknown'' loses 1; for no\_race answers the numbers are 32 and 2. Either way, refuting is worth
+it whenever more than $1/17 \approx 5.9\%$ of the refuted answers are wrong. A fairly weak reviewer can
+therefore raise the score while it lowers recall, and Section~\ref{sec:rq3} reports refutation precision
+against this line.

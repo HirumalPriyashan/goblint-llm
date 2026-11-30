@@ -1,0 +1,318 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{RQ1: Goblint and \sys{} head to head}
+\label{sec:rq1}
+
+\begin{table*}[t]
+\caption{Main results on all 1030 tasks (236 racy, 794 race-free). Racy is the positive class; NA = no
+answer (unknown, timeout, error). The last columns give the median LLM calls and wall-clock seconds per
+task (Goblint: CPU under emulation; LLM: including network and queueing). $^a$The first answer of a
+\emph{record} run of \sys{}, which the review does not change. $^b$On the 316 tasks Goblint leaves
+undecided. $^c$The facts are shown to neither LLM call, only to the code checks.}
+\label{tab:main}
+\footnotesize
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Approach & TP & FN & FP & TN & NA & Precision & Recall & Score & LLM calls & Time (s) \\
+\midrule
+Goblint, verifier view   & 0   & 0 & 0  & 714 & 316 & --   & 0.00 & \textbf{1428} & -- & 0.97 \\
+Goblint, bug-finder view & 232 & 0 & 77 & 714 & 7   & 0.75 & 0.98 & 428  & -- & 0.97 \\
+\midrule
+One call, \cmd{zero\_shot}           & 170 & 66 & 74  & 720 & 0 & 0.70 & 0.72 & $-1686$ & 1 & 3.0 \\
+One call, \cmd{step\_by\_step}       & 185 & 51 & 73  & 721 & 0 & 0.72 & 0.78 & $-1173$ & 1 & 8.2 \\
+One call, \cmd{grounded\_facts}$^a$  & 201 & 35 & 435 & 358 & 1 & 0.32 & 0.85 & $-7163$ & 1 & 4.7 \\
+\textbf{\sys{}} (review, \emph{unknown} policy), mean of 3 runs & 187.7 & 22.7 & 380.3 & 341.3 & 98.0 & 0.33 & 0.80 & $-5940$ & 2 & 16.1 \\
+\sys{}, \emph{refine} policy         & 197 & 26 & 397 & 367 & 43 & 0.33 & 0.83 & $-6253$ & 2 & 17.3 \\
+\sys{} without facts for the LLM$^c$ & 165 & 22 & 54  & 456 & 333 & 0.75 & 0.70 & $-491$ & 2 & 21.2 \\
+\midrule
+Hybrid: Goblint, then \sys{} on its unknowns (\S\ref{sec:hybrid}), mean of 3 & 187.7 & 22.7 & 21.0 & 714+43.7 & 41.0 & 0.90 & 0.80 & 642 & 2$^b$ & 15.2$^b$ \\
+Hybrid with \sys{} without facts for the LLM$^c$ & 165 & 22 & 16 & 714+50 & 63 & 0.91 & 0.70 & 733 & 2$^b$ & 20.0$^b$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{The baseline.}
+Table~\ref{tab:main} gives both readings of Goblint. As a verifier it is never wrong, as expected of a
+sound analyser: it proves 714 of the 794 race-free tasks race-free and answers \cmd{unknown} on the other
+316, which include every racy task, because it never answers \cmd{false}. Read as a bug finder, its race
+warnings catch 232 of the 236 racy tasks with no miss, but 77 race-free tasks also get a warning, and at
+$-16$ each these false alarms cost more than the 232 confirmed races earn; three tasks hit the 300\,s
+limit and four ended without a verdict.
+
+\begin{table}[t]
+\caption{Tasks by directory: Goblint's verifier-view proofs (TN), unknowns and bug-finder false alarms
+(FP), and the tasks answered correctly by \sys{} (run 1) and by one \cmd{step\_by\_step} call.}
+\label{tab:bydir}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrr|rrr|rr@{}}
+\toprule
+& & & & \multicolumn{3}{c|}{Goblint} & \multicolumn{2}{c}{correct} \\
+Directory & $n$ & racy & free & TN & unk. & FP & \sys{} & s-b-s \\
+\midrule
+goblint-regression      & 205 & 56 & 149 & 145 & 60 &  3 & 177 & 197 \\
+ldv-linux-3.14-races    &   6 &  0 &   6 &   1 &  5 &  5 &   1 &   4 \\
+ldv-races               &  19 &  8 &  11 &  10 &  9 &  1 &  11 &  11 \\
+libvsync                &  17 &  5 &  12 &   0 & 17 & 12 &   8 &  12 \\
+pthread                 &  62 & 20 &  42 &  41 & 21 &  1 &  37 &  52 \\
+pthread-atomic          &  19 & 11 &   8 &   2 & 17 &  6 &  11 &  15 \\
+pthread-C-DAC           &   5 &  1 &   4 &   2 &  3 &  2 &   4 &   5 \\
+pthread-complex         &   7 &  3 &   4 &   1 &  6 &  2 &   3 &   5 \\
+pthread-deagle          &  24 & 20 &   4 &   4 & 20 &  0 &  24 &  24 \\
+pthread-divine          &  16 & 14 &   2 &   0 & 16 &  2 &  10 &  10 \\
+pthread-driver-races    &  22 &  4 &  18 &  18 &  4 &  0 &  15 &  18 \\
+pthread-ext             &  76 & 41 &  35 &  18 & 58 & 17 &  50 &  44 \\
+pthread-lit             &  12 &  9 &   3 &   1 & 11 &  2 &  11 &  12 \\
+pthread-nondet          &   6 &  6 &   0 &   0 &  6 &  0 &   6 &   6 \\
+pthread-race-challenges &  63 & 37 &  26 &   2 & 61 & 23 &  46 &  46 \\
+pthread-theta           &  13 &  0 &  13 &  13 &  0 &  0 &  10 &  10 \\
+pthread-wmm             & 283 &  0 & 283 & 283 &  0 &  0 &   0 & 269 \\
+weaver                  & 175 &  1 & 174 & 173 &  2 &  1 &  98 & 166 \\
+\midrule
+Total                   & 1030 & 236 & 794 & 714 & 316 & 77 & 522 & 906 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{\sys{} against Goblint.}
+Ranges are over the three runs. On the 236 racy tasks \sys{} finds 186--190 races, misses 22--23 by
+answering no\_race and abstains on 23--27; Goblint's bug-finder view finds 232 and misses none, and the
+verifier view answers none of them. On the 714 tasks Goblint proves race-free, \sys{} agrees on only
+291--306 and raises a false alarm on 358--362; on the 80 race-free tasks Goblint leaves undecided it is
+right on 43--45 and wrong on 20--22. In all, \sys{} raises 379--382 false alarms to Goblint's 77, so its
+precision is 0.33 against 0.75, and its recall is 0.79--0.81 against 0.98. Three things produce these
+counts. (i)~The misses: neither Goblint view misses a race. (ii)~The first answer says ``race'' too often,
+on 418--435 of the 794 race-free tasks (53--55\%). This is the ``always race'' behaviour reported for LLMs
+on SV-COMP programs~\cite{jain2025concurrent}, but here our own prompt and facts cause it: the same model
+says ``race'' on 73--74 race-free tasks (9\%) with \cmd{zero\_shot} or \cmd{step\_by\_step}, and on 173
+(22\%) with \cmd{grounded} (Section~\ref{sec:rq3}). (iii)~The review withdraws too little: per run it
+removes 38--53 false alarms and 10--14 misses, but also 9--17 correct race answers, and leaves 92--103
+tasks without an answer, so recall falls from 0.84--0.86 to 0.79--0.81. Against one \cmd{step\_by\_step}
+call, \sys{} finds as many races (186--190 vs 185) and misses fewer (22--23 vs 51), but raises five times
+the false alarms (379--382 vs 73). The best LLM configuration we measured keeps the review but shows the
+facts to neither LLM call (Section~\ref{sec:rq3}): it raises only 54 false alarms, 38 of them on tasks
+Goblint proves race-free, but finds only 165 races, still misses 22 and abstains on 333 tasks. In SV-COMP
+points, \sys{} scores $-5940$ on average ($-5990$ to $-5899$), that configuration $-491$ and one
+\cmd{step\_by\_step} call $-1173$, against 1428 and 428 for the two Goblint views.
+
+\subsection{RQ2: Where each approach wins}
+\label{sec:rq2}
+
+Per task, against Goblint's bug-finder view, both are correct on 474 tasks, only Goblint on 472, only
+\sys{} on 48 and neither on 36. The tasks only Goblint gets right are mostly race-free programs on which
+\sys{} raises a false alarm, 283 of them in \cmd{pthread-wmm}. The tasks only \sys{} gets right are
+Goblint's false alarms: of the 77, \sys{} answers 42--44 correctly, repeats the alarm on 20--21 and
+abstains on the rest. On these idioms the plain prompts do better: \cmd{step\_by\_step} answers 62 of the
+77 correctly and \cmd{zero\_shot} 59; \sys{} without facts for the LLM answers 49 and repeats 15. By directory (Table~\ref{tab:bydir}), \sys{} beats
+\cmd{step\_by\_step} only on \cmd{pthread-ext} (50 vs 44 correct), ties on most racy-heavy directories and
+falls far behind on \cmd{pthread-wmm} (0 vs 269) and \cmd{weaver} (98 vs 166).
+
+A ``race'' verdict on a racy task counts as correct even if the cited pair is wrong. As an automatic check
+of the evidence, we compare the variable of each racing pair \sys{} cites with the memory locations in
+Goblint's race warnings for the same task. Of \sys{}'s 186 true positives in run~1, the variables agree on
+161 (87\%), differ on 22, and on 3 Goblint names no variable. This checks the variable only, not the lines,
+and Goblint's warnings are not ground truth.
+
+\subsection{RQ3: What each component adds}
+\label{sec:rq3}
+
+\begin{table}[t]
+\caption{Ablation on all 1030 tasks, one run each (236 racy, 794 race-free); NA = no answer. $p$:
+exact McNemar test on per-task correctness against \sys{}, Holm-corrected. Review rows are re-scored
+from \sys{}'s \emph{record} run~1 unless marked ``run''.}
+\label{tab:ablation}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Variant & TP & FN & FP & TN & NA & Score & $p$ \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Prompt ladder (one call, no review)}} \\
+\cmd{zero\_shot}      & 170 & 66 & 74  & 720 & 0 & $-1686$ & $<10^{-6}$ \\
+\cmd{step\_by\_step}  & 185 & 51 & 73  & 721 & 0 & $-1173$ & $<10^{-6}$ \\
+\cmd{grounded}        & 192 & 44 & 173 & 620 & 1 & $-2744$ & $<10^{-6}$ \\
+\cmd{grounded\_facts} & 201 & 35 & 435 & 358 & 1 & $-7163$ & $<10^{-6}$ \\
+\multicolumn{8}{@{}l}{\emph{Review of \cmd{grounded\_facts}}} \\
+code checks only                  & 197 & 35 & 423 & 358 & 17  & $-6975$ & $<10^{-6}$ \\
+\textbf{checks + judge (\sys{})}  & 186 & 23 & 382 & 336 & 103 & $-5990$ & -- \\
+judge, no counterex.\ check       & 186 & 22 & 382 & 333 & 107 & $-5964$ & 0.75 \\
+review race answers only          & 186 & 35 & 382 & 358 & 69  & $-6330$ & $<10^{-5}$ \\
+review no\_race only              & 201 & 23 & 435 & 336 & 35  & $-6823$ & $<10^{-3}$ \\
+no repair turn                    & 184 & 22 & 378 & 330 & 116 & $-5908$ & 0.03 \\
+judge sees expl.\ (run)           & 190 & 19 & 391 & 337 & 93  & $-6000$ & 1.00 \\
+\emph{refine} policy (run)        & 197 & 26 & 397 & 367 & 43  & $-6253$ & $<10^{-5}$ \\
+no facts in prompt (run)          & 171 & 24 & 124 & 345 & 366 & $-1891$ & 1.00 \\
+no facts for LLM (run)            & 165 & 22 & 54  & 456 & 333 & $-491$  & $<10^{-6}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Prompt layers.}
+Read cumulatively, the ladder in Table~\ref{tab:ablation} goes the wrong way after its first step.
+Generic steps help: \cmd{step\_by\_step} finds 15 more races than \cmd{zero\_shot} (185 vs 170) with
+about as many false alarms (73 vs 74), more than the spread of 5 misses between repeated runs
+(Section~\ref{sec:rq4}). The grounded prompt then finds 7 more races (192) but raises 100 more false
+alarms (173). Adding the facts finds another 7--12 races (199--204 over the three repeats) but raises
+245--262 more false alarms (418--435). We did not run
+leave-one-out variants of the grounded prompt, so the effects of its three blocks are not separated.
+
+\paragraph{Facts as prompt input and as data for the review.}
+Two verified runs of \cmd{grounded} separate the uses of the facts. One keeps them out of the answering
+prompt but gives them to the code checks and the judge; the other also leaves them out of the judge's
+prompt, so only the code checks use them. With the direct \cmd{grounded} run they share the first request
+(first answers within 2 races and 1 false alarm), so they differ in what the review sees. After the
+review, the facts in the prompt add 258 false alarms (124 to 382), and the facts in the judge's prompt
+another 70 (54 to 124). The difference lies in the race answers: without facts the review withdraws 118
+of the 172 false alarms (69\%), against 48 of 172 (28\%) when the judge sees the facts and 53 of 435
+(12\%) in \sys{}. A judge that sees the facts also refutes 296 no\_race answers, 277 of them correct, and
+abstention reaches 36\%. Without facts the judge refutes 186, 166 of them correct (126 in
+\cmd{pthread-wmm}), and abstention is 32\%. These refutations remove 20 of the 42 misses (11\% are right,
+above the 5.9\% break-even), but they cost correct answers: against \cmd{step\_by\_step}, the variant
+misses 29 fewer races and raises 19 fewer false alarms, but finds 20 fewer races and proves 265 fewer
+race-free tasks, 621 correct answers against 906. Split by SV-COMP's atomic-section convention, the three
+reviewed configurations nearly agree on the 519 programs without \cmd{\_\_VERIFIER\_atomic} (10, 7 and 7
+false alarms; 22, 23 and 22 misses) and part on the 511 that use it (372, 117 and 47 false alarms), where
+the review removes 21 of 393, 17 of 134 and 92 of 139 false alarms. Section~\ref{sec:cases} traces this to
+one construct.
+
+\paragraph{The review.}
+Over the three runs the code checks alone withdraw 28 false alarms and 4 correct race answers. They fire
+rarely, refuting every pair of only 6--16 of about 630 race answers per run: most false alarms cite
+accesses that do exist and go wrong on ordering, which the checks leave alone (P1). Three of the four
+misfires come from one rule: the model cited the right line under the wrong function name. The judge does
+the rest: per run it withdraws another 32--42 false alarms but also 9--17 correct race answers, and on
+no\_race answers 10--14 misses but also 22--27 correct proofs. On race answers, 69--85\% of the
+refutations are right, far above the 5.9\% break-even of Section~\ref{sec:verify}, but they reach only
+9--12\% of the false alarms. On no\_race answers only 27--39\% of the refutations are right, but they catch
+31--38\% of the misses. Where the facts are accurate the review works: in programs without
+\cmd{\_\_VERIFIER\_atomic} it removes 23--32 of 32--42 false alarms (72--76\%), but in programs with it
+only 15--22 of 386--393 (4--6\%). The counterexample check blocks 16 judge refutations over the three runs:
+13 keep a correct proof, but 3, one per run, keep a missed race that the judge had caught. Without the
+repair turn the 12--18 repaired replies per run become no answer: 1--6 false alarms and at most one miss
+go, but so do 5--6 proofs and 1--3 races found. Showing the judge the explanation makes it uphold race
+answers slightly more often (92.5\% vs 89--91\%) and no\_race answers less often (84\% vs 89--90\%); the
+final counts move little (391 false alarms against 379--382, 19 misses against 22--23).
+
+\paragraph{Refine.}
+Feeding the review back once is worse than abstaining. Of the 117 tasks whose first answer the review
+refutes, \emph{refine} ends with 45 correct answers (15 races, 30 proofs), 29 wrong ones (25 false alarms,
+4 misses) and 43 still unknown, where abstaining would leave all 117 unanswered. Given the findings, the
+model changes its verdict on 93 of the 117. Race to no\_race is right in 39 of 45 cases, but no\_race to
+race is wrong in 33 of 48: the judge's counterexample races are real only about a third of the time, and
+the model accepts them. Overall \emph{refine} finds more races than \sys{} (197 vs 186--190) but misses
+more (26 vs 22--23) and raises more false alarms (397 vs 379--382).
+
+\subsection{RQ4: Cost and stability}
+\label{sec:rq4}
+
+A one-call prompt needs a median of 1\,300--2\,600 prompt tokens and 3--8\,s per task (90th percentile
+10--17\,s). \sys{} needs two calls, a median of 4\,900 prompt and 2\,200 completion tokens and 16\,s
+(90th percentile 34\,s); \emph{refine} needs 17\,s (41\,s), with three calls at the 90th percentile.
+Without facts for the LLM the prompts shrink to a median of 3\,700 tokens, but the replies grow to
+2\,600 tokens and a task takes 21\,s (52\,s). Goblint needs 0.97\,s (1.49\,s) under emulation. The ten LLM runs on SV-COMP used 17\,809 calls,
+137 million prompt and 21.8 million completion tokens, and 57.3 hours of summed task time with six tasks
+in parallel.
+
+LLM answers vary even at temperature~0. The first answer of \sys{} is the same in all three runs on 908
+of the 1030 tasks (88\%), with 77--84 flips between any two runs; after the review only 829 tasks (80\%)
+get the same final verdict and 132--142 flip, because the judge varies too. Across the three runs the
+first answer finds 199--204 races, misses 32--37, raises 418--435 false alarms and proves 358--376
+race-free tasks; after the review \sys{} finds 186--190, misses 22--23, raises 379--382 false alarms,
+proves 336--349 and leaves 92--103 unanswered. In points the first answers of runs~1 and~3 differ by 407
+although nothing changed between them. Even byte-identical requests are not stable: the
+first calls of both verified \cmd{grounded} runs send exactly the request of the direct \cmd{grounded}
+run, yet 144--161 verdicts (14--16\%) differ between any two of the three, and only 800 tasks (78\%) get
+the same verdict in all three. Goblint's
+analysis is deterministic, so one run suffices.
+
+\subsection{Failure analysis and case studies}
+\label{sec:cases}
+
+\begin{table}[t]
+\caption{\sys{}'s wrong answers in run~1, labelled by rules on the program and the explanation text, not
+by reading each task. Misses are labelled by their explanation only; one is in a program that uses
+\cmd{\_\_VERIFIER\_atomic}.}
+\label{tab:failures}
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Label & FP & FN \\
+\midrule
+\emph{atomic section}: program uses \cmd{\_\_VERIFIER\_atomic} & 372 & -- \\
+\quad of which the facts say ``none found'' for synchronisation & 357 & -- \\
+\emph{atomic}, other (explanation reasons about atomics) & 6 & 7 \\
+\emph{lock} (explanation reasons about locks) & 4 & 15 \\
+\emph{order} (joins, flags, condition variables) & 0 & 1 \\
+\midrule
+Total & 382 & 23 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:failures} labels \sys{}'s wrong answers. One label dominates: 372 of the 382 false alarms
+(97\%) are in programs that use SV-COMP's atomic-section convention. The 23 misses are concentrated in
+\cmd{pthread-race-challenges} (10) and \cmd{libvsync} (5); most of their explanations argue that a lock
+protects the accesses. Besides these, the review discarded 37 correct answers (22 proofs, 15 races) and
+65 wrong ones.
+
+\paragraph{(a) The facts contradict the code.}
+In \cmd{pthread-wmm/\allowbreak mix055.opt}, four threads update shared variables inside
+\cmd{\_\_VERIFIER\_atomic\_begin()}/\cmd{\_end()} blocks. The facts list the variables and their accesses
+and end with ``Synchronization and atomic operations: none found'', because the extractor knows only POSIX,
+C11 and GCC/Clang primitives (P3). \sys{} answers: ``The tool output lists \cmd{\_\_VERIFIER\_atomic\_begin}
+and \cmd{\_\_VERIFIER\_atomic\_end} calls, but the `Synchronization and atomic operations' section
+explicitly states `none found'. This indicates that [they] are treated as regular function calls \ldots{}
+All these pairs race.'' Without facts, the same model reads the blocks as atomic and answers no\_race.
+The facts say ``none found'' on 461 of the 511 programs that use the convention, and 257 of the 393
+explanations of false alarms there cite the tool.
+
+\paragraph{(b) \sys{} right, Goblint wrong, and the reverse.}
+In the \cmd{pthread-\allowbreak race-\allowbreak challenges} task \cmd{thread-\allowbreak join-\allowbreak counter-\allowbreak outer}, detached threads write \cmd{data} under a
+mutex, decrement a counter and signal a condition variable; \cmd{main} waits until the counter is zero and
+then reads \cmd{data}. Goblint warns, since the order comes from the counter, not from a join; \sys{}
+answers no\_race in all three runs, explaining that the wait ensures every thread has finished, and the
+judge agrees. In the racy variant \cmd{thread-\allowbreak join-\allowbreak counter-\allowbreak inner-\allowbreak race-4}, each thread subtracts 2 from the
+counter (line~26), so \cmd{main} can read \cmd{data} while threads still write it. Goblint warns on
+\cmd{data}; \sys{} and the judge give the same explanation as before and miss the race in all three runs.
+
+\paragraph{(c) The code checks catch an invented race.}
+In \cmd{weaver/\allowbreak chl-\allowbreak word-\allowbreak symm}, two threads compare two arrays, and \sys{} answers ``race'', citing pairs
+such as \cmd{count1} read at lines~13 and~33. Every claimed pair is refuted with ``both accesses only
+read'', the judge is not asked, and the false alarm becomes \emph{unknown}.
+
+\paragraph{(d) The judge refutes a correct answer.}
+In \cmd{goblint-\allowbreak regression/\allowbreak 04-mutex\_28-base\_nr}, every access to \cmd{global} that can run holds mutex
+\cmd{gm}; \sys{} answers no\_race and Goblint proves it. In run~1 the judge claims a race between line~12 and
+line~39 because ``if \cmd{t\_fun} completes its critical section before \cmd{main} acquires \cmd{gm},
+there is no happens-before relationship'', treating mutual exclusion as if it needed a fixed order. The
+pair survives the code checks, which do not model locks, so the correct proof becomes \emph{unknown}.
+
+\subsection{Negative results and unexpected behaviour}
+\label{sec:negative}
+
+\paragraph{The verdict came before the reasoning.}
+With the verdict as the first JSON key, the model sometimes wrote a no\_race verdict and then an
+explanation concluding that the accesses race. Putting the explanation first removes the forced early
+commitment; we made this change for every prompt, so ablation rows stay comparable.
+
+\paragraph{An empty list reads as a negative claim.}
+Comments and file names are removed, but SV-COMP's helper functions are code: of the 1030 prepared
+programs, 894 still call \cmd{\_\_VERIFIER\_*} functions and 511 use \cmd{\_\_VERIFIER\_atomic*} (12\,028
+occurrences). P3 forbids the prompts and the extractor from explaining this convention, and we expected the
+cost to be a model that does not know it. The model does know it: \cmd{zero\_shot} and \cmd{step\_by\_step}
+call only 9\% of race-free tasks racy, and \cmd{step\_by\_step} gets 269 of the 283 \cmd{pthread-wmm} tasks
+right. What broke was our own text. The grounded prompt lists the atomic primitives that order accesses
+and says not to assume what the code does not show, and false alarms on these programs rise from 57 to 132;
+the facts then add ``none found'' under synchronisation, which the model reads as a tool's verdict, and
+they rise to 393. The facts were designed to make no ordering claims (P1), but an empty section is a claim
+of absence. Removing the facts from both LLM calls takes them back down to 139 before the review and 47
+after it (Section~\ref{sec:rq3}). A generic fix, such as listing calls to functions without a body instead of printing ``none
+found'', fits P3, but it was found on evaluation results, and we did not apply it.
+
+\paragraph{The review inherits the blind spots of its inputs.}
+The judge is the same model with the same facts, so it upholds the false alarms the facts cause (382 of
+435 in run~1), and the code checks cannot help because they leave ordering alone. The review was designed
+to catch fabricated evidence, and it does (example~(c)), but it cannot catch a shared misconception. The
+misconception comes from the input, not the model: without the facts, the same review withdraws 69\% of
+the first answers' false alarms, against 12\% in \sys{} and 28\% when only the judge sees the facts.

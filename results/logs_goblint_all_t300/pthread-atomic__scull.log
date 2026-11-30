@@ -1,0 +1,88 @@
+docker run --rm --platform linux/amd64 --name gb_8509ae5b5a --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-atomic/scull.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] dev_size, __X__, i___0, count, tmp, count, i___0, j, i___1, j___0, k, size, r, expression, filp, tmp, buf, tmp___0, count, off, filp, tmp, buf, tmp___0, count, off, result, dev, tmp, whence, newpos, off, filp, f_pos, cmd, retval, arg, tmp, count, f_pos, quantum, q_pos, dptr, filp, buf, dev, count, f_pos, quantum, q_pos, filp, buf, dev, qset, dev, i___0, tmp, tmp, from, tmp, __x, __x, __x, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > DivByZero][CWE-369] Second argument of division might be zero (pthread-atomic/scull.i:759:3-759:26)
+[Warning][Integer > DivByZero][CWE-369] Second argument of division might be zero (pthread-atomic/scull.i:761:4-761:26)
+[Warning][Integer > DivByZero][CWE-369] Second argument of division might be zero (pthread-atomic/scull.i:787:3-787:26)
+[Warning][Integer > DivByZero][CWE-369] Second argument of division might be zero (pthread-atomic/scull.i:789:3-789:25)
+[Warning][Deadcode] Function 'reach_error' is uncalled: 1 LLoC (pthread-atomic/scull.i:12:1-12:158)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-atomic/scull.i:68:1-72:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-atomic/scull.i:73:1-77:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-atomic/scull.i:78:1-82:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-atomic/scull.i:83:1-87:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-atomic/scull.i:88:1-92:1)
+[Warning][Deadcode] Function 'scull_ioctl' is uncalled: 51 LLoC (pthread-atomic/scull.i:809:1-865:1)
+[Warning][Deadcode] Function 'scull_llseek' is uncalled: 15 LLoC (pthread-atomic/scull.i:866:1-886:1)
+[Warning][Deadcode] Function 'scull_init_module' has dead code:
+  on lines 897..898 (pthread-atomic/scull.i:897-898)
+[Warning][Deadcode] Function 'scull_open' has dead code:
+  on line 733 (pthread-atomic/scull.i:733-733)
+[Warning][Deadcode] Function 'scull_read' has dead code:
+  on line 753 (pthread-atomic/scull.i:753-753)
+[Warning][Deadcode] Function 'scull_write' has dead code:
+  on line 786 (pthread-atomic/scull.i:786-786)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 111
+  dead: 77 (72 in uncalled functions)
+  total lines: 188
+[Warning][Race] Memory location dev_size (race with conf. 110): (pthread-atomic/scull.i:716:5-716:13)
+  write with thread:[main, loader@pthread-atomic/scull.i:928:3-928:36], region:{dev_size} (conf. 110)  (exp: & dev_size) (pthread-atomic/scull.i:721:3-721:15)
+  write with thread:[main, thread1@pthread-atomic/scull.i:929:3-929:37], lock:{lock}, region:{dev_size} (conf. 110)  (exp: & dev_size) (pthread-atomic/scull.i:721:3-721:15)
+  write with thread:[main, thread2@pthread-atomic/scull.i:930:3-930:37], lock:{lock}, region:{dev_size} (conf. 110)  (exp: & dev_size) (pthread-atomic/scull.i:721:3-721:15)
+  write with thread:[main, thread2@pthread-atomic/scull.i:930:3-930:37], lock:{lock}, region:{dev_size} (conf. 110)  (exp: & dev_size) (pthread-atomic/scull.i:803:5-803:21)
+  read with thread:[main, thread1@pthread-atomic/scull.i:929:3-929:37], lock:{lock}, region:{dev_size} (conf. 110)  (exp: & dev_size) (pthread-atomic/scull.i:755:7-755:24)
+  read with thread:[main, thread1@pthread-atomic/scull.i:929:3-929:37], lock:{lock}, region:{dev_size} (conf. 110)  (exp: & dev_size) (pthread-atomic/scull.i:757:7-757:30)
+  read with thread:[main, thread1@pthread-atomic/scull.i:929:3-929:37], lock:{lock}, region:{dev_size} (conf. 110)  (exp: & dev_size) (pthread-atomic/scull.i:758:5-758:29)
+  read with thread:[main, thread2@pthread-atomic/scull.i:930:3-930:37], lock:{lock}, region:{dev_size} (conf. 110)  (exp: & dev_size) (pthread-atomic/scull.i:802:7-802:23)
+[Warning][Deadcode][CWE-570] condition '! (__X__ <= 0)' is always false (pthread-atomic/scull.i:771:7-771:20)
+[Warning][Race] Memory location dev_data (race with conf. 110): (pthread-atomic/scull.i:713:5-713:13)
+  write with thread:[main, loader@pthread-atomic/scull.i:928:3-928:36], region:{dev_data} (conf. 110)  (exp: & dev_data) (pthread-atomic/scull.i:724:3-724:15)
+  write with thread:[main, thread1@pthread-atomic/scull.i:929:3-929:37], lock:{lock}, region:{dev_data} (conf. 110)  (exp: & dev_data) (pthread-atomic/scull.i:724:3-724:15)
+  write with thread:[main, thread2@pthread-atomic/scull.i:930:3-930:37], lock:{lock}, region:{dev_data} (conf. 110)  (exp: & dev_data) (pthread-atomic/scull.i:724:3-724:15)
+  read with thread:[main, thread1@pthread-atomic/scull.i:929:3-929:37], lock:{lock}, region:{dev_data} (conf. 110)  (exp: & dev_data) (pthread-atomic/scull.i:765:7-765:57)
+  read with thread:[main, thread2@pthread-atomic/scull.i:930:3-930:37], lock:{lock}, region:{dev_data} (conf. 110)  (exp: & dev_data) (pthread-atomic/scull.i:796:7-796:55)
+[Warning][Deadcode][CWE-570] condition 'tmp' is always false (pthread-atomic/scull.i:785:7-785:27)
+[Warning][Deadcode][CWE-570] condition '! (__X__ == 1)' is always false (pthread-atomic/scull.i:804:7-804:20)
+[Warning][Deadcode][CWE-570] condition 'tmp' is always false (pthread-atomic/scull.i:732:7-732:27)
+[Warning][Deadcode][CWE-570] condition '! (__X__ >= 2)' is always false (pthread-atomic/scull.i:736:7-736:20)
+[Warning][Deadcode][CWE-570] condition 'tmp' is always false (pthread-atomic/scull.i:752:7-752:27)
+[Warning][Race] Memory location dev_quantum (race with conf. 110): (pthread-atomic/scull.i:714:5-714:16)
+  write with thread:[main, loader@pthread-atomic/scull.i:928:3-928:36], region:{dev_quantum} (conf. 110)  (exp: & dev_quantum) (pthread-atomic/scull.i:722:3-722:30)
+  write with thread:[main, thread1@pthread-atomic/scull.i:929:3-929:37], lock:{lock}, region:{dev_quantum} (conf. 110)  (exp: & dev_quantum) (pthread-atomic/scull.i:722:3-722:30)
+  write with thread:[main, thread2@pthread-atomic/scull.i:930:3-930:37], lock:{lock}, region:{dev_quantum} (conf. 110)  (exp: & dev_quantum) (pthread-atomic/scull.i:722:3-722:30)
+  read with thread:[main, thread1@pthread-atomic/scull.i:929:3-929:37], region:{dev_quantum} (conf. 110)  (exp: & dev_quantum) (pthread-atomic/scull.i:748:7-748:28)
+  read with thread:[main, thread2@pthread-atomic/scull.i:930:3-930:37], region:{dev_quantum} (conf. 110)  (exp: & dev_quantum) (pthread-atomic/scull.i:781:7-781:28)
+[Warning][Deadcode][CWE-571] condition 'f_pos + count >= dev_size' is always true (pthread-atomic/scull.i:757:7-757:30)
+[Warning][Race] Memory location dev_qset (race with conf. 110): (pthread-atomic/scull.i:715:5-715:13)
+  write with thread:[main, loader@pthread-atomic/scull.i:928:3-928:36], region:{dev_qset} (conf. 110)  (exp: & dev_qset) (pthread-atomic/scull.i:723:3-723:24)
+  write with thread:[main, thread1@pthread-atomic/scull.i:929:3-929:37], lock:{lock}, region:{dev_qset} (conf. 110)  (exp: & dev_qset) (pthread-atomic/scull.i:723:3-723:24)
+  write with thread:[main, thread2@pthread-atomic/scull.i:930:3-930:37], lock:{lock}, region:{dev_qset} (conf. 110)  (exp: & dev_qset) (pthread-atomic/scull.i:723:3-723:24)
+  read with thread:[main, loader@pthread-atomic/scull.i:928:3-928:36], region:{dev_qset} (conf. 110)  (exp: & dev_qset) (pthread-atomic/scull.i:720:7-720:22)
+  read with thread:[main, thread1@pthread-atomic/scull.i:929:3-929:37], lock:{lock}, region:{dev_qset} (conf. 110)  (exp: & dev_qset) (pthread-atomic/scull.i:720:7-720:22)
+  read with thread:[main, thread2@pthread-atomic/scull.i:930:3-930:37], lock:{lock}, region:{dev_qset} (conf. 110)  (exp: & dev_qset) (pthread-atomic/scull.i:720:7-720:22)
+  read with thread:[main, thread1@pthread-atomic/scull.i:929:3-929:37], region:{dev_qset} (conf. 110)  (exp: & dev_qset) (pthread-atomic/scull.i:748:30-748:45)
+  read with thread:[main, thread2@pthread-atomic/scull.i:930:3-930:37], region:{dev_qset} (conf. 110)  (exp: & dev_qset) (pthread-atomic/scull.i:781:30-781:45)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.543
+[Info] vars: 350, evals: 721
+
+[Info] |called|=0
+
+Memory statistics: total=498.69MB, max=11.95MB, minor=496.62MB, major=12.67MB, promoted=10.61MB
+    minor collections=239  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

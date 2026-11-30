@@ -1,0 +1,67 @@
+docker run --rm --platform linux/amd64 --name gb_ab9b6e4ad6 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-ext/32_pthread5_vs.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] g0, g1, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, tmp, __x, __x, __x, __bsx, tmp, __bsx, tmp, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-ext/32_pthread5_vs.i:72:1-76:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-ext/32_pthread5_vs.i:77:1-81:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-ext/32_pthread5_vs.i:82:1-86:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-ext/32_pthread5_vs.i:87:1-91:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-ext/32_pthread5_vs.i:92:1-96:1)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 742 (pthread-ext/32_pthread5_vs.i:742-742)
+[Warning][Deadcode] Function 'thr2' has dead code:
+  on line 724 (pthread-ext/32_pthread5_vs.i:724-724)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 39
+  dead: 7 (5 in uncalled functions)
+  total lines: 46
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/32_pthread5_vs.i:738:9-738:10)
+[Warning][Race] Memory location lock (race with conf. 110): (pthread-ext/32_pthread5_vs.i:690:7-690:15)
+  write with region:{lock} (conf. 110)  (exp: & lock) (pthread-ext/32_pthread5_vs.i:709:5-709:11)
+  write with thread:[main, thr3@pthread-ext/32_pthread5_vs.i:740:5-740:35], region:{lock} (conf. 110)  (exp: & lock) (pthread-ext/32_pthread5_vs.i:709:5-709:11)
+  write with thread:[main, thr1@pthread-ext/32_pthread5_vs.i:736:3-736:33], region:{lock} (conf. 110)  (exp: & lock) (pthread-ext/32_pthread5_vs.i:731:3-731:9)
+  read with region:{lock} (conf. 110)  (exp: & lock) (pthread-ext/32_pthread5_vs.i:713:6-713:10)
+  read with thread:[main, thr3@pthread-ext/32_pthread5_vs.i:740:5-740:35], region:{lock} (conf. 110)  (exp: & lock) (pthread-ext/32_pthread5_vs.i:713:6-713:10)
+[Warning][Race] Memory location g1 (race with conf. 110): (pthread-ext/32_pthread5_vs.i:689:12-689:18)
+  write with region:{g1} (conf. 110)  (exp: & g1) (pthread-ext/32_pthread5_vs.i:708:5-708:9)
+  write with thread:[main, thr3@pthread-ext/32_pthread5_vs.i:740:5-740:35], region:{g1} (conf. 110)  (exp: & g1) (pthread-ext/32_pthread5_vs.i:708:5-708:9)
+  write with thread:[main, thr1@pthread-ext/32_pthread5_vs.i:736:3-736:33], region:{g1} (conf. 110)  (exp: & g1) (pthread-ext/32_pthread5_vs.i:729:3-729:12)
+  read with region:{g1} (conf. 110)  (exp: & g1) (pthread-ext/32_pthread5_vs.i:716:10-716:27)
+  read with thread:[main, thr3@pthread-ext/32_pthread5_vs.i:740:5-740:35], region:{g1} (conf. 110)  (exp: & g1) (pthread-ext/32_pthread5_vs.i:716:10-716:27)
+  read with thread:[main, thr2@pthread-ext/32_pthread5_vs.i:737:3-737:33], region:{g1} (conf. 110)  (exp: & g1) (pthread-ext/32_pthread5_vs.i:723:50-723:59)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-ext/32_pthread5_vs.i:17:73-17:74)
+[Warning][Race] Memory location g0 (race with conf. 110): (pthread-ext/32_pthread5_vs.i:689:5-689:11)
+  write with region:{g0} (conf. 110)  (exp: & g0) (pthread-ext/32_pthread5_vs.i:707:5-707:9)
+  write with thread:[main, thr3@pthread-ext/32_pthread5_vs.i:740:5-740:35], region:{g0} (conf. 110)  (exp: & g0) (pthread-ext/32_pthread5_vs.i:707:5-707:9)
+  write with thread:[main, thr1@pthread-ext/32_pthread5_vs.i:736:3-736:33], region:{g0} (conf. 110)  (exp: & g0) (pthread-ext/32_pthread5_vs.i:729:3-729:12)
+  read with region:{g0} (conf. 110)  (exp: & g0) (pthread-ext/32_pthread5_vs.i:716:10-716:27)
+  read with thread:[main, thr3@pthread-ext/32_pthread5_vs.i:740:5-740:35], region:{g0} (conf. 110)  (exp: & g0) (pthread-ext/32_pthread5_vs.i:716:10-716:27)
+  read with thread:[main, thr2@pthread-ext/32_pthread5_vs.i:737:3-737:33], region:{g0} (conf. 110)  (exp: & g0) (pthread-ext/32_pthread5_vs.i:723:50-723:59)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/32_pthread5_vs.i:723:11-723:12)
+[Warning][Race] Memory location x (race with conf. 110): (pthread-ext/32_pthread5_vs.i:689:19-689:24)
+  write with region:{x} (conf. 110)  (exp: & x) (pthread-ext/32_pthread5_vs.i:715:5-715:8)
+  write with thread:[main, thr3@pthread-ext/32_pthread5_vs.i:740:5-740:35], region:{x} (conf. 110)  (exp: & x) (pthread-ext/32_pthread5_vs.i:715:5-715:8)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 1
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.374
+[Info] vars: 248, evals: 395
+
+[Info] |called|=0
+
+Memory statistics: total=268.71MB, max=9.03MB, minor=266.64MB, major=10.04MB, promoted=7.96MB
+    minor collections=129  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

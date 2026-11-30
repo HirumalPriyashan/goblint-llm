@@ -1,0 +1,41 @@
+{
+ "started": "2026-11-29T08:15:37+00:00",
+ "tasks": "/Users/hirumalpriyashan/projects/coursework/cs6215/goblint-llm/baseline/tasks_all.tsv",
+ "config": {
+  "model": "qwen3.6:35b",
+  "method": "verified",
+  "method_options": {
+   "policy": "record",
+   "judge_facts": "0"
+  },
+  "prompt": "grounded",
+  "cleaners": [
+   "strip_comments",
+   "drop_line_markers",
+   "drop_libc_decls",
+   "mask_filenames",
+   "collapse_blank"
+  ],
+  "numbered": true,
+  "temperature": 0.0,
+  "max_tokens": 8192,
+  "reasoning_effort": null,
+  "json_mode": false,
+  "seed": null,
+  "tag": "abl-nojf",
+  "bench": "/Users/hirumalpriyashan/projects/coursework/cs6215/goblint-llm/benchmarks/sv-benchmarks"
+ },
+ "prompt_sha": "1315b9d8e7",
+ "model_info": {
+  "id": "qwen3.6:35b",
+  "display_name": "Qwen 3.6 35B A3B",
+  "context_length": 262144,
+  "capabilities": [
+   "chat"
+  ],
+  "input_price": 390915.0,
+  "output_price": 1612891.0,
+  "reasoning_efforts": [],
+  "alias_of": ""
+ }
+}

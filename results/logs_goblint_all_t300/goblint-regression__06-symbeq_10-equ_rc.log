@@ -1,0 +1,35 @@
+docker run --rm --platform linux/amd64 --name gb_4b159a0109 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint goblint-regression/06-symbeq_10-equ_rc.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, x, tmp, __x, __x, __x, __bsx, tmp, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/06-symbeq_10-equ_rc.c:43:4-43:7)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 22
+  dead: 0
+  total lines: 22
+[Warning][Race] Memory location B.datum (race with conf. 110): (goblint-regression/06-symbeq_10-equ_rc.c:18:6-18:7)
+  write with thread:[main, t_fun@goblint-regression/06-symbeq_10-equ_rc.c:53:3-53:37], lock:{A.mutex}, region:{B.datum} (conf. 110)  (exp: & B.datum) (goblint-regression/06-symbeq_10-equ_rc.c:22:3-22:14)
+  write with thread:[main], lock:{B.mutex}, mhp:{created={[main, t_fun@goblint-regression/06-symbeq_10-equ_rc.c:53:3-53:37]}}, symblock:{p-lock:*.mutex}, region:{A.datum, B.datum} (conf. 110)  (exp: & *d) (goblint-regression/06-symbeq_10-equ_rc.c:56:3-56:9)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.300
+[Info] vars: 46, evals: 52
+
+[Info] |called|=0
+
+Memory statistics: total=72.71MB, max=7.85MB, minor=70.57MB, major=8.84MB, promoted=6.70MB
+    minor collections=35  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

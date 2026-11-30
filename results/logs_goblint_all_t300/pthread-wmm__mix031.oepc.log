@@ -1,0 +1,80 @@
+docker run --rm --platform linux/amd64 --name gb_7e27371ad8 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-wmm/mix031.oepc.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] a$w_buff0_used, a$r_buff0_thd2, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, tmp, tmp, tmp___0, tmp___1, tmp___2, tmp___3, tmp___4, tmp___6, tmp___8, tmp, tmp___0, __x, __x, __x, __bsx, tmp, __bsx, tmp, expression, cond[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-wmm/mix031.oepc.i:773:3-773:42)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-wmm/mix031.oepc.i:812:3-812:42)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-wmm/mix031.oepc.i:85:1-89:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-wmm/mix031.oepc.i:90:1-94:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-wmm/mix031.oepc.i:95:1-99:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-wmm/mix031.oepc.i:100:1-104:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-wmm/mix031.oepc.i:105:1-109:1)
+[Warning][Deadcode] Function 'fence' is uncalled: 1 LLoC (pthread-wmm/mix031.oepc.i:816:1-818:1)
+[Warning][Deadcode] Function 'isync' is uncalled: 1 LLoC (pthread-wmm/mix031.oepc.i:819:1-821:1)
+[Warning][Deadcode] Function 'lwfence' is uncalled: 1 LLoC (pthread-wmm/mix031.oepc.i:822:1-824:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 94
+  dead: 8 (8 in uncalled functions)
+  total lines: 102
+[Warning][Deadcode][CWE-570] condition 'a$r_buff1_thd2' (possibly inserted by CIL) is always false (pthread-wmm/mix031.oepc.i:807:3-807:116)
+[Warning][Deadcode][CWE-571] condition '! a$r_buff0_thd2' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:796:3-796:228)
+[Warning][Deadcode][CWE-571] condition '! a$r_buff1_thd2' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:796:3-796:228)
+[Warning][Deadcode][CWE-570] condition 'a$r_buff0_thd2' (possibly inserted by CIL) is always false (pthread-wmm/mix031.oepc.i:808:3-808:80)
+[Warning][Deadcode][CWE-570] condition 'a$r_buff0_thd2' (possibly inserted by CIL) is always false (pthread-wmm/mix031.oepc.i:809:3-809:116)
+[Warning][Deadcode][CWE-570] condition 'a$r_buff1_thd2' (possibly inserted by CIL) is always false (pthread-wmm/mix031.oepc.i:809:3-809:116)
+[Warning][Deadcode][CWE-571] condition '! a$r_buff0_thd2' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:797:3-797:222)
+[Warning][Deadcode][CWE-571] condition '! a$r_buff0_thd2' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:797:3-797:222)
+[Warning][Deadcode][CWE-571] condition '! a$r_buff1_thd2' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:797:3-797:222)
+[Warning][Deadcode][CWE-570] condition 'a$r_buff0_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix031.oepc.i:836:3-836:104)
+[Warning][Deadcode][CWE-571] condition '! a$r_buff0_thd2' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:798:3-798:228)
+[Warning][Deadcode][CWE-570] condition 'a$r_buff1_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix031.oepc.i:836:3-836:104)
+[Warning][Deadcode][CWE-571] condition '! a$r_buff0_thd2' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:798:3-798:228)
+[Warning][Deadcode][CWE-571] condition '! a$r_buff1_thd2' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:798:3-798:228)
+[Warning][Deadcode][CWE-571] condition '! a$r_buff0_thd2' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:793:3-793:163)
+[Warning][Deadcode][CWE-571] condition '! a$r_buff0_thd2' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:793:3-793:163)
+[Warning][Deadcode][CWE-570] condition 'a$r_buff0_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix031.oepc.i:837:3-837:80)
+[Warning][Deadcode][CWE-571] condition '! a$r_buff1_thd2' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:793:3-793:163)
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-wmm/mix031.oepc.i:17:73-17:74)
+[Warning][Deadcode][CWE-570] condition 'a$r_buff0_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix031.oepc.i:838:3-838:116)
+[Warning][Deadcode][CWE-570] condition 'a$r_buff1_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix031.oepc.i:838:3-838:116)
+[Warning][Deadcode][CWE-571] condition '! a$r_buff0_thd2' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:799:3-799:222)
+[Warning][Deadcode][CWE-570] condition 'a$r_buff0_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix031.oepc.i:839:3-839:80)
+[Warning][Deadcode][CWE-571] condition '! a$r_buff0_thd2' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:794:3-794:209)
+[Warning][Deadcode][CWE-571] condition '! a$r_buff0_thd2' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:799:3-799:222)
+[Warning][Deadcode][CWE-571] condition '! a$r_buff1_thd2' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:799:3-799:222)
+[Warning][Deadcode][CWE-571] condition '! a$r_buff0_thd2' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:794:3-794:209)
+[Warning][Deadcode][CWE-571] condition '! a$r_buff1_thd2' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:794:3-794:209)
+[Warning][Deadcode][CWE-570] condition 'a$r_buff0_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix031.oepc.i:840:3-840:116)
+[Warning][Deadcode][CWE-571] condition 'a$w_buff0_used' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:750:3-750:57)
+[Warning][Deadcode][CWE-570] condition 'a$r_buff1_thd0' (possibly inserted by CIL) is always false (pthread-wmm/mix031.oepc.i:840:3-840:116)
+[Warning][Deadcode][CWE-571] condition '! a$r_buff0_thd2' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:795:3-795:209)
+[Warning][Deadcode][CWE-570] condition 'a$r_buff0_thd2' (possibly inserted by CIL) is always false (pthread-wmm/mix031.oepc.i:805:3-805:104)
+[Warning][Deadcode][CWE-571] condition '! a$r_buff0_thd2' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:795:3-795:209)
+[Warning][Deadcode][CWE-571] condition '! a$r_buff1_thd2' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:795:3-795:209)
+[Warning][Deadcode][CWE-570] condition 'a$r_buff1_thd2' (possibly inserted by CIL) is always false (pthread-wmm/mix031.oepc.i:805:3-805:104)
+[Warning][Deadcode][CWE-570] condition 'a$r_buff0_thd2' (possibly inserted by CIL) is always false (pthread-wmm/mix031.oepc.i:806:3-806:80)
+[Warning][Deadcode][CWE-570] condition 'a$r_buff0_thd2' (possibly inserted by CIL) is always false (pthread-wmm/mix031.oepc.i:807:3-807:116)
+[Warning][Deadcode][CWE-571] condition '! a$r_buff0_thd2' (possibly inserted by CIL) is always true (pthread-wmm/mix031.oepc.i:796:3-796:228)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.827
+[Info] vars: 505, evals: 1534
+
+[Info] |called|=0
+
+Memory statistics: total=1029.18MB, max=15.81MB, minor=1027.07MB, major=18.06MB, promoted=15.95MB
+    minor collections=492  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

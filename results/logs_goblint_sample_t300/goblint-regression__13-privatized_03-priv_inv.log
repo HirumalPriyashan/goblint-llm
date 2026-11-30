@@ -1,0 +1,36 @@
+docker run --rm --platform linux/amd64 --name gb_7fc5aea1dd --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint goblint-regression/13-privatized_03-priv_inv.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] x, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Success][Assert] Assertion "x == 1" will succeed (goblint-regression/13-privatized_03-priv_inv.c:28:3-28:27)
+[Success][Assert] Assertion "x == 0" will succeed (goblint-regression/13-privatized_03-priv_inv.c:32:3-32:27)
+[Warning][Deadcode] Function 't_fun' has dead code:
+  on lines 21..23 (goblint-regression/13-privatized_03-priv_inv.c:21-23)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 15
+  dead: 3
+  total lines: 18
+[Warning][Deadcode][CWE-571] condition 'x == 1' is always true (goblint-regression/13-privatized_03-priv_inv.c:17:7-17:13)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.288
+[Info] vars: 39, evals: 80
+
+[Info] |called|=0
+
+Memory statistics: total=65.14MB, max=7.85MB, minor=63.11MB, major=8.05MB, promoted=6.02MB
+    minor collections=32  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

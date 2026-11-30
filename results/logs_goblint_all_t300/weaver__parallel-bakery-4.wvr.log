@@ -1,0 +1,54 @@
+docker run --rm --platform linux/amd64 --name gb_4f9dcf222d --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint weaver/parallel-bakery-4.wvr.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] n1, n2, i___0, count, tmp, count, i___0, j, i___1, j___0, k, size, r, expression, tmp___12, tmp1, tmp2, tmp3, tmp, tmp___0, tmp___1, tmp1, tmp2, tmp4, tmp, tmp___0, tmp___1, tmp1, tmp3, tmp4, tmp, tmp___0, tmp___1, tmp2, tmp3, tmp4, tmp, tmp___0, tmp___1, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/parallel-bakery-4.wvr.c:48:3-48:7)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/parallel-bakery-4.wvr.c:62:3-62:13)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/parallel-bakery-4.wvr.c:77:3-77:7)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/parallel-bakery-4.wvr.c:91:3-91:13)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/parallel-bakery-4.wvr.c:106:3-106:7)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/parallel-bakery-4.wvr.c:120:3-120:13)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/parallel-bakery-4.wvr.c:135:3-135:7)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (weaver/parallel-bakery-4.wvr.c:149:3-149:13)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 188 (weaver/parallel-bakery-4.wvr.c:188-188)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 123
+  dead: 1
+  total lines: 124
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (weaver/parallel-bakery-4.wvr.c:82:3-82:100)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (weaver/parallel-bakery-4.wvr.c:140:3-140:100)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (weaver/parallel-bakery-4.wvr.c:85:3-85:100)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (weaver/parallel-bakery-4.wvr.c:143:3-143:100)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (weaver/parallel-bakery-4.wvr.c:88:3-88:100)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (weaver/parallel-bakery-4.wvr.c:146:3-146:100)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (weaver/parallel-bakery-4.wvr.c:53:3-53:100)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (weaver/parallel-bakery-4.wvr.c:111:3-111:100)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (weaver/parallel-bakery-4.wvr.c:56:3-56:100)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (weaver/parallel-bakery-4.wvr.c:114:3-114:100)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (weaver/parallel-bakery-4.wvr.c:59:3-59:100)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (weaver/parallel-bakery-4.wvr.c:117:3-117:100)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.685
+[Info] vars: 531, evals: 938
+
+[Info] |called|=0
+
+Memory statistics: total=780.96MB, max=12.35MB, minor=778.94MB, major=13.67MB, promoted=11.65MB
+    minor collections=374  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

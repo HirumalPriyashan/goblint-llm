@@ -1,0 +1,40 @@
+docker run --rm --platform linux/amd64 --name gb_c111ad6809 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-ext/35_double_lock_p3_vs.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] count, i, count___0, tmp, count___0, i, j, i___0, j___0, k, size, r, expression, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Deadcode] Function 'reach_error' is uncalled: 1 LLoC (pthread-ext/35_double_lock_p3_vs.i:13:1-13:173)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 724 (pthread-ext/35_double_lock_p3_vs.i:724-724)
+[Warning][Deadcode] Function 'thr1' has dead code:
+  on line 708 (pthread-ext/35_double_lock_p3_vs.i:708-708)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 24
+  dead: 3 (1 in uncalled functions)
+  total lines: 27
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/35_double_lock_p3_vs.i:702:9-702:10)
+[Warning][Deadcode][CWE-570] condition '! (count >= -1)' is always false (pthread-ext/35_double_lock_p3_vs.i:705:10-705:24)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/35_double_lock_p3_vs.i:720:9-720:10)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 1
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.313
+[Info] vars: 85, evals: 167
+
+[Info] |called|=0
+
+Memory statistics: total=120.09MB, max=7.85MB, minor=118.02MB, major=8.56MB, promoted=6.49MB
+    minor collections=58  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

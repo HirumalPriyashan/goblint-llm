@@ -1,0 +1,67 @@
+docker run --rm --platform linux/amd64 --name gb_99c1307c3e --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread/reorder_5.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] iSet, iCheck, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, la, lb, i, err, argc, __x, __x, __x, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (pthread/reorder_5.i:1242:13-1242:61)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (pthread/reorder_5.i:1242:13-1242:61)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (pthread/reorder_5.i:1242:13-1242:61)
+[Info][Imprecise] Invalidating expressions: & iSet (pthread/reorder_5.i:1245:13-1245:41)
+[Info][Imprecise] Invalidating expressions: & iCheck (pthread/reorder_5.i:1246:13-1246:43)
+[Warning][Integer > Overflow][CWE-191] Unsigned integer underflow in internal cast (pthread/reorder_5.i:1252:5-1252:28)
+[Warning][Integer > Overflow][CWE-191] Unsigned integer underflow in internal cast (pthread/reorder_5.i:1253:5-1253:32)
+[Info][Imprecise] Invalidating expressions: & err (pthread/reorder_5.i:1255:13-1255:91)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (pthread/reorder_5.i:1256:13-1256:76)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (pthread/reorder_5.i:1256:13-1256:76)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (pthread/reorder_5.i:1256:13-1256:76)
+[Info][Unsound] Write to unknown address: privatization is unsound. (pthread/reorder_5.i:1256:13-1256:76)
+[Info][Imprecise] Invalidating expressions: & err (pthread/reorder_5.i:1261:13-1262:53)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (pthread/reorder_5.i:1298:9-1298:40)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (pthread/reorder_5.i:1298:9-1298:40)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (pthread/reorder_5.i:1298:9-1298:40)
+[Info][Unsound] Write to unknown address: privatization is unsound. (pthread/reorder_5.i:1298:9-1298:40)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (pthread/reorder_5.i:1263:13-1263:78)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (pthread/reorder_5.i:1263:13-1263:78)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (pthread/reorder_5.i:1263:13-1263:78)
+[Info][Unsound] Write to unknown address: privatization is unsound. (pthread/reorder_5.i:1263:13-1263:78)
+[Info][Imprecise] Invalidating expressions: & err (pthread/reorder_5.i:1268:13-1268:63)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (pthread/reorder_5.i:1269:13-1269:61)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (pthread/reorder_5.i:1269:13-1269:61)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (pthread/reorder_5.i:1269:13-1269:61)
+[Info][Unsound] Write to unknown address: privatization is unsound. (pthread/reorder_5.i:1269:13-1269:61)
+[Info][Imprecise] Invalidating expressions: & err (pthread/reorder_5.i:1274:13-1274:65)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (pthread/reorder_5.i:1275:13-1275:61)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (pthread/reorder_5.i:1275:13-1275:61)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (pthread/reorder_5.i:1275:13-1275:61)
+[Info][Unsound] Write to unknown address: privatization is unsound. (pthread/reorder_5.i:1275:13-1275:61)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread/reorder_5.i:172:1-176:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread/reorder_5.i:177:1-181:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread/reorder_5.i:182:1-186:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread/reorder_5.i:187:1-191:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread/reorder_5.i:192:1-196:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 48
+  dead: 5 (5 in uncalled functions)
+  total lines: 53
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 14
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.831
+[Info] vars: 166, evals: 872
+
+[Info] |called|=0
+
+Memory statistics: total=1170.19MB, max=15.34MB, minor=1167.90MB, major=18.66MB, promoted=16.38MB
+    minor collections=559  major collections=6 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

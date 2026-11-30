@@ -1,0 +1,40 @@
+docker run --rm --platform linux/amd64 --name gb_61a298077e --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread/stack_longer-1.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] top, flag, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, tmp, i, tmp, tmp___0, tmp___0, tmp, __x, __x, __x, __bsx, tmp, __bsx, tmp, cond[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread/stack_longer-1.i:79:1-83:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread/stack_longer-1.i:84:1-88:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread/stack_longer-1.i:89:1-93:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread/stack_longer-1.i:94:1-98:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread/stack_longer-1.i:99:1-103:1)
+[Warning][Deadcode] Function 'stack_empty' is uncalled: 1 LLoC (pthread/stack_longer-1.i:954:1-957:1)
+[Warning][Deadcode] Function 'pop' has dead code:
+  on line 984 (pthread/stack_longer-1.i:984-984)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 53
+  dead: 7 (6 in uncalled functions)
+  total lines: 60
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread/stack_longer-1.i:20:73-20:74)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 6
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:01.419
+[Info] vars: 4158, evals: 4851
+
+[Info] |called|=0
+
+Memory statistics: total=2487.32MB, max=24.04MB, minor=2484.45MB, major=38.51MB, promoted=35.64MB
+    minor collections=1189  major collections=9 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

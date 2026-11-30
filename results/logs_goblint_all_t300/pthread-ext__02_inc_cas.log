@@ -1,0 +1,42 @@
+docker run --rm --platform linux/amd64 --name gb_778c0bd222 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-ext/02_inc_cas.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] value, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, v, casret, vn, e, __x, __x, __x, __bsx, tmp, __bsx, tmp, __bsx, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Deadcode] Function '__bswap_16' is uncalled: 1 LLoC (pthread-ext/02_inc_cas.i:78:1-82:1)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-ext/02_inc_cas.i:83:1-87:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-ext/02_inc_cas.i:88:15-92:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (pthread-ext/02_inc_cas.i:93:1-97:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (pthread-ext/02_inc_cas.i:98:1-102:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (pthread-ext/02_inc_cas.i:103:1-107:1)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 737 (pthread-ext/02_inc_cas.i:737-737)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 21
+  dead: 7 (6 in uncalled functions)
+  total lines: 28
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-ext/02_inc_cas.i:12:73-12:74)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (pthread-ext/02_inc_cas.i:736:8-736:9)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 15
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.417
+[Info] vars: 106, evals: 234
+
+[Info] |called|=0
+
+Memory statistics: total=189.40MB, max=7.85MB, minor=187.32MB, major=9.26MB, promoted=7.18MB
+    minor collections=91  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

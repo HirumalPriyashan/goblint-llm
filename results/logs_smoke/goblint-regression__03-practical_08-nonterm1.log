@@ -1,0 +1,48 @@
+docker run --rm --platform linux/amd64 --name gb_c5df13bd9a --memory=8g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint goblint-regression/03-practical_08-nonterm1.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] myglobal, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, tmp[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/03-practical_08-nonterm1.c:28:3-28:22)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/03-practical_08-nonterm1.c:20:3-20:22)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/03-practical_08-nonterm1.c:22:13-22:16)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/03-practical_08-nonterm1.c:38:3-38:22)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'fun' has dead code:
+  on line 24 (goblint-regression/03-practical_08-nonterm1.c:24-24)
+[Warning][Deadcode] Function 'main' has dead code:
+  on lines 41..42 (goblint-regression/03-practical_08-nonterm1.c:41-42)
+[Warning][Deadcode] Function 't_fun' has dead code:
+  on line 31 (goblint-regression/03-practical_08-nonterm1.c:31-31)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 18
+  dead: 4
+  total lines: 22
+[Warning][Race] Memory location myglobal (race with conf. 110): (goblint-regression/03-practical_08-nonterm1.c:13:5-13:13)
+  write with thread:[main, t_fun@goblint-regression/03-practical_08-nonterm1.c:36:3-36:40], lock:{mutex2}, region:{myglobal} (conf. 110)  (exp: & myglobal) (goblint-regression/03-practical_08-nonterm1.c:20:3-20:22)
+  write with thread:[main], lock:{mutex1}, mhp:{created={[main, t_fun@goblint-regression/03-practical_08-nonterm1.c:36:3-36:40]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (goblint-regression/03-practical_08-nonterm1.c:38:3-38:22)
+  read with thread:[main, t_fun@goblint-regression/03-practical_08-nonterm1.c:36:3-36:40], lock:{mutex2}, region:{myglobal} (conf. 110)  (exp: & myglobal) (goblint-regression/03-practical_08-nonterm1.c:20:3-20:22)
+  read with thread:[main], lock:{mutex1}, mhp:{created={[main, t_fun@goblint-regression/03-practical_08-nonterm1.c:36:3-36:40]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (goblint-regression/03-practical_08-nonterm1.c:38:3-38:22)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (goblint-regression/03-practical_08-nonterm1.c:22:10-22:11)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.686
+[Info] vars: 50, evals: 90
+
+[Info] |called|=0
+
+Memory statistics: total=79.85MB, max=7.85MB, minor=77.68MB, major=8.91MB, promoted=6.74MB
+    minor collections=39  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

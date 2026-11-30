@@ -1,0 +1,79 @@
+docker run --rm --platform linux/amd64 --name gb_137eecd041 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-C-DAC/pthread-demo-datarace-3.i
+
+[0;34m[Info] unrolling loop at pthread-C-DAC/pthread-demo-datarace-3.i:1325:5-1335:5 with factor 20[0;0;00m
+[0;34m[Info] unrolling loop at pthread-C-DAC/pthread-demo-datarace-3.i:1352:5-1357:5 with factor 20[0;0;00m
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] myglobal, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, tmp, tmp___0, i, j, __bsx, tmp, __bsx, tmp, cond[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Imprecise] Invalidating expressions: & tmp (pthread-C-DAC/pthread-demo-datarace-3.i:1342:10-1342:89)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1330:9-1330:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1330:9-1330:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1330:9-1330:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1330:9-1330:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1330:9-1330:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1330:9-1330:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1330:9-1330:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1330:9-1330:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1330:9-1330:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1330:9-1330:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1330:9-1330:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1330:9-1330:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1330:9-1330:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1330:9-1330:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1330:9-1330:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1330:9-1330:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1330:9-1330:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1330:9-1330:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1330:9-1330:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1330:9-1330:14)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1355:9-1355:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1355:9-1355:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1355:9-1355:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1355:9-1355:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1355:9-1355:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1355:9-1355:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1355:9-1355:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1355:9-1355:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1355:9-1355:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1355:9-1355:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1355:9-1355:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1355:9-1355:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1355:9-1355:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1355:9-1355:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1355:9-1355:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1355:9-1355:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1355:9-1355:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1355:9-1355:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1355:9-1355:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (pthread-C-DAC/pthread-demo-datarace-3.i:1355:9-1355:28)
+[Info][Imprecise] Invalidating expressions: & tmp___0 (pthread-C-DAC/pthread-demo-datarace-3.i:1358:10-1358:49)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (pthread-C-DAC/pthread-demo-datarace-3.i:68:1-72:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (pthread-C-DAC/pthread-demo-datarace-3.i:73:1-77:1)
+[Warning][Deadcode] Function 'main' does not return
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 32
+  dead: 2 (2 in uncalled functions)
+  total lines: 34
+[Warning][Deadcode][CWE-570] condition '0' is always false (pthread-C-DAC/pthread-demo-datarace-3.i:12:73-12:74)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 3
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.562
+[Info] vars: 384, evals: 1248
+
+[Info] |called|=0
+
+Memory statistics: total=628.84MB, max=13.33MB, minor=626.58MB, major=14.85MB, promoted=12.59MB
+    minor collections=301  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

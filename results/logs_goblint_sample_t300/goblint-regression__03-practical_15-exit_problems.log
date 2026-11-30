@@ -1,0 +1,42 @@
+docker run --rm --platform linux/amd64 --name gb_bc1b1f11d7 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set pre.enabled true --set goblint-dir /tmp/.goblint goblint-regression/03-practical_15-exit_problems.c
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] glob, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/03-practical_15-exit_problems.c:26:3-26:9)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (goblint-regression/03-practical_15-exit_problems.c:19:3-19:9)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on lines 38..39 (goblint-regression/03-practical_15-exit_problems.c:38-39)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 14
+  dead: 2
+  total lines: 16
+[Warning][Race] Memory location glob (race with conf. 110): (goblint-regression/03-practical_15-exit_problems.c:13:5-13:9)
+  write with thread:[main], lock:{bad}, mhp:{created={[main, t_fun@goblint-regression/03-practical_15-exit_problems.c:33:3-33:40]}}, region:{glob} (conf. 110)  (exp: & glob) (goblint-regression/03-practical_15-exit_problems.c:19:3-19:9)
+  write with thread:[main, t_fun@goblint-regression/03-practical_15-exit_problems.c:33:3-33:40], lock:{mutex}, region:{glob} (conf. 110)  (exp: & glob) (goblint-regression/03-practical_15-exit_problems.c:26:3-26:9)
+  read with thread:[main], lock:{bad}, mhp:{created={[main, t_fun@goblint-regression/03-practical_15-exit_problems.c:33:3-33:40]}}, region:{glob} (conf. 110)  (exp: & glob) (goblint-regression/03-practical_15-exit_problems.c:19:3-19:9)
+  read with thread:[main, t_fun@goblint-regression/03-practical_15-exit_problems.c:33:3-33:40], lock:{mutex}, region:{glob} (conf. 110)  (exp: & glob) (goblint-regression/03-practical_15-exit_problems.c:26:3-26:9)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (goblint-regression/03-practical_15-exit_problems.c:34:10-34:11)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.465
+[Info] vars: 41, evals: 65
+
+[Info] |called|=0
+
+Memory statistics: total=69.60MB, max=7.85MB, minor=67.46MB, major=8.68MB, promoted=6.54MB
+    minor collections=34  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

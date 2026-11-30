@@ -1,0 +1,39 @@
+docker run --rm --platform linux/amd64 --name gb_1a73cab95e --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint pthread-race-challenges/thread-join-array-const.i
+
+[0;34m[Info] unrolling loop at pthread-race-challenges/thread-join-array-const.i:692:3-694:3 with factor 4[0;0;00m
+[0;34m[Info] unrolling loop at pthread-race-challenges/thread-join-array-const.i:695:3-697:3 with factor 4[0;0;00m
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] data, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, threads_total, i, i___0[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 13
+  dead: 0
+  total lines: 13
+[Warning][Race] Memory location data (race with conf. 110): (pthread-race-challenges/thread-join-array-const.i:681:5-681:13)
+  write with thread:[main, thread@pthread-race-challenges/thread-join-array-const.i:693:5-693:64], lock:{data_mutex}, region:{data} (conf. 110)  (exp: & data) (pthread-race-challenges/thread-join-array-const.i:685:3-685:33)
+  write with thread:[main, thread@pthread-race-challenges/thread-join-array-const.i:693:5-693:64], lock:{data_mutex}, region:{data} (conf. 110)  (exp: & data) (pthread-race-challenges/thread-join-array-const.i:685:3-685:33)
+  write with thread:[main, thread@pthread-race-challenges/thread-join-array-const.i:693:5-693:64], lock:{data_mutex}, region:{data} (conf. 110)  (exp: & data) (pthread-race-challenges/thread-join-array-const.i:685:3-685:33)
+  write with thread:[main, thread@pthread-race-challenges/thread-join-array-const.i:693:5-693:64], lock:{data_mutex}, region:{data} (conf. 110)  (exp: & data) (pthread-race-challenges/thread-join-array-const.i:685:3-685:33)
+  read with thread:[main], mhp:{created={[main, thread@pthread-race-challenges/thread-join-array-const.i:693:5-693:64], [main, thread@pthread-race-challenges/thread-join-array-const.i:693:5-693:64], [main, thread@pthread-race-challenges/thread-join-array-const.i:693:5-693:64], [main, thread@pthread-race-challenges/thread-join-array-const.i:693:5-693:64]}}, region:{data} (conf. 110)  (exp: & data) (pthread-race-challenges/thread-join-array-const.i:698:10-698:14)
+SV-COMP result: unknown
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 2
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.355
+[Info] vars: 109, evals: 156
+
+[Info] |called|=0
+
+Memory statistics: total=160.03MB, max=7.85MB, minor=157.96MB, major=8.80MB, promoted=6.73MB
+    minor collections=77  major collections=4 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")

@@ -1,0 +1,36 @@
+docker run --rm --platform linux/amd64 --name gb_e1fbdb3530 --memory=4g --cpus=1 -v <bench>/c:/sv/c:ro -w /sv/c ghcr.io/goblint/analyzer:latest --conf /opt/goblint/analyzer/share/goblint/conf/svcomp25.json --set ana.specification properties/no-data-race.prp --set exp.architecture 32bit --set goblint-dir /tmp/.goblint ldv-races/race-3_1-container_of-global.i
+
+[0;34m[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"[0;0;00m
+[0;34m[Info] Enabled congruence domain.[0;0;00m
+[0;34m[Info] Enabled widening thresholds[0;0;00m
+[0;34m[Info] Enabled octagon domain ONLY for:[0;0;00m
+[0;34m[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, ret, probe_ret, tmp, res, tmp, expression[0;0;00m
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (ldv-races/race-3_1-container_of-global.i:3905:2-3905:37)
+[Info][Unsound] Unknown address in status has escaped. (ldv-races/race-3_1-container_of-global.i:3932:2-3932:27)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (ldv-races/race-3_1-container_of-global.i:3932:2-3932:27)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 47
+  dead: 0
+  total lines: 47
+[Warning][Deadcode][CWE-570] condition '0' is always false (ldv-races/race-3_1-container_of-global.i:3883:24-3883:164)
+[Warning][Deadcode][CWE-571] condition 'ret == 0' is always true (ldv-races/race-3_1-container_of-global.i:3944:5-3944:11)
+SV-COMP result: true
+[Info][Witness] witness generation summary:
+  location invariants: 0
+  loop invariants: 0
+  flow-insensitive invariants: 0
+  loop transition invariants: 0
+  total generation entries: 1
+[Error][Analyzer] About to crash!
+
+[Info] runtime: 00:00:00.402
+[Info] vars: 143, evals: 239
+
+[Info] |called|=0
+
+Memory statistics: total=216.05MB, max=8.77MB, minor=213.84MB, major=10.50MB, promoted=8.29MB
+    minor collections=104  major collections=5 compactions=0
+
+
+Fatal error: exception Sys_error("witness.yml: Read-only file system")
